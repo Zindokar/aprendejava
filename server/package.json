@@ -1,0 +1,17 @@
+{
+  "name": "@aprendejava/server",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "main": "src/index.mjs",
+  "scripts": {
+    "start": "node src/index.mjs"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.1.5",
+    "@fastify/helmet": "^13.2.0",
+    "@fastify/rate-limit": "^11.2.2",
+    "@fastify/static": "^10.1.11",
+    "fastify": "^5.12.8"
+  }
+}

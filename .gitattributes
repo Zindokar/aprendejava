@@ -1,0 +1,7 @@
+* text=auto
+# Se ejecutan en Linux (VM del runner) o con el sh de Git: finales de línea LF siempre.
+*.sh text eol=lf
+deploy/git-hooks/* text eol=lf
+*.png binary
+*.woff binary
+*.woff2 binary

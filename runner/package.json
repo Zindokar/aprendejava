@@ -1,0 +1,11 @@
+{
+  "name": "@aprendejava/runner",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Servicio de ejecución aislada de Java. Sin dependencias externas.",
+  "main": "src/index.mjs",
+  "scripts": {
+    "start": "node src/index.mjs"
+  }
+}

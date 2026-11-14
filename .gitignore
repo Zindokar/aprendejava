@@ -1,0 +1,39 @@
+# ---------- secretos y datos: NUNCA al repositorio ----------
+.env
+.env.*
+!.env.example
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+id_ed25519*
+*.log
+*.bak
+*.bak-*
+
+# ---------- generado ----------
+node_modules/
+web/dist/
+
+# ---------- entorno local ----------
+.claude/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# ---------- Markdown: solo la lista blanca ----------
+# Cualquier .md nuevo queda fuera salvo que se añada aquí a propósito
+# (notas de trabajo, prompts, borradores...).
+*.md
+!/README.md
+!/docs/PLAYGROUND-SEGURIDAD.md
+!/docs/DESPLIEGUE-ALEPROFE.md
+!/content/lessons/*.md

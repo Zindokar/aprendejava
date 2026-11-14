@@ -1,0 +1,29 @@
+#!/bin/sh
+# Segunda barrera tras .gitignore: rechaza el commit si lleva secretos, datos o un .md fuera
+# de la lista blanca, aunque se hayan forzado con `git add -f`.
+# Se activa con:  git config core.hooksPath deploy/git-hooks
+fail=0
+for f in $(git diff --cached --name-only --diff-filter=ACMR); do
+  case "$f" in
+    .env.example) ;;
+    .env|.env.*|*/.env|*/.env.*|data/*|*.db|*.db-wal|*.db-shm|*.sqlite|*.sqlite3|*.pem|*.key|*.pfx|*.p12|*id_rsa*|*id_ed25519*|*.log|node_modules/*|*/node_modules/*)
+      echo "pre-commit: '$f' no debe subirse (secretos, datos o generado)." >&2; fail=1 ;;
+    README.md|docs/PLAYGROUND-SEGURIDAD.md|docs/DESPLIEGUE-ALEPROFE.md|content/lessons/*.md) ;;
+    *.md)
+      echo "pre-commit: '$f' no está en la lista blanca de .md (ver .gitignore)." >&2; fail=1 ;;
+  esac
+done
+
+# Contenido: claves privadas y valores reales de los secretos de .env.
+if git diff --cached -U0 | grep -E '^\+' | grep -Eq -- '-----BEGIN [A-Z ]*PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}'; then
+  echo "pre-commit: el commit contiene algo que parece una clave privada o un token de GitHub." >&2; fail=1
+fi
+if [ -f .env ]; then
+  for name in APP_SECRET RUNNER_TOKEN GITHUB_CLIENT_SECRET; do
+    value=$(sed -n "s/^$name=//p" .env | tr -d '\r' | head -n 1)
+    if [ ${#value} -ge 16 ] && git diff --cached -U0 | grep -E '^\+' | grep -Fq -- "$value"; then
+      echo "pre-commit: el commit contiene el valor de $name." >&2; fail=1
+    fi
+  done
+fi
+exit $fail

@@ -1,0 +1,22 @@
+{
+  "name": "aprendejava",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Curso interactivo de Java para 1º de DAM (Programación y Entornos de Desarrollo)",
+  "workspaces": [
+    "server",
+    "runner",
+    "web"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build -w web",
+    "start:server": "node server/src/index.mjs",
+    "start:runner": "node runner/src/index.mjs",
+    "verify:content": "node scripts/verify-content.mjs"
+  }
+}

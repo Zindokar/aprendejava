@@ -1,0 +1,344 @@
+{
+  "title": "Aprende Java",
+  "subtitle": "1º DAM · Programación y Entornos de Desarrollo",
+  "reference": "Real Decreto 450/2010 (título de Técnico Superior en Desarrollo de Aplicaciones Multiplataforma)",
+  "modules": [
+    {
+      "id": "programacion",
+      "code": "0485",
+      "title": "Programación",
+      "short": "PROG",
+      "description": "De tu primer println a aplicaciones orientadas a objetos con colecciones, ficheros y bases de datos.",
+      "units": [
+        {
+          "id": "prog-ut01",
+          "number": 1,
+          "title": "Elementos de un programa Java",
+          "description": "Tu primer programa, variables, tipos de datos, operadores, conversiones y entrada/salida por consola.",
+          "ra": "RA1",
+          "status": "published",
+          "lessons": [
+            { "slug": "hola-java", "title": "Hola, Java: tu primer programa" },
+            { "slug": "variables-e-identificadores", "title": "Variables, identificadores y comentarios" },
+            { "slug": "tipos-de-datos", "title": "Tipos de datos primitivos y literales" },
+            { "slug": "constantes-y-operadores", "title": "Constantes, operadores y expresiones" },
+            { "slug": "conversiones-de-tipo", "title": "Conversiones de tipo" },
+            { "slug": "entrada-y-salida", "title": "Entrada y salida por consola" }
+          ],
+          "exam": { "slug": "prog-ut01", "title": "Examen UT1 · Elementos de un programa" }
+        },
+        {
+          "id": "prog-ut02",
+          "number": 2,
+          "title": "Estructuras de control",
+          "description": "Decisiones y repeticiones: if, switch, while, do-while y for. Depuración paso a paso.",
+          "ra": "RA3",
+          "status": "draft",
+          "lessons": [
+            { "title": "Condicionales: if, else if y else" },
+            { "title": "Selección múltiple: switch y expresiones switch" },
+            { "title": "Operador ternario y condiciones compuestas" },
+            { "title": "Bucles while y do-while" },
+            { "title": "Bucle for y contadores" },
+            { "title": "Bucles anidados, break y continue" },
+            { "title": "Acumuladores, centinelas y validación de entrada" },
+            { "title": "Trazas y depuración de un programa" }
+          ],
+          "exam": { "title": "Examen UT2 · Estructuras de control" }
+        },
+        {
+          "id": "prog-ut03",
+          "number": 3,
+          "title": "Métodos y programación modular",
+          "description": "Divide y vencerás: métodos, parámetros, valores de retorno, ámbito y recursividad.",
+          "ra": "RA3 · RA4",
+          "status": "draft",
+          "lessons": [
+            { "title": "Definir y llamar a métodos" },
+            { "title": "Parámetros y valor de retorno" },
+            { "title": "Ámbito y vida de las variables" },
+            { "title": "Sobrecarga de métodos" },
+            { "title": "Paso por valor: primitivos y referencias" },
+            { "title": "Recursividad" }
+          ],
+          "exam": { "title": "Examen UT3 · Métodos" }
+        },
+        {
+          "id": "prog-ut04",
+          "number": 4,
+          "title": "Uso de objetos y clases de la biblioteca",
+          "description": "Primer contacto con la POO: crear objetos, llamar a sus métodos y usar la API de Java.",
+          "ra": "RA2",
+          "status": "draft",
+          "lessons": [
+            { "title": "Objetos, clases, atributos y métodos" },
+            { "title": "Crear objetos: new, constructores y referencias" },
+            { "title": "null, referencias compartidas y recolector de basura" },
+            { "title": "String a fondo: métodos, inmutabilidad y comparación" },
+            { "title": "Math, Random y clases envoltorio (wrappers)" },
+            { "title": "Fechas y horas con java.time" },
+            { "title": "Paquetes, import y la documentación de la API" }
+          ],
+          "exam": { "title": "Examen UT4 · Uso de objetos" }
+        },
+        {
+          "id": "prog-ut05",
+          "number": 5,
+          "title": "Arrays y cadenas",
+          "description": "Estructuras de almacenamiento estáticas: arrays, matrices, búsqueda, ordenación y texto.",
+          "ra": "RA6",
+          "status": "draft",
+          "lessons": [
+            { "title": "Arrays unidimensionales: declarar, crear y recorrer" },
+            { "title": "Algoritmos con arrays: máximo, suma, búsqueda" },
+            { "title": "Ordenación: burbuja, selección y Arrays.sort" },
+            { "title": "Arrays bidimensionales (matrices)" },
+            { "title": "La clase Arrays y copia de arrays" },
+            { "title": "StringBuilder y procesamiento de texto" },
+            { "title": "Expresiones regulares básicas" }
+          ],
+          "exam": { "title": "Examen UT5 · Arrays y cadenas" }
+        },
+        {
+          "id": "prog-ut06",
+          "number": 6,
+          "title": "Desarrollo de clases",
+          "description": "Diseña tus propios tipos: atributos, constructores, encapsulación y miembros estáticos.",
+          "ra": "RA4",
+          "status": "draft",
+          "lessons": [
+            { "title": "Tu primera clase: atributos y métodos" },
+            { "title": "Constructores y la palabra this" },
+            { "title": "Encapsulación: private, getters y setters" },
+            { "title": "Miembros static y constantes de clase" },
+            { "title": "toString, equals y hashCode" },
+            { "title": "Composición: objetos dentro de objetos" },
+            { "title": "Enumerados (enum) y records" },
+            { "title": "Organizar el código en paquetes y visibilidad" }
+          ],
+          "exam": { "title": "Examen UT6 · Desarrollo de clases" }
+        },
+        {
+          "id": "prog-ut07",
+          "number": 7,
+          "title": "Herencia, interfaces y polimorfismo",
+          "description": "Características avanzadas de la POO: jerarquías de clases, clases abstractas e interfaces.",
+          "ra": "RA7",
+          "status": "draft",
+          "lessons": [
+            { "title": "Herencia: extends y super" },
+            { "title": "Sobrescritura de métodos y @Override" },
+            { "title": "Polimorfismo y enlace dinámico" },
+            { "title": "Clases y métodos abstractos" },
+            { "title": "Interfaces y métodos default" },
+            { "title": "Casting de objetos e instanceof" },
+            { "title": "Clases internas, anónimas y expresiones lambda" }
+          ],
+          "exam": { "title": "Examen UT7 · Herencia y polimorfismo" }
+        },
+        {
+          "id": "prog-ut08",
+          "number": 8,
+          "title": "Control de excepciones",
+          "description": "Programas robustos: capturar, lanzar y crear excepciones.",
+          "ra": "RA3 · RA5",
+          "status": "draft",
+          "lessons": [
+            { "title": "Qué es una excepción y la pila de llamadas" },
+            { "title": "try, catch y finally" },
+            { "title": "Jerarquía de excepciones: checked y unchecked" },
+            { "title": "Lanzar excepciones: throw y throws" },
+            { "title": "Excepciones propias" },
+            { "title": "try-with-resources" }
+          ],
+          "exam": { "title": "Examen UT8 · Excepciones" }
+        },
+        {
+          "id": "prog-ut09",
+          "number": 9,
+          "title": "Colecciones y genéricos",
+          "description": "Estructuras dinámicas de datos: listas, conjuntos, mapas, genéricos y streams.",
+          "ra": "RA6",
+          "status": "draft",
+          "lessons": [
+            { "title": "ArrayList: listas dinámicas" },
+            { "title": "Tipos genéricos" },
+            { "title": "Iteradores y bucle for-each" },
+            { "title": "Conjuntos: HashSet y TreeSet" },
+            { "title": "Mapas: HashMap y TreeMap" },
+            { "title": "Ordenar objetos: Comparable y Comparator" },
+            { "title": "Pilas, colas y LinkedList" },
+            { "title": "Lambdas y Stream API: filter, map y collect" }
+          ],
+          "exam": { "title": "Examen UT9 · Colecciones" }
+        },
+        {
+          "id": "prog-ut10",
+          "number": 10,
+          "title": "Entrada/salida, ficheros e interfaces gráficas",
+          "description": "Flujos de datos, ficheros de texto y binarios, serialización e interfaces de usuario sencillas.",
+          "ra": "RA5",
+          "status": "draft",
+          "note": "Requiere ampliar el sandbox con un directorio temporal de trabajo por ejecución.",
+          "lessons": [
+            { "title": "Flujos (streams) de entrada y salida" },
+            { "title": "Leer y escribir ficheros de texto" },
+            { "title": "java.nio.file: Path y Files" },
+            { "title": "Ficheros binarios y acceso aleatorio" },
+            { "title": "Serialización de objetos" },
+            { "title": "Formato de salida y localización" },
+            { "title": "Interfaces gráficas: ventanas, controles y eventos (JavaFX/Swing)" }
+          ],
+          "exam": { "title": "Examen UT10 · Entrada y salida" }
+        },
+        {
+          "id": "prog-ut11",
+          "number": 11,
+          "title": "Bases de datos relacionales con JDBC",
+          "description": "Conecta tus programas a una base de datos: consultas, actualizaciones y transacciones.",
+          "ra": "RA9",
+          "status": "draft",
+          "note": "Los ejercicios usarán una base de datos embebida (H2) dentro del sandbox, sin red.",
+          "lessons": [
+            { "title": "Conectores JDBC y establecimiento de conexiones" },
+            { "title": "Consultas con Statement y ResultSet" },
+            { "title": "PreparedStatement e inyección SQL" },
+            { "title": "Inserción, modificación y borrado" },
+            { "title": "Transacciones: commit y rollback" },
+            { "title": "Patrón DAO: separar los datos de la lógica" }
+          ],
+          "exam": { "title": "Examen UT11 · JDBC" }
+        },
+        {
+          "id": "prog-ut12",
+          "number": 12,
+          "title": "Persistencia de objetos",
+          "description": "Bases de datos orientadas a objetos y objeto-relacionales: almacenar y recuperar objetos.",
+          "ra": "RA8",
+          "status": "draft",
+          "lessons": [
+            { "title": "Bases de datos orientadas a objetos: características" },
+            { "title": "Almacenar, recuperar, modificar y borrar objetos" },
+            { "title": "Consultas sobre objetos y tipos estructurados" },
+            { "title": "Mapeo objeto-relacional: introducción a JPA" }
+          ],
+          "exam": { "title": "Examen UT12 · Persistencia de objetos" }
+        }
+      ]
+    },
+    {
+      "id": "entornos",
+      "code": "0487",
+      "title": "Entornos de Desarrollo",
+      "short": "ED",
+      "description": "Las herramientas y técnicas del oficio: IDE, pruebas, refactorización, Git y diagramas UML.",
+      "units": [
+        {
+          "id": "ed-ut01",
+          "number": 1,
+          "title": "Desarrollo de software",
+          "description": "Del código fuente al ejecutable: lenguajes, compilación, máquinas virtuales y fases del desarrollo.",
+          "ra": "RA1",
+          "status": "draft",
+          "lessons": [
+            { "title": "Programa, software y hardware" },
+            { "title": "Código fuente, código objeto y código ejecutable" },
+            { "title": "Lenguajes de programación: clasificación y paradigmas" },
+            { "title": "Compiladores, intérpretes y máquinas virtuales (la JVM)" },
+            { "title": "Fases del desarrollo de una aplicación" },
+            { "title": "Ciclos de vida y metodologías ágiles" },
+            { "title": "Roles en un equipo de desarrollo" }
+          ],
+          "exam": { "title": "Examen UT1 · Desarrollo de software" }
+        },
+        {
+          "id": "ed-ut02",
+          "number": 2,
+          "title": "Entornos integrados de desarrollo (IDE)",
+          "description": "Instala, configura y domina un IDE para editar, compilar, ejecutar y empaquetar.",
+          "ra": "RA2",
+          "status": "draft",
+          "lessons": [
+            { "title": "Qué es un IDE y qué componentes tiene" },
+            { "title": "Instalar el JDK e IntelliJ IDEA / Eclipse / VS Code" },
+            { "title": "Proyectos: estructura, compilación y ejecución" },
+            { "title": "Edición productiva: autocompletado, atajos y plantillas" },
+            { "title": "Plugins y personalización del entorno" },
+            { "title": "Automatización con Maven y Gradle" },
+            { "title": "Generar ejecutables: ficheros JAR" }
+          ],
+          "exam": { "title": "Examen UT2 · IDE" }
+        },
+        {
+          "id": "ed-ut03",
+          "number": 3,
+          "title": "Diseño y realización de pruebas",
+          "description": "Verifica que tu programa funciona: estrategias de prueba, depurador y JUnit.",
+          "ra": "RA3",
+          "status": "draft",
+          "note": "Los ejercicios con JUnit necesitan añadir la librería a la imagen del sandbox.",
+          "lessons": [
+            { "title": "Tipos y niveles de prueba" },
+            { "title": "Caja negra: clases de equivalencia y valores límite" },
+            { "title": "Caja blanca: cobertura y complejidad ciclomática" },
+            { "title": "El depurador: puntos de ruptura e inspección" },
+            { "title": "Pruebas unitarias con JUnit 5" },
+            { "title": "Automatización y documentación de pruebas" }
+          ],
+          "exam": { "title": "Examen UT3 · Pruebas" }
+        },
+        {
+          "id": "ed-ut04",
+          "number": 4,
+          "title": "Optimización y documentación",
+          "description": "Mejora el código sin cambiar lo que hace, contrólalo con Git y documéntalo.",
+          "ra": "RA4",
+          "status": "draft",
+          "lessons": [
+            { "title": "Refactorización: concepto y malos olores" },
+            { "title": "Patrones de refactorización más usados" },
+            { "title": "Analizadores de código estático" },
+            { "title": "Control de versiones con Git" },
+            { "title": "Ramas, fusiones y trabajo en equipo con GitHub" },
+            { "title": "Documentar con Javadoc" }
+          ],
+          "exam": { "title": "Examen UT4 · Optimización y documentación" }
+        },
+        {
+          "id": "ed-ut05",
+          "number": 5,
+          "title": "Diagramas de clases",
+          "description": "UML estructural: clases, atributos, métodos y relaciones. Del diagrama al código y viceversa.",
+          "ra": "RA5",
+          "status": "draft",
+          "lessons": [
+            { "title": "UML y la notación del diagrama de clases" },
+            { "title": "Atributos, métodos y visibilidad" },
+            { "title": "Relaciones: asociación, agregación y composición" },
+            { "title": "Herencia, realización y dependencia" },
+            { "title": "Generar código a partir de diagramas" },
+            { "title": "Ingeniería inversa: del código al diagrama" }
+          ],
+          "exam": { "title": "Examen UT5 · Diagramas de clases" }
+        },
+        {
+          "id": "ed-ut06",
+          "number": 6,
+          "title": "Diagramas de comportamiento",
+          "description": "UML dinámico: casos de uso, secuencia, actividad y estados.",
+          "ra": "RA6",
+          "status": "draft",
+          "lessons": [
+            { "title": "Tipos de diagramas de comportamiento" },
+            { "title": "Diagramas de casos de uso" },
+            { "title": "Diagramas de secuencia" },
+            { "title": "Diagramas de colaboración (comunicación)" },
+            { "title": "Diagramas de actividad" },
+            { "title": "Diagramas de estados" }
+          ],
+          "exam": { "title": "Examen UT6 · Diagramas de comportamiento" }
+        }
+      ]
+    }
+  ]
+}

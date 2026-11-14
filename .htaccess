@@ -1,0 +1,16 @@
+# Aprende Java en https://aleprofe.es/aprendejava
+#
+# Esta carpeta está dentro del DocumentRoot de Apache (el del lector), pero es
+# el código fuente de una aplicación Node: NADA de aquí debe servirse como
+# archivo (server/src, content/ con las soluciones y los tests, node_modules,
+# data/*.db-wal...). Toda petición bajo /aprendejava/ se entrega al servidor
+# Node, que escucha solo en 127.0.0.1:3000 y sirve él mismo web/dist y la API.
+#
+# Va FUERA de <IfModule> a propósito: si faltase mod_rewrite o mod_proxy,
+# Apache da un 500 visible en vez de ponerse a servir los archivos.
+# Si se quita esta regla, hay que dejar en su lugar: Require all denied
+#
+# Apache añade la IP real al final de X-Forwarded-For; el servidor Node solo
+# se fía de ese último valor (TRUST_PROXY=1 en .env).
+RewriteEngine On
+RewriteRule ^(.*)$ http://127.0.0.1:3000/aprendejava/$1 [P,L]

@@ -1,0 +1,187 @@
+import { spawn, execFile } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { config } from './config.mjs';
+
+/**
+ * Flags comunes de la JVM. Se usa el modo "source launcher" (java Main.java):
+ * compila en memoria y ejecuta la primera clase del fichero, así el nombre del
+ * fichero nunca depende del código del alumno (evita cualquier inyección en rutas).
+ */
+const jvmFlags = () => [
+  `-Xmx${config.heapMb}m`,
+  '-Xss1m',
+  '-XX:MaxMetaspaceSize=96m',
+  '-XX:+UseSerialGC',
+  '-XX:TieredStopAtLevel=1',
+  '-XX:-UsePerfData',
+  '-Xshare:auto',
+  '-Djava.awt.headless=true',
+  // Configuración regional fija (la de los PC del aula): coma decimal en printf y Scanner.
+  '-Duser.language=es',
+  '-Duser.country=ES',
+  '-Dfile.encoding=UTF-8',
+  '-Dstdout.encoding=UTF-8',
+  '-Dstderr.encoding=UTF-8',
+];
+
+/** Lanza un proceso sin shell, con stdin, límite de salida y de tiempo. */
+function execCapture(cmd, args, { cwd, env, stdin, timeoutMs, maxOutput, onTimeout }) {
+  return new Promise((resolve) => {
+    const started = Date.now();
+    const child = spawn(cmd, args, { cwd, env, shell: false, windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] });
+    const out = [];
+    const err = [];
+    let size = 0;
+    let overflow = false;
+    let timedOut = false;
+    let spawnError = null;
+
+    const kill = () => {
+      try {
+        child.kill('SIGKILL');
+      } catch {
+        /* ya terminado */
+      }
+    };
+    const collect = (bucket) => (chunk) => {
+      if (overflow) return;
+      const room = maxOutput - size;
+      if (chunk.length > room) {
+        bucket.push(chunk.subarray(0, room));
+        size = maxOutput;
+        overflow = true;
+        if (onTimeout) onTimeout();
+        kill();
+      } else {
+        bucket.push(chunk);
+        size += chunk.length;
+      }
+    };
+    child.stdout.on('data', collect(out));
+    child.stderr.on('data', collect(err));
+    child.stdin.on('error', () => {});
+    child.stdin.end(stdin ?? '');
+
+    const timer = setTimeout(() => {
+      timedOut = true;
+      if (onTimeout) onTimeout();
+      kill();
+    }, timeoutMs);
+
+    child.on('error', (e) => {
+      spawnError = e;
+    });
+    child.on('close', (code, signal) => {
+      clearTimeout(timer);
+      const dec = new TextDecoder('utf-8');
+      resolve({
+        code,
+        signal,
+        stdout: dec.decode(Buffer.concat(out)),
+        stderr: dec.decode(Buffer.concat(err)),
+        timedOut,
+        overflow,
+        spawnError,
+        durationMs: Date.now() - started,
+      });
+    });
+  });
+}
+
+async function runWithProcess(jobDir, stdin) {
+  // SOLO DESARROLLO: sin aislamiento. validateConfig() impide usarlo en producción.
+  const javaBin = process.env.JAVA_HOME
+    ? path.join(process.env.JAVA_HOME, 'bin', process.platform === 'win32' ? 'java.exe' : 'java')
+    : 'java';
+  // Entorno mínimo: el código ejecutado no hereda secretos (RUNNER_TOKEN, etc.).
+  const env = { PATH: process.env.PATH ?? '', TEMP: jobDir, TMP: jobDir, TMPDIR: jobDir };
+  if (process.env.SystemRoot) env.SystemRoot = process.env.SystemRoot;
+  return execCapture(javaBin, [...jvmFlags(), 'Main.java'], {
+    cwd: jobDir,
+    env,
+    stdin,
+    timeoutMs: config.runTimeoutMs,
+    maxOutput: config.maxOutputBytes,
+  });
+}
+
+async function runWithDocker(jobDir, stdin, id) {
+  const name = `aj-run-${id}`;
+  const args = [
+    'run', '--rm', '-i',
+    '--name', name,
+    ...(config.runtime ? ['--runtime', config.runtime] : []),
+    '--network', 'none',
+    '--read-only',
+    '--cap-drop', 'ALL',
+    '--security-opt', 'no-new-privileges',
+    '--pids-limit', String(config.pidsLimit),
+    '--memory', `${config.memoryMb}m`,
+    '--memory-swap', `${config.memoryMb}m`,
+    '--cpus', config.cpus,
+    '--ulimit', 'nofile=256:256',
+    '--ulimit', 'fsize=8388608',
+    '--ulimit', 'core=0',
+    '--tmpfs', '/tmp:rw,noexec,nosuid,nodev,size=16m',
+    '--user', '10001:10001',
+    '--workdir', '/tmp',
+    '--log-driver', 'none',
+    '--volume', `${jobDir}:/job:ro`,
+    config.image,
+    'java', ...jvmFlags(), '/job/Main.java',
+  ];
+  const killContainer = () => execFile('docker', ['kill', name], { windowsHide: true }, () => {});
+  return execCapture('docker', args, {
+    env: { PATH: process.env.PATH ?? '' },
+    stdin,
+    // margen para el arranque del contenedor
+    timeoutMs: config.runTimeoutMs + 5_000,
+    maxOutput: config.maxOutputBytes,
+    onTimeout: killContainer,
+  });
+}
+
+const COMPILE_MARK = 'error: compilation failed';
+
+function classify(res, driver) {
+  if (res.spawnError) return 'internal_error';
+  if (res.timedOut) return 'timeout';
+  if (res.overflow) return 'output_limit';
+  if (res.code === 0) return 'ok';
+  if (driver === 'docker') {
+    if (res.code === 125 || res.code === 126 || res.code === 127) return 'internal_error';
+    if (res.code === 137) return 'memory_limit';
+  }
+  if (res.stderr.includes(COMPILE_MARK)) return 'compile_error';
+  return 'runtime_error';
+}
+
+export async function runJava({ source, stdin = '' }) {
+  const id = randomBytes(8).toString('hex');
+  const jobDir = await fs.mkdtemp(path.join(os.tmpdir(), 'aj-job-'));
+  try {
+    await fs.writeFile(path.join(jobDir, 'Main.java'), source, { encoding: 'utf8', mode: 0o644 });
+    if (process.platform !== 'win32') await fs.chmod(jobDir, 0o755);
+
+    const res =
+      config.driver === 'docker' ? await runWithDocker(jobDir, stdin, id) : await runWithProcess(jobDir, stdin);
+    const status = classify(res, config.driver);
+
+    if (status === 'internal_error') {
+      console.error(`[runner] error interno (${id}):`, res.spawnError?.message || res.stderr.slice(0, 2000));
+      return { status, stdout: '', stderr: '', exitCode: null, durationMs: res.durationMs };
+    }
+
+    // No filtrar rutas del host en los mensajes del compilador.
+    const hidePaths = (s) => s.split(jobDir + path.sep).join('').split(jobDir).join('').split('/job/').join('');
+    let stderr = hidePaths(res.stderr);
+    if (status === 'compile_error') stderr = stderr.replace(COMPILE_MARK, '').trimEnd() + '\n';
+
+    return { status, stdout: res.stdout, stderr, exitCode: res.code, durationMs: res.durationMs };
+  } finally {
+    await fs.rm(jobDir, { recursive: true, force: true, maxRetries: 3 }).catch(() => {});
+  }
+}
