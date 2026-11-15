@@ -10,6 +10,7 @@ import { openDb } from './db.mjs';
 import { registerAuth } from './auth.mjs';
 import { registerRoutes } from './routes.mjs';
 import { RunnerError } from './checker.mjs';
+import { langOf, msg } from './i18n.mjs';
 
 validateConfig();
 
@@ -48,23 +49,28 @@ app.addHook('onRequest', async (req, reply) => {
   const origin = req.headers.origin;
   const site = req.headers['sec-fetch-site'];
   if ((origin && !config.allowedOrigins.has(origin)) || (site && site === 'cross-site')) {
-    return reply.code(403).send({ error: 'Origen no permitido' });
+    return reply.code(403).send({ error: msg(langOf(req), 'badOrigin') });
   }
 });
 
 const db = openDb(config.dbFile, config.sessionDays);
 const content = await loadContent(config.contentDir);
+for (const lang of content.langs) {
+  const { missing } = content.in(lang);
+  if (missing.length) app.log.warn(`Contenido sin traducir a ${lang} (se sirve en el idioma base): ${missing.join(', ')}`);
+}
 
 const base = config.basePath;
 
 app.setErrorHandler((err, req, reply) => {
   if (err instanceof RunnerError) return reply.code(err.statusCode).send({ error: err.message });
-  if (err.validation) return reply.code(400).send({ error: 'Petición no válida' });
-  if (err.statusCode === 429) return reply.code(429).send({ error: 'Demasiadas peticiones. Espera un momento.' });
-  if (err.statusCode && err.statusCode < 500) return reply.code(err.statusCode).send({ error: 'Petición no válida' });
+  const lang = langOf(req);
+  if (err.validation) return reply.code(400).send({ error: msg(lang, 'badRequest') });
+  if (err.statusCode === 429) return reply.code(429).send({ error: msg(lang, 'tooMany') });
+  if (err.statusCode && err.statusCode < 500) return reply.code(err.statusCode).send({ error: msg(lang, 'badRequest') });
   req.log.error(err);
   // Nunca se devuelven trazas ni detalles internos al cliente.
-  return reply.code(500).send({ error: 'Error interno' });
+  return reply.code(500).send({ error: msg(lang, 'internal') });
 });
 
 // Todo el sitio (API y frontend) cuelga de la ruta base. Fuera de ella no hay nada.
@@ -96,7 +102,7 @@ await app.register(
     });
     site.setNotFoundHandler((req, reply) => {
       if ((req.method === 'GET' || req.method === 'HEAD') && !req.url.startsWith(`${base}/api/`)) return reply.sendFile('index.html');
-      return reply.code(404).send({ error: 'No encontrado' });
+      return reply.code(404).send({ error: msg(langOf(req), 'notFound') });
     });
   },
   { prefix: base },

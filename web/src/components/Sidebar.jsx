@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useApp } from '../store.jsx';
 import { BASE } from '../api.js';
+import { LangSwitch, rich, t } from '../i18n/index.jsx';
 import { IconCheck, IconExam, IconGithub, Moka } from './Icons.jsx';
 
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -15,10 +16,10 @@ function Account() {
         {me.user.avatarUrl ? <img src={me.user.avatarUrl} alt="" width="32" height="32" /> : <span className="avatar-fallback"><Moka size={22} /></span>}
         <div>
           <strong>@{me.user.login}</strong>
-          <span>progreso guardado en tu cuenta</span>
+          <span>{t('savedInAccount')}</span>
         </div>
         <button className="link-btn" onClick={logout}>
-          salir
+          {t('logout')}
         </button>
       </div>
     );
@@ -26,25 +27,25 @@ function Account() {
   return (
     <div className="account">
       <p>
-        <span className="warn">warning:</span> progreso solo local
+        <span className="warn">warning:</span> {t('localOnly')}
       </p>
       {loginFailed ? (
         <p>
-          <span className="warn">error:</span> no se ha podido iniciar sesión con GitHub; inténtalo de nuevo
+          <span className="warn">error:</span> {t('loginFailed')}
         </p>
       ) : null}
       {me.githubEnabled ? (
         <a className="btn btn-github" href={`${BASE}/api/auth/github/login`}>
-          <IconGithub /> Entrar con GitHub
+          <IconGithub /> {t('loginGithub')}
         </a>
       ) : (
         <p className="dim">
-          <span className="help">help:</span> configura la OAuth App de GitHub en <code>.env</code> para guardar el progreso
+          <span className="help">help:</span> {rich('githubHelp')}
         </p>
       )}
       {me.devLogin ? (
         <button className="link-btn" onClick={devLogin}>
-          entrar como alumno de pruebas (solo desarrollo)
+          {t('devLogin')}
         </button>
       ) : null}
     </div>
@@ -73,16 +74,17 @@ export default function Sidebar({ onNavigate }) {
         <Link to="/" className="brand" onClick={onNavigate}>
           <Moka size={30} />
           <span>
-            Aprende <em>Java</em>
+            {t('brand1')} <em>{t('brand2')}</em>
           </span>
         </Link>
+        <LangSwitch />
       </div>
 
       <Account />
 
       <label className="search">
         <span aria-hidden="true">&gt;</span>
-        <input type="search" placeholder="buscar lección…" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Buscar lección" />
+        <input type="search" placeholder={t('searchPlaceholder')} value={query} onChange={(e) => setQuery(e.target.value)} aria-label={t('searchAria')} />
       </label>
 
       {course && activeModule ? (
@@ -94,7 +96,7 @@ export default function Sidebar({ onNavigate }) {
               </button>
             ))}
           </div>
-          <nav className="units" aria-label={`Temario de ${activeModule.title}`}>
+          <nav className="units" aria-label={t('syllabusOf', { title: activeModule.title })}>
             {activeModule.units.map((unit) => {
               const lessons = unit.lessons.filter((l) => !q || norm(l.title).includes(q) || norm(unit.title).includes(q));
               if (q && lessons.length === 0) return null;
@@ -105,7 +107,7 @@ export default function Sidebar({ onNavigate }) {
                   <summary>
                     <span className="unit-num">{String(unit.number).padStart(2, '0')}</span>
                     <span className="unit-title">{unit.title}</span>
-                    <span className="unit-count">{published ? `${doneLessons}/${unit.lessons.length}` : 'pronto'}</span>
+                    <span className="unit-count">{published ? `${doneLessons}/${unit.lessons.length}` : t('soon')}</span>
                   </summary>
                   <ul>
                     {lessons.map((l) => {
@@ -137,7 +139,7 @@ export default function Sidebar({ onNavigate }) {
                           <NavLink to={`/examen/${unit.exam.slug}`} className="lesson-link is-exam" onClick={onNavigate}>
                             <span className={`dot ${isDone(unit.exam.itemId) ? 'is-done' : ''}`}>{isDone(unit.exam.itemId) ? <IconCheck width={9} height={9} /> : <IconExam />}</span>
                             <span>
-                              <b>examen</b> UT{unit.number}
+                              <b>{t('examWord')}</b> {t('unitShort', { n: unit.number })}
                             </span>
                             <span className="count">{scoreOf(unit.exam.itemId) ?? ''}</span>
                           </NavLink>
@@ -145,7 +147,7 @@ export default function Sidebar({ onNavigate }) {
                           <span className="lesson-link is-locked is-exam">
                             <span className="dot" />
                             <span>
-                              <b>examen</b> UT{unit.number}
+                              <b>{t('examWord')}</b> {t('unitShort', { n: unit.number })}
                             </span>
                           </span>
                         )}

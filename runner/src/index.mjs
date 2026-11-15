@@ -60,7 +60,7 @@ const server = http.createServer(async (req, res) => {
     } catch (e) {
       return send(res, e.statusCode === 413 ? 413 : 400, { error: 'invalid body' });
     }
-    const { source, stdin = '' } = body ?? {};
+    const { source, stdin = '', locale } = body ?? {};
     if (typeof source !== 'string' || typeof stdin !== 'string') return send(res, 400, { error: 'invalid body' });
     if (Buffer.byteLength(source) > config.maxSourceBytes || Buffer.byteLength(stdin) > config.maxStdinBytes) {
       return send(res, 413, { error: 'too large' });
@@ -69,7 +69,7 @@ const server = http.createServer(async (req, res) => {
 
     if (!(await acquire())) return send(res, 503, { error: 'busy' });
     try {
-      send(res, 200, await runJava({ source, stdin }));
+      send(res, 200, await runJava({ source, stdin, locale: typeof locale === 'string' ? locale : undefined }));
     } finally {
       release();
     }

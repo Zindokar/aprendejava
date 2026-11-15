@@ -3,6 +3,7 @@ import { api } from '../api.js';
 import CodeEditor from './CodeEditor.jsx';
 import Output from './Output.jsx';
 import { IconPlay } from './Icons.jsx';
+import { t } from '../i18n/index.jsx';
 
 /** Hook compartido: ejecuta código en el sandbox y guarda el resultado. */
 export function useRunner() {
@@ -47,18 +48,18 @@ export default function Runnable({ initial, stdin: initialStdin }) {
         <div className="codebox-actions">
           {code !== initial && (
             <button className="btn btn-ghost btn-sm" onClick={reset}>
-              Reiniciar
+              {t('reset')}
             </button>
           )}
-          <button className="btn btn-primary btn-sm" onClick={run} disabled={runner.running} title="Ejecutar (Ctrl + Enter)">
-            <IconPlay /> Ejecutar
+          <button className="btn btn-primary btn-sm" onClick={run} disabled={runner.running} title={t('runTitle')}>
+            <IconPlay /> {t('run')}
           </button>
         </div>
       </div>
       <CodeEditor key={version} value={code} onChange={setCode} onRun={run} />
       {initialStdin !== undefined && (
         <label className="stdin">
-          <span>Entrada (lo que «teclea» el usuario)</span>
+          <span>{t('stdinTyped')}</span>
           <textarea value={stdin} onChange={(e) => setStdin(e.target.value)} rows={Math.min(5, Math.max(1, stdin.split('\n').length))} spellCheck={false} />
         </label>
       )}

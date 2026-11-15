@@ -1,4 +1,4 @@
-import { java } from '../_helpers.mjs';
+import { java } from '../../_helpers.mjs';
 
 const starter = java`
 import java.util.Scanner;

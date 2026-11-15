@@ -1,0 +1,263 @@
+{
+  "title": "Learn Java",
+  "subtitle": "1st year of DAM · Programming and Development Environments",
+  "reference": "Spanish Royal Decree 450/2010 (Higher Technician in Multiplatform Application Development)",
+  "modules": {
+    "programacion": {
+      "title": "Programming",
+      "short": "PROG",
+      "description": "From your first println to object-oriented applications with collections, files and databases."
+    },
+    "entornos": {
+      "title": "Development Environments",
+      "short": "DE",
+      "description": "The tools and techniques of the trade: IDEs, testing, refactoring, Git and UML diagrams."
+    }
+  },
+  "units": {
+    "prog-ut01": {
+      "title": "Elements of a Java program",
+      "description": "Your first program, variables, data types, operators, conversions and console input/output.",
+      "lessons": [
+        "Hello, Java: your first program",
+        "Variables, identifiers and comments",
+        "Primitive data types and literals",
+        "Constants, operators and expressions",
+        "Type conversions",
+        "Console input and output"
+      ],
+      "exam": "Unit 1 exam · Elements of a program"
+    },
+    "prog-ut02": {
+      "title": "Control structures",
+      "description": "Decisions and repetition: if, switch, while, do-while and for. Step-by-step debugging.",
+      "lessons": [
+        "Conditionals: if, else if and else",
+        "Multiple selection: switch and switch expressions",
+        "The ternary operator and compound conditions",
+        "while and do-while loops",
+        "The for loop and counters",
+        "Nested loops, break and continue",
+        "Accumulators, sentinels and input validation",
+        "Tracing and debugging a program"
+      ],
+      "exam": "Unit 2 exam · Control structures"
+    },
+    "prog-ut03": {
+      "title": "Methods and modular programming",
+      "description": "Divide and conquer: methods, parameters, return values, scope and recursion.",
+      "lessons": [
+        "Defining and calling methods",
+        "Parameters and return values",
+        "Scope and lifetime of variables",
+        "Method overloading",
+        "Pass by value: primitives and references",
+        "Recursion"
+      ],
+      "exam": "Unit 3 exam · Methods"
+    },
+    "prog-ut04": {
+      "title": "Using objects and library classes",
+      "description": "A first look at OOP: creating objects, calling their methods and using the Java API.",
+      "lessons": [
+        "Objects, classes, fields and methods",
+        "Creating objects: new, constructors and references",
+        "null, shared references and the garbage collector",
+        "String in depth: methods, immutability and comparison",
+        "Math, Random and wrapper classes",
+        "Dates and times with java.time",
+        "Packages, import and the API documentation"
+      ],
+      "exam": "Unit 4 exam · Using objects"
+    },
+    "prog-ut05": {
+      "title": "Arrays and strings",
+      "description": "Static storage structures: arrays, matrices, searching, sorting and text.",
+      "lessons": [
+        "One-dimensional arrays: declaring, creating and traversing",
+        "Array algorithms: maximum, sum, search",
+        "Sorting: bubble sort, selection sort and Arrays.sort",
+        "Two-dimensional arrays (matrices)",
+        "The Arrays class and copying arrays",
+        "StringBuilder and text processing",
+        "Basic regular expressions"
+      ],
+      "exam": "Unit 5 exam · Arrays and strings"
+    },
+    "prog-ut06": {
+      "title": "Writing classes",
+      "description": "Design your own types: fields, constructors, encapsulation and static members.",
+      "lessons": [
+        "Your first class: fields and methods",
+        "Constructors and the this keyword",
+        "Encapsulation: private, getters and setters",
+        "static members and class constants",
+        "toString, equals and hashCode",
+        "Composition: objects inside objects",
+        "Enums and records",
+        "Organising code into packages, and visibility"
+      ],
+      "exam": "Unit 6 exam · Writing classes"
+    },
+    "prog-ut07": {
+      "title": "Inheritance, interfaces and polymorphism",
+      "description": "Advanced OOP features: class hierarchies, abstract classes and interfaces.",
+      "lessons": [
+        "Inheritance: extends and super",
+        "Method overriding and @Override",
+        "Polymorphism and dynamic binding",
+        "Abstract classes and methods",
+        "Interfaces and default methods",
+        "Object casting and instanceof",
+        "Inner classes, anonymous classes and lambda expressions"
+      ],
+      "exam": "Unit 7 exam · Inheritance and polymorphism"
+    },
+    "prog-ut08": {
+      "title": "Exception handling",
+      "description": "Robust programs: catching, throwing and creating exceptions.",
+      "lessons": [
+        "What an exception is, and the call stack",
+        "try, catch and finally",
+        "The exception hierarchy: checked and unchecked",
+        "Throwing exceptions: throw and throws",
+        "Custom exceptions",
+        "try-with-resources"
+      ],
+      "exam": "Unit 8 exam · Exceptions"
+    },
+    "prog-ut09": {
+      "title": "Collections and generics",
+      "description": "Dynamic data structures: lists, sets, maps, generics and streams.",
+      "lessons": [
+        "ArrayList: dynamic lists",
+        "Generic types",
+        "Iterators and the for-each loop",
+        "Sets: HashSet and TreeSet",
+        "Maps: HashMap and TreeMap",
+        "Sorting objects: Comparable and Comparator",
+        "Stacks, queues and LinkedList",
+        "Lambdas and the Stream API: filter, map and collect"
+      ],
+      "exam": "Unit 9 exam · Collections"
+    },
+    "prog-ut10": {
+      "title": "Input/output, files and graphical interfaces",
+      "description": "Data streams, text and binary files, serialisation and simple user interfaces.",
+      "lessons": [
+        "Input and output streams",
+        "Reading and writing text files",
+        "java.nio.file: Path and Files",
+        "Binary files and random access",
+        "Object serialisation",
+        "Output formatting and localisation",
+        "Graphical interfaces: windows, controls and events (JavaFX/Swing)"
+      ],
+      "exam": "Unit 10 exam · Input and output"
+    },
+    "prog-ut11": {
+      "title": "Relational databases with JDBC",
+      "description": "Connect your programs to a database: queries, updates and transactions.",
+      "lessons": [
+        "JDBC drivers and opening connections",
+        "Queries with Statement and ResultSet",
+        "PreparedStatement and SQL injection",
+        "Inserting, updating and deleting",
+        "Transactions: commit and rollback",
+        "The DAO pattern: separating data from logic"
+      ],
+      "exam": "Unit 11 exam · JDBC"
+    },
+    "prog-ut12": {
+      "title": "Object persistence",
+      "description": "Object-oriented and object-relational databases: storing and retrieving objects.",
+      "lessons": [
+        "Object-oriented databases: characteristics",
+        "Storing, retrieving, updating and deleting objects",
+        "Queries over objects and structured types",
+        "Object-relational mapping: an introduction to JPA"
+      ],
+      "exam": "Unit 12 exam · Object persistence"
+    },
+    "ed-ut01": {
+      "title": "Software development",
+      "description": "From source code to executable: languages, compilation, virtual machines and development phases.",
+      "lessons": [
+        "Program, software and hardware",
+        "Source code, object code and executable code",
+        "Programming languages: classification and paradigms",
+        "Compilers, interpreters and virtual machines (the JVM)",
+        "Phases of application development",
+        "Life cycles and agile methodologies",
+        "Roles in a development team"
+      ],
+      "exam": "Unit 1 exam · Software development"
+    },
+    "ed-ut02": {
+      "title": "Integrated development environments (IDEs)",
+      "description": "Install, configure and master an IDE to edit, compile, run and package.",
+      "lessons": [
+        "What an IDE is and what it is made of",
+        "Installing the JDK and IntelliJ IDEA / Eclipse / VS Code",
+        "Projects: structure, compilation and execution",
+        "Productive editing: autocompletion, shortcuts and templates",
+        "Plugins and customising the environment",
+        "Automation with Maven and Gradle",
+        "Building executables: JAR files"
+      ],
+      "exam": "Unit 2 exam · IDEs"
+    },
+    "ed-ut03": {
+      "title": "Designing and running tests",
+      "description": "Check that your program works: testing strategies, the debugger and JUnit.",
+      "lessons": [
+        "Types and levels of testing",
+        "Black box: equivalence classes and boundary values",
+        "White box: coverage and cyclomatic complexity",
+        "The debugger: breakpoints and inspection",
+        "Unit tests with JUnit 5",
+        "Test automation and documentation"
+      ],
+      "exam": "Unit 3 exam · Testing"
+    },
+    "ed-ut04": {
+      "title": "Optimisation and documentation",
+      "description": "Improve the code without changing what it does, track it with Git and document it.",
+      "lessons": [
+        "Refactoring: the concept and code smells",
+        "The most common refactoring patterns",
+        "Static code analysers",
+        "Version control with Git",
+        "Branches, merges and teamwork with GitHub",
+        "Documenting with Javadoc"
+      ],
+      "exam": "Unit 4 exam · Optimisation and documentation"
+    },
+    "ed-ut05": {
+      "title": "Class diagrams",
+      "description": "Structural UML: classes, attributes, methods and relationships. From diagram to code and back.",
+      "lessons": [
+        "UML and class diagram notation",
+        "Attributes, methods and visibility",
+        "Relationships: association, aggregation and composition",
+        "Inheritance, realisation and dependency",
+        "Generating code from diagrams",
+        "Reverse engineering: from code to diagram"
+      ],
+      "exam": "Unit 5 exam · Class diagrams"
+    },
+    "ed-ut06": {
+      "title": "Behaviour diagrams",
+      "description": "Dynamic UML: use cases, sequence, activity and state diagrams.",
+      "lessons": [
+        "Types of behaviour diagrams",
+        "Use case diagrams",
+        "Sequence diagrams",
+        "Collaboration (communication) diagrams",
+        "Activity diagrams",
+        "State diagrams"
+      ],
+      "exam": "Unit 6 exam · Behaviour diagrams"
+    }
+  }
+}

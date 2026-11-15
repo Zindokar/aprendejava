@@ -1,0 +1,208 @@
+# Cómo añadir y modificar el contenido
+
+Todo el temario vive en `content/` y son ficheros de texto: no hay base de datos ni panel de administración. Se edita a mano, se verifica con un comando y se reinicia el servidor.
+
+## Dónde está cada cosa
+
+```text
+content/
+  course.json                      Estructura del curso y textos en español (idioma base)
+  _helpers.mjs                     Etiqueta java`...` para escribir código en los ejercicios
+  es/                              ESPAÑOL: el contenido de referencia
+    lessons/<slug>.md                  texto de la lección
+    lessons/<slug>.exercises.mjs       ejercicios de la lección
+    exams/<slug>.mjs                   examen de la unidad
+  en/                              INGLÉS: traducción
+    course.json                        títulos y descripciones traducidos
+    lessons/…  exams/…                 mismos nombres de fichero que en es/
+  pt-BR/                           PORTUGUÉS DE BRASIL: traducción (igual que en/)
+web/src/i18n/es.js, en.js, pt-BR.js    Textos de la interfaz (botones, mensajes...)
+server/src/i18n.mjs                    Lista de idiomas y mensajes de error del servidor
+```
+
+Jerarquía: **módulo** (Programación, Entornos de Desarrollo) → **unidad de trabajo** (UT) → **lecciones** + un **examen**.
+
+## `course.json`: la estructura
+
+```json
+{
+  "id": "prog-ut02",
+  "number": 2,
+  "title": "Estructuras de control",
+  "description": "Decisiones y repeticiones: if, switch, while, do-while y for.",
+  "ra": "RA3",
+  "status": "draft",
+  "lessons": [
+    { "title": "Condicionales: if, else if y else" },
+    { "title": "Bucles while y do-while" }
+  ],
+  "exam": { "title": "Examen UT2 · Estructuras de control" }
+}
+```
+
+- `status: "draft"`: la unidad aparece como «próximamente»; solo se muestran los títulos y no hace falta ningún fichero más.
+- `status: "published"`: la unidad está abierta. Entonces **cada lección necesita un `slug`** (`{ "slug": "condicionales", "title": "..." }`) y deben existir sus ficheros en `content/es/`. El examen también lleva `slug` si existe (`"exam": { "slug": "prog-ut02", "title": "..." }`).
+- El **slug** es el nombre de los ficheros y lo que sale en la URL (`/leccion/condicionales`): minúsculas, números y guiones. Es el mismo en todos los idiomas.
+- El orden de las lecciones en la lista es el orden en que se estudian (anterior/siguiente).
+
+**Añadir una unidad**: copia un bloque de unidad dentro de `units` del módulo, cambia `id` (único), `number` y los textos, y déjala en `draft` hasta tener el contenido.
+
+**Añadir un módulo**: añade un objeto a `modules` con `id`, `code`, `title`, `short`, `description` y `units`. Dos cosas de la interfaz dan por hecho que hay dos módulos: las pestañas de la barra lateral (`.module-tabs` en `web/src/styles.css`, rejilla de dos columnas) y el texto «Dos módulos…» (`syllabusTitle` en `web/src/i18n/*.js`).
+
+## La lección: `content/es/lessons/<slug>.md`
+
+Markdown normal (títulos, listas, tablas, negrita, código). Convenciones:
+
+- **Sin título `#`**: el título sale de `course.json`. Las secciones van con `##` y forman el índice «En esta lección».
+- **Bloque ejecutable**: un bloque ` ```java-run ` lleva editor y botón «Ejecutar». Si justo debajo hay un bloque ` ```stdin `, ese texto es la entrada del programa (lo que leerá el `Scanner`).
+- Un bloque ` ```java ` normal solo se colorea; ` ```text ` es texto plano.
+- **Avisos**: una cita que empieza por `> **Moka:**` sale con la mascota; `> **Ojo:**` sale como advertencia (en inglés `> **Watch out:**`, en portugués `> **Atenção:**`). Cualquier otra cita es una nota.
+- No se admite HTML: se muestra como texto.
+
+````markdown
+## Leer números
+
+`nextInt()` lee un entero:
+
+```java-run
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        System.out.println(teclado.nextInt() * 2);
+    }
+}
+```
+```stdin
+21
+```
+
+> **Ojo:** si el usuario no escribe un número, el programa se detiene.
+````
+
+La clase tiene que llamarse siempre `Main`.
+
+## Los ejercicios: `content/es/lessons/<slug>.exercises.mjs`
+
+Es un módulo JavaScript que exporta una lista. Hay dos tipos.
+
+**De código** (`type: 'code'`):
+
+```js
+import { java } from '../../_helpers.mjs';
+
+export default [
+  {
+    id: 'bucles-1',                 // único en todo el curso; NO cambiarlo después
+    type: 'code',
+    title: 'Cuenta atrás',
+    prompt: 'Imprime los números del 3 al 1...\n\n```text\n3\n2\n1\n```',   // Markdown
+    starter: java`
+public class Main {
+    public static void main(String[] args) {
+        // Tu código aquí
+    }
+}
+`,
+    hint: 'Usa un bucle `for` que decremente.',     // opcional
+    solution: java`
+public class Main {
+    public static void main(String[] args) {
+        for (int i = 3; i >= 1; i--) System.out.println(i);
+    }
+}
+`,
+    require: [{ pattern: '\\bfor\\b', message: 'Usa un bucle `for`.' }],            // opcional
+    forbid: [{ pattern: 'println\\("3"\\)', message: 'No lo escribas a mano.' }],   // opcional
+    tests: [
+      { name: 'Cuenta de 3 a 1', expected: '3\n2\n1\n' },
+      // con entrada:  { name: '...', stdin: '5\n', expected: '...' }
+    ],
+  },
+];
+```
+
+- `starter` es el código que ve el alumno al empezar; `solution` nunca se envía al navegador.
+- `tests`: cada uno ejecuta el programa con su `stdin` y compara la salida con `expected` (se ignoran los espacios al final de cada línea y los saltos finales). El primer test es el que se usa como «entrada de ejemplo» en el editor.
+- `require` / `forbid`: expresiones regulares que el código (sin comentarios) debe o no debe contener, cada una con su mensaje. Sirven para exigir que se use lo que se está enseñando. Ojo con las barras dobles: `'\\bfor\\b'`.
+- Dentro de `` java`...` `` el código Java se escribe tal cual (`\n`, `\t` y las comillas no hay que escaparlos). En `prompt`, `hint` y `expected`, que son cadenas normales de JavaScript, `\n` es un salto de línea.
+
+**De tipo test** (`type: 'quiz'`):
+
+```js
+{
+  id: 'bucles-5',
+  type: 'quiz',
+  title: 'Cuántas vueltas',
+  prompt: '¿Cuántas veces se ejecuta el cuerpo de `for (int i = 0; i < 5; i++)`?',
+  options: ['`4`', '`5`', '`6`', 'Infinitas'],
+  answer: 1,                         // posición de la correcta, empezando en 0
+  explanation: 'i toma los valores 0, 1, 2, 3 y 4.',   // se muestra al acertar
+}
+```
+
+## El examen: `content/es/exams/<slug>.mjs`
+
+```js
+export default {
+  title: 'Examen UT2 · Estructuras de control',
+  intro: 'Diez preguntas de test (6 puntos) y dos problemas (4 puntos)...',
+  passScore: 5,
+  questions: [ { id: 'q1', prompt: '...', options: ['...', '...'], answer: 0, explanation: '...' } ],
+  problems:  [ { id: 'exam-prog-ut02-p1', title: '...', prompt: '...', starter, hint: null, solution, tests: [...] } ],
+};
+```
+
+Las preguntas son como los `quiz` y los problemas como los ejercicios de código. Nota: si hay problemas, el test vale 6 puntos y los problemas 4; si no hay, el test vale 10. En el examen no se enseña la salida esperada de los tests, solo cuáles fallan.
+
+## Reglas que conviene no romper
+
+- **No cambies un `id` de ejercicio ni un `slug` de examen ya publicados**: el progreso de los alumnos se guarda por ese identificador y lo perderían. Los títulos, enunciados, tests y soluciones sí se pueden retocar libremente.
+- Los `id` de ejercicio no se pueden repetir en todo el curso (el servidor no arranca si hay duplicados).
+- Si cambias la salida que pide un ejercicio, cambia a la vez el enunciado, la solución y los tests.
+
+## Traducciones
+
+El español (`es`) es el idioma base: una unidad existe cuando existe en español. Los demás idiomas se traducen fichero a fichero y **lo que falte se muestra en español** con un aviso; el servidor lo anota al arrancar («Contenido sin traducir a en: …»).
+
+1. **Títulos del temario**: `content/<idioma>/course.json`, por `id`. Los títulos de las lecciones van en una lista, en el mismo orden y con la misma cantidad que en `content/course.json` (si no coinciden, el servidor no arranca y dice en qué unidad).
+
+   ```json
+   {
+     "title": "Learn Java",
+     "modules": { "programacion": { "title": "Programming", "short": "PROG", "description": "..." } },
+     "units": {
+       "prog-ut02": {
+         "title": "Control structures",
+         "description": "...",
+         "lessons": ["Conditionals: if, else if and else", "while and do-while loops"],
+         "exam": "Unit 2 exam · Control structures"
+       }
+     }
+   }
+   ```
+
+2. **Lecciones, ejercicios y exámenes**: un fichero con el mismo nombre en `content/<idioma>/lessons/` o `exams/`. Es una copia completa traducida, también el código: nombres de variables, textos que imprime, `tests` y `solution`.
+3. **Los `id` de los ejercicios (y de las preguntas y problemas del examen) tienen que ser los mismos y estar en el mismo orden** que en español. Así el progreso es común: un ejercicio hecho en un idioma cuenta en todos.
+4. **Coma o punto decimal**: cada idioma ejecuta los programas con su configuración regional (`es` → es-ES y `pt-BR` → pt-BR, coma decimal; `en` → en-US, punto). Afecta a `printf("%.2f")` y a `Scanner.nextDouble()`: en inglés la entrada es `36.6` y la salida `97.9`; en español y portugués, `36,6` y `97,9`.
+
+**Añadir un idioma**: su código en `LANGS`, `LOCALES` y los mensajes de `server/src/i18n.mjs`; su configuración regional en `LOCALES` de `runner/src/run.mjs`; su diccionario en `web/src/i18n/` (y en `LANGS` de `web/src/i18n/index.jsx`); la palabra de advertencia en `web/src/components/Markdown.jsx`; y la carpeta `content/<idioma>/`.
+
+## Textos de la interfaz
+
+Botones, mensajes y la portada están en `web/src/i18n/es.js`, `en.js` y `pt-BR.js`: mismas claves en los tres. Si a un idioma le falta una clave se usa la de español. Tras cambiarlos hay que recompilar el frontend (`npm run build`).
+
+## Comprobar y publicar
+
+```bash
+npm run verify:content          # todos los idiomas
+node scripts/verify-content.mjs en   # solo uno
+```
+
+Comprueba, para cada ejercicio de código y cada problema de examen, que **la solución supera sus tests** y que **el código inicial no los supera**. Necesita el runner: en local, `npm run dev` en otra terminal; en el servidor de producción usa directamente la VM.
+
+Para publicar los cambios:
+
+- **Contenido** (`content/`) o **código del servidor**: reiniciar el servidor, porque el temario se carga al arrancar. En producción: `deploy\windows\instalar-servicio.ps1` como administrador. Si un fichero tiene un error (falta un `slug`, un `id` duplicado, los ids de una traducción no coinciden), el servidor no arranca y el motivo queda en `data\server.log`: por eso conviene pasar antes `verify:content`, que carga el temario igual que el servidor.
+- **Interfaz** (`web/`): `npm run build`. No hace falta reiniciar.

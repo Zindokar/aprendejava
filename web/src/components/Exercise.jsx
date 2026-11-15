@@ -6,6 +6,7 @@ import Output from './Output.jsx';
 import { Md } from './Markdown.jsx';
 import { useRunner } from './Runnable.jsx';
 import { IconCheck, IconPlay, Moka } from './Icons.jsx';
+import { draftKey as langDraftKey, t } from '../i18n/index.jsx';
 
 /** Editor con borrador guardado en el navegador. Reutilizado por ejercicios, examen y playground. */
 export function DraftEditor({ draftKey, starter, sampleStdin, onCodeChange, children }) {
@@ -36,11 +37,11 @@ export function DraftEditor({ draftKey, starter, sampleStdin, onCodeChange, chil
         <div className="codebox-actions">
           {code !== starter && (
             <button className="btn btn-ghost btn-sm" onClick={reset}>
-              Reiniciar
+              {t('reset')}
             </button>
           )}
-          <button className="btn btn-ghost btn-sm" onClick={run} disabled={runner.running} title="Ejecutar (Ctrl + Enter)">
-            <IconPlay /> Ejecutar
+          <button className="btn btn-ghost btn-sm" onClick={run} disabled={runner.running} title={t('runTitle')}>
+            <IconPlay /> {t('run')}
           </button>
           {children?.({ code: latest, clearRun: runner.clear })}
         </div>
@@ -48,7 +49,7 @@ export function DraftEditor({ draftKey, starter, sampleStdin, onCodeChange, chil
       <CodeEditor key={version} value={code} onChange={setCode} onRun={run} minHeight={160} />
       {sampleStdin ? (
         <div className="stdin readonly">
-          <span>Entrada de ejemplo al ejecutar</span>
+          <span>{t('sampleInput')}</span>
           <pre>{sampleStdin}</pre>
         </div>
       ) : null}
@@ -57,12 +58,7 @@ export function DraftEditor({ draftKey, starter, sampleStdin, onCodeChange, chil
   );
 }
 
-const STATUS_TEXT = {
-  runtime_error: 'El programa ha fallado durante la ejecución.',
-  timeout: 'El programa ha tardado demasiado (¿bucle infinito?).',
-  output_limit: 'El programa ha escrito demasiada salida.',
-  memory_limit: 'El programa ha agotado la memoria.',
-};
+const FAIL_STATUS = ['runtime_error', 'timeout', 'output_limit', 'memory_limit'];
 
 export function CheckResult({ result }) {
   if (!result) return null;
@@ -70,17 +66,17 @@ export function CheckResult({ result }) {
   if (result.passed) {
     return (
       <div className="check check-ok">
-        <IconCheck /> <strong>¡Correcto!</strong> {result.results?.length ? `Has superado ${result.results.length === 1 ? 'la prueba' : `las ${result.results.length} pruebas`}.` : ''}
+        <IconCheck /> <strong>{t('correct')}</strong> {result.results?.length ? (result.results.length === 1 ? t('passedOne') : t('passedMany', { n: result.results.length })) : ''}
         {result.explanation ? <div className="check-detail"><Md>{result.explanation}</Md></div> : null}
       </div>
     );
   }
-  if (result.kind === 'quiz') return <div className="check check-fail">No es esa. Repasa la lección y vuelve a intentarlo.</div>;
-  if (result.kind === 'empty') return <div className="check check-fail">Sin entregar.</div>;
+  if (result.kind === 'quiz') return <div className="check check-fail">{t('quizWrong')}</div>;
+  if (result.kind === 'empty') return <div className="check check-fail">{t('notSubmitted')}</div>;
   if (result.kind === 'rules') {
     return (
       <div className="check check-fail">
-        <strong>Casi. Falta cumplir el enunciado:</strong>
+        <strong>{t('rulesFail')}</strong>
         <ul>
           {result.messages.map((m) => (
             <li key={m}>
@@ -94,7 +90,7 @@ export function CheckResult({ result }) {
   if (result.kind === 'compile') {
     return (
       <div className="check check-fail">
-        <strong>El programa no compila.</strong>
+        <strong>{t('noCompile')}</strong>
         {result.stderr ? <pre className="stderr">{result.stderr}</pre> : null}
       </div>
     );
@@ -102,23 +98,23 @@ export function CheckResult({ result }) {
   const failed = result.results?.find((r) => !r.passed);
   return (
     <div className="check check-fail">
-      <strong>No supera la prueba «{failed?.name}».</strong>
-      {failed && STATUS_TEXT[failed.status] ? <p>{STATUS_TEXT[failed.status]}</p> : null}
+      <strong>{t('failsTest', { name: failed?.name })}</strong>
+      {failed && FAIL_STATUS.includes(failed.status) ? <p>{t(`fail_${failed.status}`)}</p> : null}
       {failed?.expected !== undefined && (
         <div className="diff">
           {failed.stdin ? (
             <div>
-              <span>Entrada</span>
+              <span>{t('input')}</span>
               <pre>{failed.stdin}</pre>
             </div>
           ) : null}
           <div>
-            <span>Salida esperada</span>
+            <span>{t('expectedOutput')}</span>
             <pre>{failed.expected}</pre>
           </div>
           <div>
-            <span>Tu salida</span>
-            <pre>{failed.actual || '(nada)'}</pre>
+            <span>{t('yourOutput')}</span>
+            <pre>{failed.actual || t('nothing')}</pre>
           </div>
         </div>
       )}
@@ -149,10 +145,10 @@ function CodeExercise({ ex, onPassed }) {
 
   return (
     <>
-      <DraftEditor draftKey={`aj:code:${ex.id}`} starter={ex.starter} sampleStdin={ex.stdin}>
+      <DraftEditor draftKey={langDraftKey(`code:${ex.id}`)} starter={ex.starter} sampleStdin={ex.stdin}>
         {({ code, clearRun }) => (
           <button className="btn btn-primary btn-sm" onClick={() => check(code, clearRun)} disabled={checking}>
-            {checking ? <span className="spinner" /> : <IconCheck />} Comprobar
+            {checking ? <span className="spinner" /> : <IconCheck />} {t('check')}
           </button>
         )}
       </DraftEditor>
@@ -184,7 +180,7 @@ function QuizExercise({ ex, onPassed }) {
     <>
       <QuizOptions name={ex.id} options={ex.options} selected={selected} onSelect={(i) => { setSelected(i); setResult(null); }} />
       <button className="btn btn-primary btn-sm" onClick={check} disabled={selected === null || checking}>
-        <IconCheck /> Comprobar
+        <IconCheck /> {t('check')}
       </button>
       <CheckResult result={result} />
     </>
@@ -214,7 +210,7 @@ export default function Exercise({ ex, number }) {
       <header className="exercise-head">
         <span className="exercise-num">{done ? <IconCheck /> : String(number).padStart(2, '0')}</span>
         <h3>{ex.title}</h3>
-        <span className="tag">{ex.type === 'quiz' ? 'test' : 'código'}</span>
+        <span className="tag">{ex.type === 'quiz' ? t('tagQuiz') : t('tagCode')}</span>
       </header>
       <div className="exercise-prompt">
         <Md>{ex.prompt}</Md>
@@ -223,7 +219,7 @@ export default function Exercise({ ex, number }) {
       {ex.hint ? (
         <div className="hint">
           <button className="link-btn" onClick={() => setShowHint((v) => !v)}>
-            {showHint ? 'Ocultar pista' : '¿Atascado? Pide una pista a Moka'}
+            {showHint ? t('hideHint') : t('askHint')}
           </button>
           {showHint ? (
             <aside className="callout callout-moka">

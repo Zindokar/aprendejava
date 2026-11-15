@@ -1563,3 +1563,37 @@ kbd {
     text-align: center;
   }
 }
+
+/* ---------- selector de idioma ---------- */
+.lang-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+.lang-switch button {
+  border: none;
+  background: none;
+  padding: 3px 7px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+}
+.lang-switch button:hover {
+  color: var(--text);
+}
+.lang-switch button.is-active {
+  background: var(--blue);
+  color: #06101f;
+}
+/* Aviso neutro (p. ej. contenido aún sin traducir), frente al .banner de error. */
+.banner.is-info {
+  border-color: var(--border-2);
+  background: var(--panel);
+  color: var(--muted);
+}

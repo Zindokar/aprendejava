@@ -6,6 +6,7 @@ import { indentWithTab } from '@codemirror/commands';
 import { HighlightStyle, indentUnit, syntaxHighlighting } from '@codemirror/language';
 import { java } from '@codemirror/lang-java';
 import { tags as t } from '@lezer/highlight';
+import { t as tr } from '../i18n/index.jsx';
 
 // Los colores salen de variables CSS para que el editor siga el tema claro/oscuro.
 const theme = EditorView.theme({
@@ -35,7 +36,7 @@ const highlight = HighlightStyle.define([
   { tag: t.operator, color: 'var(--muted)' },
 ]);
 
-export default function CodeEditor({ value, onChange, onRun, minHeight = 120, ariaLabel = 'Editor de código Java' }) {
+export default function CodeEditor({ value, onChange, onRun, minHeight = 120, ariaLabel = tr('editorAria') }) {
   const host = useRef(null);
   const handlers = useRef({ onChange, onRun });
   handlers.current = { onChange, onRun };

@@ -1,4 +1,5 @@
 import { config } from './config.mjs';
+import { BASE_LANG, LOCALES, msg } from './i18n.mjs';
 
 export class RunnerError extends Error {
   constructor(message, statusCode = 503) {
@@ -7,23 +8,26 @@ export class RunnerError extends Error {
   }
 }
 
-/** Envía código al runner aislado. El servidor web nunca ejecuta código del alumno. */
-export async function runCode(source, stdin = '') {
+/**
+ * Envía código al runner aislado. El servidor web nunca ejecuta código del alumno.
+ * `lang` es el idioma de los mensajes de error; `locale`, la configuración regional de la JVM.
+ */
+export async function runCode(source, stdin = '', { lang = BASE_LANG, locale = LOCALES[lang] } = {}) {
   let res;
   try {
     res = await fetch(`${config.runnerUrl}/run`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', authorization: `Bearer ${config.runnerToken}` },
-      body: JSON.stringify({ source, stdin }),
+      body: JSON.stringify({ source, stdin, locale }),
       signal: AbortSignal.timeout(90_000),
     });
   } catch {
-    throw new RunnerError('El servicio de ejecución no está disponible ahora mismo.');
+    throw new RunnerError(msg(lang, 'runnerDown'));
   }
-  if (res.status === 503) throw new RunnerError('Hay muchas ejecuciones en cola. Inténtalo en unos segundos.');
-  if (!res.ok) throw new RunnerError('El servicio de ejecución ha rechazado la petición.', 502);
+  if (res.status === 503) throw new RunnerError(msg(lang, 'runnerBusy'));
+  if (!res.ok) throw new RunnerError(msg(lang, 'runnerRejected'), 502);
   const out = await res.json();
-  if (out.status === 'internal_error') throw new RunnerError('Error interno del servicio de ejecución.', 502);
+  if (out.status === 'internal_error') throw new RunnerError(msg(lang, 'runnerInternal'), 502);
   return out;
 }
 
@@ -41,7 +45,7 @@ const stripComments = (src) => src.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, ' ');
  * Corrige un ejercicio de código: reglas estáticas (require/forbid) y tests de
  * entrada/salida ejecutados en el sandbox. Se detiene en el primer test fallido.
  */
-export async function checkCode(exercise, source, { reveal = true } = {}) {
+export async function checkCode(exercise, source, { reveal = true, lang = BASE_LANG, locale = LOCALES[lang] } = {}) {
   const code = stripComments(source);
   const messages = [];
   for (const r of exercise.require ?? []) if (!new RegExp(r.pattern).test(code)) messages.push(r.message);
@@ -50,8 +54,8 @@ export async function checkCode(exercise, source, { reveal = true } = {}) {
 
   const results = [];
   for (const [i, t] of exercise.tests.entries()) {
-    const run = await runCode(source, t.stdin ?? '');
-    const name = t.name ?? `Prueba ${i + 1}`;
+    const run = await runCode(source, t.stdin ?? '', { lang, locale });
+    const name = t.name ?? msg(lang, 'testName', { n: i + 1 });
     if (run.status === 'compile_error') {
       return { passed: false, kind: 'compile', stderr: run.stderr, results };
     }

@@ -5,12 +5,13 @@ import { storage, useApp } from '../store.jsx';
 import { Md } from '../components/Markdown.jsx';
 import { CheckResult, DraftEditor, QuizOptions } from '../components/Exercise.jsx';
 import { useFetch } from './Lesson.jsx';
+import { LANG, LOCALE, draftKey, t } from '../i18n/index.jsx';
 
 export default function Exam() {
   const { slug } = useParams();
   const { markDone, scoreOf } = useApp();
   const { data: exam, error } = useFetch(() => api.exam(slug), [slug]);
-  const answersKey = `aj:exam:${slug}`;
+  const answersKey = draftKey(`exam:${slug}`);
   const [answers, setAnswers] = useState(() => storage.get(answersKey, {}));
   const code = useRef({});
   const [sending, setSending] = useState(false);
@@ -19,7 +20,7 @@ export default function Exam() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    if (exam) document.title = `${exam.title} · Aprende Java`;
+    if (exam) document.title = `${exam.title} · ${t('siteTitle')}`;
   }, [exam]);
 
   if (error) return <div className="page-msg">{error}</div>;
@@ -64,25 +65,26 @@ export default function Exam() {
     <article className="lesson exam">
       <header className="lesson-head">
         <p className="crumbs">
-          <span className="pill">Examen</span>
+          <span className="pill">{t('exam')}</span>
           <span>
-            {exam.module.title} · UT{exam.unit.number} {exam.unit.title}
+            {exam.module.title} · {t('unitShort', { n: exam.unit.number })} {exam.unit.title}
           </span>
         </p>
         <h1>{exam.title}</h1>
-        {best !== null ? <p className="meta">Tu mejor nota: <strong>{best.toLocaleString('es-ES')}</strong></p> : null}
+        {best !== null ? <p className="meta">{t('bestGrade')} <strong>{best.toLocaleString(LOCALE)}</strong></p> : null}
       </header>
 
+      {exam.lang !== LANG ? <div className="banner is-info">{t('untranslated')}</div> : null}
       {result ? (
         <div className={`grade ${result.passed ? 'is-pass' : 'is-fail'}`}>
-          <span className="grade-num">{result.grade.toLocaleString('es-ES', { minimumFractionDigits: 1 })}</span>
+          <span className="grade-num">{result.grade.toLocaleString(LOCALE, { minimumFractionDigits: 1 })}</span>
           <div>
-            <strong>{result.passed ? '¡Examen aprobado!' : 'Todavía no está aprobado'}</strong>
+            <strong>{result.passed ? t('examPassed') : t('examFailed')}</strong>
             <p>
-              {result.questions.filter((q) => q.correct).length} de {result.questions.length} preguntas correctas · {result.problems.filter((p) => p.passed).length} de {result.problems.length} problemas resueltos
+              {t('examSummary', { a: result.questions.filter((q) => q.correct).length, b: result.questions.length, c: result.problems.filter((p) => p.passed).length, d: result.problems.length })}
             </p>
             <button className="btn btn-outline btn-sm" onClick={retry}>
-              Repetir el examen
+              {t('examRetry')}
             </button>
           </div>
         </div>
@@ -93,7 +95,7 @@ export default function Exam() {
       )}
 
       <section className="exam-part">
-        <h2>Parte 1 · Test</h2>
+        <h2>{t('examPart1')}</h2>
         {exam.questions.map((q, i) => {
           const r = byQuestion[q.id];
           const marks = r ? q.options.map((_, j) => (j === r.answer ? 'is-right' : j === answers[q.id] ? 'is-wrong' : '')) : null;
@@ -117,7 +119,7 @@ export default function Exam() {
       </section>
 
       <section className="exam-part">
-        <h2>Parte 2 · Problemas</h2>
+        <h2>{t('examPart2')}</h2>
         {exam.problems.map((p) => (
           <div className="exercise" key={p.id}>
             <header className="exercise-head">
@@ -126,15 +128,15 @@ export default function Exam() {
             <div className="exercise-prompt">
               <Md>{p.prompt}</Md>
             </div>
-            <DraftEditor draftKey={`aj:code:${p.id}`} starter={p.starter} sampleStdin={p.stdin} onCodeChange={(c) => (code.current[p.id] = c)} />
+            <DraftEditor draftKey={draftKey(`code:${p.id}`)} starter={p.starter} sampleStdin={p.stdin} onCodeChange={(c) => (code.current[p.id] = c)} />
             {byProblem[p.id] ? (
               byProblem[p.id].kind === 'tests' && !byProblem[p.id].passed ? (
                 <div className="check check-fail">
-                  <strong>No supera todas las pruebas.</strong>
+                  <strong>{t('failsAllTests')}</strong>
                   <ul>
-                    {byProblem[p.id].results.map((t) => (
-                      <li key={t.name}>
-                        {t.passed ? '✓' : '✗'} {t.name}
+                    {byProblem[p.id].results.map((test) => (
+                      <li key={test.name}>
+                        {test.passed ? '✓' : '✗'} {test.name}
                       </li>
                     ))}
                   </ul>
@@ -150,17 +152,17 @@ export default function Exam() {
       {!result ? (
         <div className="exam-submit">
           <p className="muted">
-            {answered} de {exam.questions.length} preguntas respondidas. Puedes ejecutar tus programas antes de entregar.
+            {t('answeredOf', { a: answered, n: exam.questions.length })}
           </p>
           {sendError ? <div className="check check-fail">{sendError}</div> : null}
           <button className="btn btn-primary btn-lg" onClick={submit} disabled={sending}>
-            {sending ? <span className="spinner" /> : null} {sending ? 'Corrigiendo…' : 'Entregar examen'}
+            {sending ? <span className="spinner" /> : null} {sending ? t('grading') : t('submitExam')}
           </button>
         </div>
       ) : (
         <div className="exam-submit">
           <Link className="btn btn-outline" to="/">
-            Volver al temario
+            {t('backToSyllabus')}
           </Link>
         </div>
       )}

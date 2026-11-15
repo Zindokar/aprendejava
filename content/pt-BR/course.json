@@ -1,0 +1,263 @@
+{
+  "title": "Aprenda Java",
+  "subtitle": "1º ano de DAM · Programação e Ambientes de Desenvolvimento",
+  "reference": "Real Decreto 450/2010 da Espanha (Técnico Superior em Desenvolvimento de Aplicações Multiplataforma)",
+  "modules": {
+    "programacion": {
+      "title": "Programação",
+      "short": "PROG",
+      "description": "Do seu primeiro println a aplicações orientadas a objetos com coleções, arquivos e bancos de dados."
+    },
+    "entornos": {
+      "title": "Ambientes de Desenvolvimento",
+      "short": "AD",
+      "description": "As ferramentas e técnicas do ofício: IDE, testes, refatoração, Git e diagramas UML."
+    }
+  },
+  "units": {
+    "prog-ut01": {
+      "title": "Elementos de um programa Java",
+      "description": "Seu primeiro programa, variáveis, tipos de dados, operadores, conversões e entrada/saída pelo console.",
+      "lessons": [
+        "Olá, Java: seu primeiro programa",
+        "Variáveis, identificadores e comentários",
+        "Tipos de dados primitivos e literais",
+        "Constantes, operadores e expressões",
+        "Conversões de tipo",
+        "Entrada e saída pelo console"
+      ],
+      "exam": "Prova UT1 · Elementos de um programa"
+    },
+    "prog-ut02": {
+      "title": "Estruturas de controle",
+      "description": "Decisões e repetições: if, switch, while, do-while e for. Depuração passo a passo.",
+      "lessons": [
+        "Condicionais: if, else if e else",
+        "Seleção múltipla: switch e expressões switch",
+        "Operador ternário e condições compostas",
+        "Laços while e do-while",
+        "Laço for e contadores",
+        "Laços aninhados, break e continue",
+        "Acumuladores, sentinelas e validação de entrada",
+        "Rastreio e depuração de um programa"
+      ],
+      "exam": "Prova UT2 · Estruturas de controle"
+    },
+    "prog-ut03": {
+      "title": "Métodos e programação modular",
+      "description": "Dividir para conquistar: métodos, parâmetros, valores de retorno, escopo e recursividade.",
+      "lessons": [
+        "Definir e chamar métodos",
+        "Parâmetros e valor de retorno",
+        "Escopo e tempo de vida das variáveis",
+        "Sobrecarga de métodos",
+        "Passagem por valor: primitivos e referências",
+        "Recursividade"
+      ],
+      "exam": "Prova UT3 · Métodos"
+    },
+    "prog-ut04": {
+      "title": "Uso de objetos e classes da biblioteca",
+      "description": "Primeiro contato com a POO: criar objetos, chamar seus métodos e usar a API do Java.",
+      "lessons": [
+        "Objetos, classes, atributos e métodos",
+        "Criar objetos: new, construtores e referências",
+        "null, referências compartilhadas e coletor de lixo",
+        "String a fundo: métodos, imutabilidade e comparação",
+        "Math, Random e classes wrapper",
+        "Datas e horas com java.time",
+        "Pacotes, import e a documentação da API"
+      ],
+      "exam": "Prova UT4 · Uso de objetos"
+    },
+    "prog-ut05": {
+      "title": "Arrays e strings",
+      "description": "Estruturas de armazenamento estáticas: arrays, matrizes, busca, ordenação e texto.",
+      "lessons": [
+        "Arrays unidimensionais: declarar, criar e percorrer",
+        "Algoritmos com arrays: máximo, soma, busca",
+        "Ordenação: bolha, seleção e Arrays.sort",
+        "Arrays bidimensionais (matrizes)",
+        "A classe Arrays e cópia de arrays",
+        "StringBuilder e processamento de texto",
+        "Expressões regulares básicas"
+      ],
+      "exam": "Prova UT5 · Arrays e strings"
+    },
+    "prog-ut06": {
+      "title": "Desenvolvimento de classes",
+      "description": "Projete seus próprios tipos: atributos, construtores, encapsulamento e membros estáticos.",
+      "lessons": [
+        "Sua primeira classe: atributos e métodos",
+        "Construtores e a palavra this",
+        "Encapsulamento: private, getters e setters",
+        "Membros static e constantes de classe",
+        "toString, equals e hashCode",
+        "Composição: objetos dentro de objetos",
+        "Enumerações (enum) e records",
+        "Organizar o código em pacotes e visibilidade"
+      ],
+      "exam": "Prova UT6 · Desenvolvimento de classes"
+    },
+    "prog-ut07": {
+      "title": "Herança, interfaces e polimorfismo",
+      "description": "Recursos avançados da POO: hierarquias de classes, classes abstratas e interfaces.",
+      "lessons": [
+        "Herança: extends e super",
+        "Sobrescrita de métodos e @Override",
+        "Polimorfismo e ligação dinâmica",
+        "Classes e métodos abstratos",
+        "Interfaces e métodos default",
+        "Casting de objetos e instanceof",
+        "Classes internas, anônimas e expressões lambda"
+      ],
+      "exam": "Prova UT7 · Herança e polimorfismo"
+    },
+    "prog-ut08": {
+      "title": "Tratamento de exceções",
+      "description": "Programas robustos: capturar, lançar e criar exceções.",
+      "lessons": [
+        "O que é uma exceção e a pilha de chamadas",
+        "try, catch e finally",
+        "Hierarquia de exceções: checked e unchecked",
+        "Lançar exceções: throw e throws",
+        "Exceções próprias",
+        "try-with-resources"
+      ],
+      "exam": "Prova UT8 · Exceções"
+    },
+    "prog-ut09": {
+      "title": "Coleções e genéricos",
+      "description": "Estruturas dinâmicas de dados: listas, conjuntos, mapas, genéricos e streams.",
+      "lessons": [
+        "ArrayList: listas dinâmicas",
+        "Tipos genéricos",
+        "Iteradores e laço for-each",
+        "Conjuntos: HashSet e TreeSet",
+        "Mapas: HashMap e TreeMap",
+        "Ordenar objetos: Comparable e Comparator",
+        "Pilhas, filas e LinkedList",
+        "Lambdas e Stream API: filter, map e collect"
+      ],
+      "exam": "Prova UT9 · Coleções"
+    },
+    "prog-ut10": {
+      "title": "Entrada/saída, arquivos e interfaces gráficas",
+      "description": "Fluxos de dados, arquivos de texto e binários, serialização e interfaces de usuário simples.",
+      "lessons": [
+        "Fluxos (streams) de entrada e saída",
+        "Ler e escrever arquivos de texto",
+        "java.nio.file: Path e Files",
+        "Arquivos binários e acesso aleatório",
+        "Serialização de objetos",
+        "Formato de saída e localização",
+        "Interfaces gráficas: janelas, controles e eventos (JavaFX/Swing)"
+      ],
+      "exam": "Prova UT10 · Entrada e saída"
+    },
+    "prog-ut11": {
+      "title": "Bancos de dados relacionais com JDBC",
+      "description": "Conecte seus programas a um banco de dados: consultas, atualizações e transações.",
+      "lessons": [
+        "Conectores JDBC e estabelecimento de conexões",
+        "Consultas com Statement e ResultSet",
+        "PreparedStatement e injeção de SQL",
+        "Inserção, modificação e exclusão",
+        "Transações: commit e rollback",
+        "Padrão DAO: separar os dados da lógica"
+      ],
+      "exam": "Prova UT11 · JDBC"
+    },
+    "prog-ut12": {
+      "title": "Persistência de objetos",
+      "description": "Bancos de dados orientados a objetos e objeto-relacionais: armazenar e recuperar objetos.",
+      "lessons": [
+        "Bancos de dados orientados a objetos: características",
+        "Armazenar, recuperar, modificar e excluir objetos",
+        "Consultas sobre objetos e tipos estruturados",
+        "Mapeamento objeto-relacional: introdução à JPA"
+      ],
+      "exam": "Prova UT12 · Persistência de objetos"
+    },
+    "ed-ut01": {
+      "title": "Desenvolvimento de software",
+      "description": "Do código-fonte ao executável: linguagens, compilação, máquinas virtuais e fases do desenvolvimento.",
+      "lessons": [
+        "Programa, software e hardware",
+        "Código-fonte, código-objeto e código executável",
+        "Linguagens de programação: classificação e paradigmas",
+        "Compiladores, interpretadores e máquinas virtuais (a JVM)",
+        "Fases do desenvolvimento de uma aplicação",
+        "Ciclos de vida e metodologias ágeis",
+        "Papéis em uma equipe de desenvolvimento"
+      ],
+      "exam": "Prova UT1 · Desenvolvimento de software"
+    },
+    "ed-ut02": {
+      "title": "Ambientes integrados de desenvolvimento (IDE)",
+      "description": "Instale, configure e domine uma IDE para editar, compilar, executar e empacotar.",
+      "lessons": [
+        "O que é uma IDE e quais componentes ela tem",
+        "Instalar o JDK e IntelliJ IDEA / Eclipse / VS Code",
+        "Projetos: estrutura, compilação e execução",
+        "Edição produtiva: autocompletar, atalhos e modelos",
+        "Plugins e personalização do ambiente",
+        "Automação com Maven e Gradle",
+        "Gerar executáveis: arquivos JAR"
+      ],
+      "exam": "Prova UT2 · IDE"
+    },
+    "ed-ut03": {
+      "title": "Projeto e realização de testes",
+      "description": "Verifique se o seu programa funciona: estratégias de teste, depurador e JUnit.",
+      "lessons": [
+        "Tipos e níveis de teste",
+        "Caixa-preta: classes de equivalência e valores-limite",
+        "Caixa-branca: cobertura e complexidade ciclomática",
+        "O depurador: pontos de parada e inspeção",
+        "Testes unitários com JUnit 5",
+        "Automação e documentação de testes"
+      ],
+      "exam": "Prova UT3 · Testes"
+    },
+    "ed-ut04": {
+      "title": "Otimização e documentação",
+      "description": "Melhore o código sem mudar o que ele faz, controle-o com Git e documente-o.",
+      "lessons": [
+        "Refatoração: conceito e maus cheiros",
+        "Padrões de refatoração mais usados",
+        "Analisadores estáticos de código",
+        "Controle de versões com Git",
+        "Ramos, fusões e trabalho em equipe com o GitHub",
+        "Documentar com Javadoc"
+      ],
+      "exam": "Prova UT4 · Otimização e documentação"
+    },
+    "ed-ut05": {
+      "title": "Diagramas de classes",
+      "description": "UML estrutural: classes, atributos, métodos e relacionamentos. Do diagrama ao código e vice-versa.",
+      "lessons": [
+        "UML e a notação do diagrama de classes",
+        "Atributos, métodos e visibilidade",
+        "Relacionamentos: associação, agregação e composição",
+        "Herança, realização e dependência",
+        "Gerar código a partir de diagramas",
+        "Engenharia reversa: do código ao diagrama"
+      ],
+      "exam": "Prova UT5 · Diagramas de classes"
+    },
+    "ed-ut06": {
+      "title": "Diagramas de comportamento",
+      "description": "UML dinâmico: casos de uso, sequência, atividade e estados.",
+      "lessons": [
+        "Tipos de diagramas de comportamento",
+        "Diagramas de casos de uso",
+        "Diagramas de sequência",
+        "Diagramas de colaboração (comunicação)",
+        "Diagramas de atividade",
+        "Diagramas de estados"
+      ],
+      "exam": "Prova UT6 · Diagramas de comportamento"
+    }
+  }
+}

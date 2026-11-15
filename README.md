@@ -1,13 +1,13 @@
 # Aprende Java
 
-Curso interactivo de Java en español para **1º de DAM**: módulos de **Programación (0485)** y **Entornos de Desarrollo (0487)**, con lecciones, ejercicios que se compilan y ejecutan en un sandbox, exámenes por unidad de trabajo y progreso vinculado a GitHub.
+Curso interactivo de Java (en español, inglés y portugués de Brasil) para **1º de DAM**: módulos de **Programación (0485)** y **Entornos de Desarrollo (0487)**, con lecciones, ejercicios que se compilan y ejecutan en un sandbox, exámenes por unidad de trabajo y progreso vinculado a GitHub.
 
 ## Estado
 
 | Parte | Estado |
 | --- | --- |
 | Temario completo (18 UT, lecciones y exámenes) | Esbozado en `content/course.json` |
-| Programación · UT1 (6 lecciones, 31 ejercicios, examen) | Implementada y verificada |
+| Programación · UT1 (6 lecciones, 31 ejercicios, examen) | Implementada y verificada, en los tres idiomas |
 | Resto de unidades | Solo títulos («próximamente») |
 | Playground y corrección automática | Funciona; en producción, driver `docker` con gVisor en una VM aparte |
 | Login con GitHub y sincronización de progreso | Funciona en producción (GitHub App) |
@@ -29,11 +29,11 @@ Para trabajar en el frontend con recarga en caliente: `npm run dev` en una termi
 ## Estructura
 
 ```text
-content/   Temario: course.json, lecciones (.md), ejercicios y exámenes (.mjs)
+content/   Temario: course.json y, por idioma, lecciones (.md), ejercicios y exámenes (.mjs)
 server/    API (Fastify) + SQLite: contenido, corrección, sesiones, progreso
 runner/    Servicio de ejecución aislada de Java (sin dependencias)
 web/       Frontend (React + Vite + CodeMirror)
-docs/      Diseño de seguridad y despliegue en Windows Server
+docs/      Guía de contenido, diseño de seguridad y despliegue en Windows Server
 scripts/   dev.mjs (arranque local), verify-content.mjs y probar-sandbox.mjs
 deploy/    Scripts de despliegue (servicio de Windows, VM del runner)
 ```
@@ -47,13 +47,18 @@ deploy/    Scripts de despliegue (servicio de Windows, VM del runner)
 
 ## Añadir contenido
 
+Guía completa en [docs/CONTENIDO.md](docs/CONTENIDO.md): estructura de `course.json`, formato de lecciones, ejercicios y exámenes, y cómo se traducen. En resumen:
+
 1. En `content/course.json`, pon la unidad en `"status": "published"` y da a cada lección un `slug`.
-2. Crea `content/lessons/<slug>.md`. Los bloques ` ```java-run ` son ejecutables; si van seguidos de un bloque ` ```stdin `, ese texto es la entrada del programa. Las citas que empiezan por `**Moka:**` u `**Ojo:**` se muestran como avisos.
-3. Crea `content/lessons/<slug>.exercises.mjs` con ejercicios de tipo `code` (con `tests`, `solution` y reglas opcionales `require` / `forbid`) o `quiz`.
-4. Crea `content/exams/<slug>.mjs` con `questions` y `problems`.
-5. Con `npm run dev` en marcha, ejecuta `npm run verify:content`: comprueba que cada solución supera sus tests y que el código inicial no.
+2. Crea `content/es/lessons/<slug>.md` (texto) y `content/es/lessons/<slug>.exercises.mjs` (ejercicios `code` y `quiz`).
+3. Crea `content/es/exams/<slug>.mjs` con `questions` y `problems`.
+4. Opcional: las traducciones, con los mismos nombres de fichero, en `content/en/` y `content/pt-BR/`. Lo que falte se muestra en español.
+5. Ejecuta `npm run verify:content`: comprueba en cada idioma que cada solución supera sus tests y que el código inicial no.
 6. Reinicia el servidor (el contenido se carga al arrancar).
 
+## Idiomas
+
+El sitio está en español (idioma base), inglés y portugués de Brasil. El visitante ve el de su navegador y puede cambiarlo con el selector ES / EN / PT; un enlace con `?lang=en` lo fija. La interfaz sale de `web/src/i18n/`, el temario de `content/<idioma>/` y los programas se ejecutan con la configuración regional de cada idioma (coma decimal en español y portugués, punto en inglés). El progreso es común a todos los idiomas.
 ## Producción
 
 Publicado en <https://aleprofe.es/aprendejava> (Windows Server, detrás del Apache de XAMPP). Detalles y pendientes en [docs/DESPLIEGUE-ALEPROFE.md](docs/DESPLIEGUE-ALEPROFE.md). El runner corre en una VM de Hyper-V del mismo servidor (Debian + Docker + gVisor), aislada en un conmutador interno; el diseño está en [docs/PLAYGROUND-SEGURIDAD.md](docs/PLAYGROUND-SEGURIDAD.md) y las pruebas se repiten con `node scripts/probar-sandbox.mjs`.

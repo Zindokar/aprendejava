@@ -31,7 +31,8 @@ export const config = {
   appSecret: process.env.APP_SECRET || '',
   dbFile: path.resolve(root, process.env.DB_FILE || './data/aprendejava.db'),
   contentDir: path.join(root, 'content'),
-  webDist: path.join(root, 'web', 'dist'),
+  // WEB_DIST permite probar un build nuevo en otra instancia sin tocar el que está publicado.
+  webDist: path.resolve(root, process.env.WEB_DIST || 'web/dist'),
   github: {
     clientId: process.env.GITHUB_CLIENT_ID || '',
     clientSecret: process.env.GITHUB_CLIENT_SECRET || '',

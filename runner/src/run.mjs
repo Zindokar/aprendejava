@@ -10,7 +10,10 @@ import { config } from './config.mjs';
  * compila en memoria y ejecuta la primera clase del fichero, así el nombre del
  * fichero nunca depende del código del alumno (evita cualquier inyección en rutas).
  */
-const jvmFlags = () => [
+// Configuraciones regionales admitidas (lista cerrada: nada del cliente llega a la línea de comandos).
+const LOCALES = { 'es-ES': ['es', 'ES'], 'en-US': ['en', 'US'], 'pt-BR': ['pt', 'BR'] };
+
+const jvmFlags = (locale) => [
   `-Xmx${config.heapMb}m`,
   '-Xss1m',
   '-XX:MaxMetaspaceSize=96m',
@@ -19,9 +22,10 @@ const jvmFlags = () => [
   '-XX:-UsePerfData',
   '-Xshare:auto',
   '-Djava.awt.headless=true',
-  // Configuración regional fija (la de los PC del aula): coma decimal en printf y Scanner.
-  '-Duser.language=es',
-  '-Duser.country=ES',
+  // Configuración regional según el idioma del curso: decide la coma o el punto decimal en
+  // printf y Scanner. Por defecto, la de los PC del aula (es-ES).
+  `-Duser.language=${(LOCALES[locale] ?? LOCALES['es-ES'])[0]}`,
+  `-Duser.country=${(LOCALES[locale] ?? LOCALES['es-ES'])[1]}`,
   '-Dfile.encoding=UTF-8',
   '-Dstdout.encoding=UTF-8',
   '-Dstderr.encoding=UTF-8',
@@ -91,7 +95,7 @@ function execCapture(cmd, args, { cwd, env, stdin, timeoutMs, maxOutput, onTimeo
   });
 }
 
-async function runWithProcess(jobDir, stdin) {
+async function runWithProcess(jobDir, stdin, locale) {
   // SOLO DESARROLLO: sin aislamiento. validateConfig() impide usarlo en producción.
   const javaBin = process.env.JAVA_HOME
     ? path.join(process.env.JAVA_HOME, 'bin', process.platform === 'win32' ? 'java.exe' : 'java')
@@ -99,7 +103,7 @@ async function runWithProcess(jobDir, stdin) {
   // Entorno mínimo: el código ejecutado no hereda secretos (RUNNER_TOKEN, etc.).
   const env = { PATH: process.env.PATH ?? '', TEMP: jobDir, TMP: jobDir, TMPDIR: jobDir };
   if (process.env.SystemRoot) env.SystemRoot = process.env.SystemRoot;
-  return execCapture(javaBin, [...jvmFlags(), 'Main.java'], {
+  return execCapture(javaBin, [...jvmFlags(locale), 'Main.java'], {
     cwd: jobDir,
     env,
     stdin,
@@ -108,7 +112,7 @@ async function runWithProcess(jobDir, stdin) {
   });
 }
 
-async function runWithDocker(jobDir, stdin, id) {
+async function runWithDocker(jobDir, stdin, id, locale) {
   const name = `aj-run-${id}`;
   const args = [
     'run', '--rm', '-i',
@@ -131,7 +135,7 @@ async function runWithDocker(jobDir, stdin, id) {
     '--log-driver', 'none',
     '--volume', `${jobDir}:/job:ro`,
     config.image,
-    'java', ...jvmFlags(), '/job/Main.java',
+    'java', ...jvmFlags(locale), '/job/Main.java',
   ];
   const killContainer = () => execFile('docker', ['kill', name], { windowsHide: true }, () => {});
   return execCapture('docker', args, {
@@ -159,7 +163,7 @@ function classify(res, driver) {
   return 'runtime_error';
 }
 
-export async function runJava({ source, stdin = '' }) {
+export async function runJava({ source, stdin = '', locale }) {
   const id = randomBytes(8).toString('hex');
   const jobDir = await fs.mkdtemp(path.join(os.tmpdir(), 'aj-job-'));
   try {
@@ -167,7 +171,7 @@ export async function runJava({ source, stdin = '' }) {
     if (process.platform !== 'win32') await fs.chmod(jobDir, 0o755);
 
     const res =
-      config.driver === 'docker' ? await runWithDocker(jobDir, stdin, id) : await runWithProcess(jobDir, stdin);
+      config.driver === 'docker' ? await runWithDocker(jobDir, stdin, id, locale) : await runWithProcess(jobDir, stdin, locale);
     const status = classify(res, config.driver);
 
     if (status === 'internal_error') {

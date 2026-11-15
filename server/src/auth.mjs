@@ -1,5 +1,6 @@
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { config } from './config.mjs';
+import { langOf, msg } from './i18n.mjs';
 
 // Las cookies se limitan a la ruta del sitio: publicado en /aprendejava, el navegador no las
 // envía al resto de aplicaciones del dominio.
@@ -40,7 +41,7 @@ export function registerAuth(app, db) {
 
   app.get('/api/auth/github/login', async (req, reply) => {
     if (!config.github.clientId || !config.github.clientSecret) {
-      return reply.code(503).send({ error: 'El inicio de sesión con GitHub no está configurado.' });
+      return reply.code(503).send({ error: msg(langOf(req), 'githubOff') });
     }
     const state = randomBytes(24).toString('base64url');
     reply.setCookie(STATE_COOKIE, state, { ...cookieBase, maxAge: 600 });

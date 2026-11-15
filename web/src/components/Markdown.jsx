@@ -67,7 +67,8 @@ const components = {
   blockquote({ node, children }) {
     const firstP = node.children.find((c) => c.tagName === 'p');
     const strong = firstP?.children?.[0]?.tagName === 'strong' ? hastText(firstP.children[0]) : '';
-    const kind = strong.startsWith('Moka') ? 'moka' : strong.startsWith('Ojo') ? 'warn' : 'note';
+    // Avisos: **Moka:** (la mascota) y la palabra de advertencia de cada idioma.
+    const kind = strong.startsWith('Moka') ? 'moka' : /^(Ojo|Watch out|Atenção)/.test(strong) ? 'warn' : 'note';
     return (
       <aside className={`callout callout-${kind}`}>
         {kind === 'moka' ? <Moka size={30} /> : <span className="callout-icon">{kind === 'warn' ? '!' : 'i'}</span>}

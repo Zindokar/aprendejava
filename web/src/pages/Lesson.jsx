@@ -5,6 +5,7 @@ import { useApp } from '../store.jsx';
 import LessonBody, { slugify } from '../components/Markdown.jsx';
 import Exercise from '../components/Exercise.jsx';
 import { IconClock, IconCode, Moka } from '../components/Icons.jsx';
+import { LANG, t } from '../i18n/index.jsx';
 
 export function useFetch(loader, deps) {
   const [state, setState] = useState({ data: null, error: null });
@@ -31,7 +32,7 @@ export default function Lesson() {
     window.scrollTo(0, 0);
   }, [slug]);
   useEffect(() => {
-    if (lesson) document.title = `${lesson.title} · Aprende Java`;
+    if (lesson) document.title = `${lesson.title} · ${t('siteTitle')}`;
   }, [lesson]);
 
   const toc = useMemo(
@@ -54,31 +55,32 @@ export default function Lesson() {
         <header className="lesson-head">
           <p className="crumbs">
             <span className="pill">
-              Lección {pad(lesson.index)} de {pad(lesson.total)}
+              {t('lessonOf', { i: pad(lesson.index), n: pad(lesson.total) })}
             </span>
             <span>
-              {lesson.module.title} · UT{lesson.unit.number} {lesson.unit.title}
+              {lesson.module.title} · {t('unitShort', { n: lesson.unit.number })} {lesson.unit.title}
             </span>
           </p>
           <h1>{lesson.title}</h1>
           <p className="meta">
             <span>
-              <IconClock /> {lesson.minutes} min de lectura
+              <IconClock /> {t('minRead', { n: lesson.minutes })}
             </span>
             <span>
-              <IconCode /> {lesson.exercises.length} ejercicios
+              <IconCode /> {t('nExercises', { n: lesson.exercises.length })}
             </span>
           </p>
         </header>
 
+        {lesson.lang !== LANG ? <div className="banner is-info">{t('untranslated')}</div> : null}
         <LessonBody body={lesson.body} />
 
         <section className="exercises" id="ejercicios">
           <header>
-            <p className="eyebrow">Practica</p>
-            <h2>Ejercicios</h2>
+            <p className="eyebrow">{t('practice')}</p>
+            <h2>{t('exercises')}</h2>
             <p className="muted">
-              {done} de {lesson.exercises.length} completados
+              {t('doneOf', { d: done, n: lesson.exercises.length })}
             </p>
             <div className="progress">
               <i style={{ width: `${(done / Math.max(1, lesson.exercises.length)) * 100}%` }} />
@@ -92,7 +94,7 @@ export default function Lesson() {
         <nav className="lesson-nav">
           {lesson.prev ? (
             <Link to={`/leccion/${lesson.prev.slug}`}>
-              <span>← Anterior</span>
+              <span>{t('prev')}</span>
               {lesson.prev.title}
             </Link>
           ) : (
@@ -100,7 +102,7 @@ export default function Lesson() {
           )}
           {lesson.next ? (
             <Link className="is-next" to={`/${lesson.next.kind === 'exam' ? 'examen' : 'leccion'}/${lesson.next.slug}`}>
-              <span>Siguiente →</span>
+              <span>{t('next')}</span>
               {lesson.next.title}
             </Link>
           ) : null}
@@ -108,7 +110,7 @@ export default function Lesson() {
       </article>
 
       <aside className="toc">
-        <p>En esta lección</p>
+        <p>{t('inThisLesson')}</p>
         <ol>
           {toc.map((h, i) => (
             <li key={h.id}>
@@ -122,8 +124,8 @@ export default function Lesson() {
         <a className="toc-cta" href="#ejercicios">
           <Moka size={26} />
           <span>
-            <strong>Ir a los ejercicios</strong>
-            {lesson.exercises.length} retos para practicar
+            <strong>{t('goToExercises')}</strong>
+            {t('nChallenges', { n: lesson.exercises.length })}
           </span>
         </a>
       </aside>

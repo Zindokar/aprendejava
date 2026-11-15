@@ -1,18 +1,22 @@
-import { Link, useSearchParams } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { useApp } from '../store.jsx';
 import { highlightJava } from '../components/Markdown.jsx';
 import { Moka } from '../components/Icons.jsx';
+import { rich, t } from '../i18n/index.jsx';
 
 const HERO_CODE = `public class Main {
     public static void main(String[] args) {
         String futuro = "Java";
-        System.out.println("Aprende " + futuro);
+        System.out.println("${t('heroString')}" + futuro);
     }
 }`;
 
 export default function Home() {
   const { course, isDone } = useApp();
-  const [params] = useSearchParams();
+  useEffect(() => {
+    if (course) document.title = `${course.title} · ${course.subtitle}`;
+  }, [course]);
   if (!course) return null;
 
   const published = course.modules.flatMap((m) => m.units).filter((u) => u.status === 'published');
@@ -25,8 +29,6 @@ export default function Home() {
 
   return (
     <div className="home">
-      {params.get('login') === 'error' ? <div className="banner">No se ha podido iniciar sesión con GitHub. Inténtalo de nuevo.</div> : null}
-
       <section className="hero">
         <div className="hero-window">
           <div className="window-bar">
@@ -43,29 +45,27 @@ export default function Home() {
             <div>
               <span className="prompt">$</span> java Main
             </div>
-            <div className="term-out">Aprende Java</div>
+            <div className="term-out">{t('heroString')}Java</div>
           </div>
           <Moka size={56} className="hero-moka" />
         </div>
 
         <h1>
-          Aprende <em>Java</em>
+          {t('heroLine1')} <em>Java</em>
           <br />
-          desde cero
+          {t('heroLine2')}
         </h1>
-        <p className="lead">
-          El temario oficial de <strong>Programación</strong> y <strong>Entornos de Desarrollo</strong> de 1º de DAM, paso a paso y con ejercicios que se compilan y ejecutan de verdad en cada lección.
-        </p>
+        <p className="lead">{rich('lead')}</p>
         <ul className="chips">
-          <li>{totalUnits} unidades de trabajo</li>
-          <li>{lessons.length} lecciones disponibles</li>
-          <li>{exerciseCount} ejercicios</li>
+          <li>{t('chipUnits', { n: totalUnits })}</li>
+          <li>{t('chipLessons', { n: lessons.length })}</li>
+          <li>{t('chipExercises', { n: exerciseCount })}</li>
           <li>Java 21</li>
         </ul>
         <div className="hero-actions">
           {next ? (
             <Link className="btn btn-primary btn-lg" to={`/leccion/${next.slug}`}>
-              {started ? 'Continuar donde lo dejaste' : 'Comenzar primera lección'} →
+              {started ? t('continueWhere') : t('startFirst')} →
             </Link>
           ) : null}
           <Link className="btn btn-outline btn-lg" to="/playground">
@@ -73,36 +73,28 @@ export default function Home() {
           </Link>
         </div>
         <a className="scroll-hint" href="#temario">
-          Ver el temario ↓
+          {t('seeSyllabus')}
         </a>
       </section>
 
       <section className="how">
-        <p className="eyebrow">Cómo funciona</p>
-        <h2>Lee, practica y demuestra lo que sabes</h2>
+        <p className="eyebrow">{t('howEyebrow')}</p>
+        <h2>{t('howTitle')}</h2>
         <div className="how-grid">
-          <article>
-            <span>01</span>
-            <h3>Lee la lección</h3>
-            <p>Explicaciones cortas con ejemplos que puedes modificar y ejecutar con un clic, sin instalar nada.</p>
-          </article>
-          <article>
-            <span>02</span>
-            <h3>Resuelve los retos</h3>
-            <p>Tu código se compila con el JDK real. Si falla, ves el error del compilador y Moka te da una pista.</p>
-          </article>
-          <article>
-            <span>03</span>
-            <h3>Aprueba el examen</h3>
-            <p>Cada unidad de trabajo termina con un examen de test y problemas, corregido al momento y con nota.</p>
-          </article>
+          {[1, 2, 3].map((n) => (
+            <article key={n}>
+              <span>0{n}</span>
+              <h3>{t(`how${n}Title`)}</h3>
+              <p>{t(`how${n}Text`)}</p>
+            </article>
+          ))}
         </div>
       </section>
 
       <section className="syllabus" id="temario">
-        <p className="eyebrow">Temario</p>
-        <h2>Dos módulos, {totalUnits} unidades de trabajo</h2>
-        <p className="muted">Organizado según los resultados de aprendizaje (RA) del {course.reference}.</p>
+        <p className="eyebrow">{t('syllabusEyebrow')}</p>
+        <h2>{t('syllabusTitle', { n: totalUnits })}</h2>
+        <p className="muted">{t('syllabusOrganized', { reference: course.reference })}</p>
 
         {course.modules.map((mod) => (
           <div className="module" key={mod.id}>
@@ -121,7 +113,7 @@ export default function Home() {
                     <header>
                       <span className="unit-num">UT{String(unit.number).padStart(2, '0')}</span>
                       <span className="tag">{unit.ra}</span>
-                      {live ? null : <span className="tag tag-soon">próximamente</span>}
+                      {live ? null : <span className="tag tag-soon">{t('comingSoon')}</span>}
                     </header>
                     <h4>{unit.title}</h4>
                     <p>{unit.description}</p>
@@ -129,13 +121,13 @@ export default function Home() {
                       {unit.lessons.map((l) => (
                         <li key={l.title}>
                           {live ? <Link to={`/leccion/${l.slug}`}>{l.title}</Link> : l.title}
-                          {live ? <span>{l.exerciseIds.length} ejercicios</span> : null}
+                          {live ? <span>{t('nExercises', { n: l.exerciseIds.length })}</span> : null}
                         </li>
                       ))}
                       {unit.exam ? (
                         <li className="exam-row">
                           {live ? <Link to={`/examen/${unit.exam.slug}`}>{unit.exam.title}</Link> : unit.exam.title}
-                          <span>examen</span>
+                          <span>{t('examWord')}</span>
                         </li>
                       ) : null}
                     </ol>
@@ -148,7 +140,7 @@ export default function Home() {
       </section>
 
       <footer className="footer">
-        <Moka size={22} /> Aprende Java · material docente para 1º de DAM
+        <Moka size={22} /> {t('footer')}
       </footer>
     </div>
   );

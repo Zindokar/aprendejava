@@ -1,15 +1,7 @@
-const LABELS = {
-  compile_error: 'Error de compilación',
-  runtime_error: 'Error en tiempo de ejecución',
-  timeout: 'Tiempo agotado',
-  output_limit: 'Demasiada salida',
-  memory_limit: 'Memoria agotada',
-};
-const HELP = {
-  timeout: 'El programa ha tardado demasiado y se ha detenido. ¿Hay un bucle infinito o está esperando una entrada que no existe?',
-  output_limit: 'El programa ha escrito demasiado texto y se ha detenido.',
-  memory_limit: 'El programa ha superado la memoria disponible.',
-};
+import { t } from '../i18n/index.jsx';
+
+const KNOWN = ['compile_error', 'runtime_error', 'timeout', 'output_limit', 'memory_limit'];
+const WITH_HELP = ['timeout', 'output_limit', 'memory_limit'];
 
 /** Muestra el resultado de una ejecución. Todo se pinta como texto (nunca como HTML). */
 export default function Output({ result, running, error }) {
@@ -25,7 +17,7 @@ export default function Output({ result, running, error }) {
   if (error) {
     return (
       <div className="output is-error">
-        <div className="output-head">Aviso</div>
+        <div className="output-head">{t('notice')}</div>
         <pre>{error}</pre>
       </div>
     );
@@ -38,11 +30,11 @@ export default function Output({ result, running, error }) {
         <span>
           <span className="prompt">$</span> java Main.java
         </span>
-        <span className="output-meta">{ok ? `${result.durationMs} ms` : LABELS[result.status]}</span>
+        <span className="output-meta">{ok ? `${result.durationMs} ms` : KNOWN.includes(result.status) ? t(`st_${result.status}`) : result.status}</span>
       </div>
-      {result.stdout ? <pre>{result.stdout}</pre> : ok ? <pre className="dim">(el programa no ha escrito nada)</pre> : null}
+      {result.stdout ? <pre>{result.stdout}</pre> : ok ? <pre className="dim">{t('noOutput')}</pre> : null}
       {result.stderr ? <pre className="stderr">{result.stderr}</pre> : null}
-      {HELP[result.status] ? <p className="output-help">{HELP[result.status]}</p> : null}
+      {WITH_HELP.includes(result.status) ? <p className="output-help">{t(`help_${result.status}`)}</p> : null}
     </div>
   );
 }

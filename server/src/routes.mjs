@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { config } from './config.mjs';
 import { checkCode, runCode } from './checker.mjs';
+import { LOCALES, langOf, msg } from './i18n.mjs';
 
 const SOURCE = { type: 'string', minLength: 1, maxLength: 64 * 1024 };
 const SLUG_PARAM = {
@@ -26,7 +27,7 @@ const validToken = (itemId, score, token) => {
 export function registerRoutes(app, db, content) {
   const requireRunAccess = async (req, reply) => {
     if (config.runRequiresLogin && !req.user) {
-      return reply.code(401).send({ error: 'Inicia sesión con GitHub para ejecutar código.' });
+      return reply.code(401).send({ error: msg(langOf(req), 'loginToRun') });
     }
   };
   const complete = (req, itemId, kind, score = null) => {
@@ -34,11 +35,13 @@ export function registerRoutes(app, db, content) {
     return sign(itemId, score);
   };
 
-  app.get('/api/course', async () => content.course);
+  // Todas las rutas de contenido admiten ?lang=es|en|pt-BR (por defecto, el idioma base).
+  app.get('/api/course', async (req) => content.in(langOf(req)).course);
 
   app.get('/api/lessons/:slug', { schema: { params: SLUG_PARAM } }, async (req, reply) => {
-    const lesson = content.lessons.get(req.params.slug);
-    if (!lesson) return reply.code(404).send({ error: 'Lección no encontrada' });
+    const lang = langOf(req);
+    const lesson = content.in(lang).lessons.get(req.params.slug);
+    if (!lesson) return reply.code(404).send({ error: msg(lang, 'lessonNotFound') });
     return content.publicLesson(lesson);
   });
 
@@ -57,7 +60,7 @@ export function registerRoutes(app, db, content) {
         },
       },
     },
-    async (req) => runCode(req.body.source, req.body.stdin ?? ''),
+    async (req) => runCode(req.body.source, req.body.stdin ?? '', { lang: langOf(req) }),
   );
 
   app.post(
@@ -75,16 +78,19 @@ export function registerRoutes(app, db, content) {
       },
     },
     async (req, reply) => {
-      const ex = content.exercises.get(req.params.slug);
-      if (!ex) return reply.code(404).send({ error: 'Ejercicio no encontrado' });
+      const lang = langOf(req);
+      const tree = content.in(lang);
+      const ex = tree.exercises.get(req.params.slug);
+      if (!ex) return reply.code(404).send({ error: msg(lang, 'exerciseNotFound') });
       let result;
       if (ex.type === 'quiz') {
-        if (!Number.isInteger(req.body.answer)) return reply.code(400).send({ error: 'Falta la respuesta' });
+        if (!Number.isInteger(req.body.answer)) return reply.code(400).send({ error: msg(lang, 'missingAnswer') });
         const passed = req.body.answer === ex.answer;
         result = { passed, kind: 'quiz', explanation: passed ? (ex.explanation ?? null) : null };
       } else {
-        if (typeof req.body.source !== 'string') return reply.code(400).send({ error: 'Falta el código' });
-        result = await checkCode(ex, req.body.source);
+        if (typeof req.body.source !== 'string') return reply.code(400).send({ error: msg(lang, 'missingCode') });
+        // Los tests se ejecutan con la configuración regional del idioma en que están escritos.
+        result = await checkCode(ex, req.body.source, { lang, locale: LOCALES[tree.exerciseLang.get(ex.id)] });
       }
       if (result.passed) result.token = complete(req, ex.id, 'exercise');
       return result;
@@ -92,8 +98,9 @@ export function registerRoutes(app, db, content) {
   );
 
   app.get('/api/exams/:slug', { schema: { params: SLUG_PARAM } }, async (req, reply) => {
-    const exam = content.exams.get(req.params.slug);
-    if (!exam) return reply.code(404).send({ error: 'Examen no encontrado' });
+    const lang = langOf(req);
+    const exam = content.in(lang).exams.get(req.params.slug);
+    if (!exam) return reply.code(404).send({ error: msg(lang, 'examNotFound') });
     return content.publicExam(exam);
   });
 
@@ -115,8 +122,9 @@ export function registerRoutes(app, db, content) {
       },
     },
     async (req, reply) => {
-      const exam = content.exams.get(req.params.slug);
-      if (!exam) return reply.code(404).send({ error: 'Examen no encontrado' });
+      const lang = langOf(req);
+      const exam = content.in(lang).exams.get(req.params.slug);
+      if (!exam) return reply.code(404).send({ error: msg(lang, 'examNotFound') });
       const answers = req.body.answers ?? {};
       const code = req.body.code ?? {};
 
@@ -134,7 +142,7 @@ export function registerRoutes(app, db, content) {
           continue;
         }
         // En el examen no se revela la salida esperada de los tests.
-        const r = await checkCode(p, src, { reveal: false });
+        const r = await checkCode(p, src, { reveal: false, lang, locale: LOCALES[exam.lang] });
         problems.push({ id: p.id, passed: r.passed, kind: r.kind, messages: r.messages, stderr: r.stderr, results: r.results });
       }
 
@@ -151,7 +159,7 @@ export function registerRoutes(app, db, content) {
   );
 
   app.get('/api/progress', async (req, reply) => {
-    if (!req.user) return reply.code(401).send({ error: 'Sin sesión' });
+    if (!req.user) return reply.code(401).send({ error: msg(langOf(req), 'noSession') });
     return { items: db.getProgress(req.user.id) };
   });
 
@@ -185,13 +193,13 @@ export function registerRoutes(app, db, content) {
       },
     },
     async (req, reply) => {
-      if (!req.user) return reply.code(401).send({ error: 'Sin sesión' });
+      if (!req.user) return reply.code(401).send({ error: msg(langOf(req), 'noSession') });
       let imported = 0;
       for (const it of req.body.items) {
         const score = it.score ?? null;
         if (!validToken(it.id, score, it.token)) continue;
         const kind = it.id.startsWith('exam-') ? 'exam' : 'exercise';
-        const known = kind === 'exam' ? [...content.exams.values()].some((e) => e.itemId === it.id) : content.exercises.has(it.id);
+        const known = kind === 'exam' ? [...content.base.exams.values()].some((e) => e.itemId === it.id) : content.base.exercises.has(it.id);
         if (!known) continue;
         db.recordProgress(req.user.id, it.id, kind, score);
         imported++;
