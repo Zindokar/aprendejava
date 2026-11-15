@@ -180,31 +180,39 @@
           "title": "Arrays y cadenas",
           "description": "Estructuras de almacenamiento estáticas: arrays, matrices, búsqueda, ordenación y texto.",
           "ra": "RA6",
-          "status": "draft",
+          "status": "published",
           "lessons": [
             {
+              "slug": "arrays",
               "title": "Arrays unidimensionales: declarar, crear y recorrer"
             },
             {
+              "slug": "algoritmos-con-arrays",
               "title": "Algoritmos con arrays: máximo, suma, búsqueda"
             },
             {
+              "slug": "ordenacion",
               "title": "Ordenación: burbuja, selección y Arrays.sort"
             },
             {
+              "slug": "matrices",
               "title": "Arrays bidimensionales (matrices)"
             },
             {
+              "slug": "clase-arrays",
               "title": "La clase Arrays y copia de arrays"
             },
             {
+              "slug": "procesar-texto",
               "title": "StringBuilder y procesamiento de texto"
             },
             {
+              "slug": "expresiones-regulares",
               "title": "Expresiones regulares básicas"
             }
           ],
           "exam": {
+            "slug": "prog-ut05",
             "title": "Examen UT5 · Arrays y cadenas"
           }
         },
