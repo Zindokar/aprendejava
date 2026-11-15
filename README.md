@@ -13,7 +13,8 @@ Curso interactivo de Java (en español, inglés y portugués de Brasil) para **1
 | Programación · UT4 (7 lecciones, 40 ejercicios, examen) | Implementada y verificada en español; sin traducir (se muestra en español) |
 | Programación · UT5 (7 lecciones, 42 ejercicios, examen) | Implementada y verificada en español; sin traducir (se muestra en español) |
 | Programación · UT6 (8 lecciones, 48 ejercicios, examen) | Implementada y verificada en español; sin traducir (se muestra en español) |
-| Resto de unidades (12) | Solo títulos («próximamente») |
+| Programación · UT7 (7 lecciones, 42 ejercicios, examen) | Implementada y verificada en español; sin traducir (se muestra en español) |
+| Resto de unidades (11) | Solo títulos («próximamente») |
 | Playground y corrección automática | Funciona; en producción, driver `docker` con gVisor en una VM aparte |
 | Login con GitHub y sincronización de progreso | Funciona en producción (GitHub App) |
 

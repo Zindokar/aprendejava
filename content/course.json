@@ -268,31 +268,39 @@
           "title": "Herencia, interfaces y polimorfismo",
           "description": "Características avanzadas de la POO: jerarquías de clases, clases abstractas e interfaces.",
           "ra": "RA7",
-          "status": "draft",
+          "status": "published",
           "lessons": [
             {
+              "slug": "herencia",
               "title": "Herencia: extends y super"
             },
             {
+              "slug": "sobrescritura",
               "title": "Sobrescritura de métodos y @Override"
             },
             {
+              "slug": "polimorfismo",
               "title": "Polimorfismo y enlace dinámico"
             },
             {
+              "slug": "clases-abstractas",
               "title": "Clases y métodos abstractos"
             },
             {
+              "slug": "interfaces",
               "title": "Interfaces y métodos default"
             },
             {
+              "slug": "casting-e-instanceof",
               "title": "Casting de objetos e instanceof"
             },
             {
+              "slug": "clases-internas-y-lambdas",
               "title": "Clases internas, anónimas y expresiones lambda"
             }
           ],
           "exam": {
+            "slug": "prog-ut07",
             "title": "Examen UT7 · Herencia y polimorfismo"
           }
         },
