@@ -310,28 +310,35 @@
           "title": "Control de excepciones",
           "description": "Programas robustos: capturar, lanzar y crear excepciones.",
           "ra": "RA3 · RA5",
-          "status": "draft",
+          "status": "published",
           "lessons": [
             {
+              "slug": "que-es-una-excepcion",
               "title": "Qué es una excepción y la pila de llamadas"
             },
             {
+              "slug": "try-catch-finally",
               "title": "try, catch y finally"
             },
             {
+              "slug": "jerarquia-excepciones",
               "title": "Jerarquía de excepciones: checked y unchecked"
             },
             {
+              "slug": "throw-y-throws",
               "title": "Lanzar excepciones: throw y throws"
             },
             {
+              "slug": "excepciones-propias",
               "title": "Excepciones propias"
             },
             {
+              "slug": "try-with-resources",
               "title": "try-with-resources"
             }
           ],
           "exam": {
+            "slug": "prog-ut08",
             "title": "Examen UT8 · Excepciones"
           }
         },
