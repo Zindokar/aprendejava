@@ -222,34 +222,43 @@
           "title": "Desarrollo de clases",
           "description": "Diseña tus propios tipos: atributos, constructores, encapsulación y miembros estáticos.",
           "ra": "RA4",
-          "status": "draft",
+          "status": "published",
           "lessons": [
             {
+              "slug": "primera-clase",
               "title": "Tu primera clase: atributos y métodos"
             },
             {
+              "slug": "constructores",
               "title": "Constructores y la palabra this"
             },
             {
+              "slug": "encapsulacion",
               "title": "Encapsulación: private, getters y setters"
             },
             {
+              "slug": "miembros-static",
               "title": "Miembros static y constantes de clase"
             },
             {
+              "slug": "tostring-equals",
               "title": "toString, equals y hashCode"
             },
             {
+              "slug": "composicion",
               "title": "Composición: objetos dentro de objetos"
             },
             {
+              "slug": "enums-y-records",
               "title": "Enumerados (enum) y records"
             },
             {
+              "slug": "paquetes-y-visibilidad",
               "title": "Organizar el código en paquetes y visibilidad"
             }
           ],
           "exam": {
+            "slug": "prog-ut06",
             "title": "Examen UT6 · Desarrollo de clases"
           }
         },
