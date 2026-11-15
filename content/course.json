@@ -100,28 +100,35 @@
           "title": "Métodos y programación modular",
           "description": "Divide y vencerás: métodos, parámetros, valores de retorno, ámbito y recursividad.",
           "ra": "RA3 · RA4",
-          "status": "draft",
+          "status": "published",
           "lessons": [
             {
+              "slug": "metodos",
               "title": "Definir y llamar a métodos"
             },
             {
+              "slug": "parametros-y-retorno",
               "title": "Parámetros y valor de retorno"
             },
             {
+              "slug": "ambito-de-variables",
               "title": "Ámbito y vida de las variables"
             },
             {
+              "slug": "sobrecarga",
               "title": "Sobrecarga de métodos"
             },
             {
+              "slug": "paso-por-valor",
               "title": "Paso por valor: primitivos y referencias"
             },
             {
+              "slug": "recursividad",
               "title": "Recursividad"
             }
           ],
           "exam": {
+            "slug": "prog-ut03",
             "title": "Examen UT3 · Métodos"
           }
         },
