@@ -128,7 +128,7 @@
     },
     "prog-ut09": {
       "title": "Collections and generics",
-      "description": "Dynamic data structures: lists, sets, maps, generics and streams.",
+      "description": "Dynamic data structures: lists, sets, maps, generics, streams and XML documents.",
       "lessons": [
         "ArrayList: dynamic lists",
         "Generic types",
@@ -137,7 +137,8 @@
         "Maps: HashMap and TreeMap",
         "Sorting objects: Comparable and Comparator",
         "Stacks, queues and LinkedList",
-        "Lambdas and the Stream API: filter, map and collect"
+        "Lambdas and the Stream API: filter, map and collect",
+        "XML documents: reading and writing with DOM"
       ],
       "exam": "Unit 9 exam · Collections"
     },

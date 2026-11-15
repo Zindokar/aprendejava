@@ -22,7 +22,7 @@ Un alumno (o un bot) puede enviar un programa Java que intente:
 ## 2. Arquitectura
 
 ```text
-Internet ──HTTPS──▶ IIS / proxy inverso (TLS)
+Internet ──HTTPS──▶ proxy inverso con TLS (Apache o IIS)
                          │
                          ▼
               Windows Server (host)
@@ -45,7 +45,7 @@ La decisión clave es **separar el runner en una máquina virtual Linux dentro d
 
 - **Contenedores Windows con aislamiento de proceso**: Microsoft indica expresamente que *no* son una frontera de seguridad para código hostil. Descartados.
 - **Contenedores Windows con aislamiento Hyper-V** (`--isolation=hyperv`): sí son una frontera, pero arrancan en varios segundos, las imágenes pesan gigas y no existen `--read-only`, `--cap-drop`, `--pids-limit` ni seccomp. Válido como plan B, peor experiencia y menos capas.
-- **VM Linux + Docker + gVisor** (elegida): arranque de ~0,5 s por ejecución, todas las opciones de endurecimiento disponibles, y si algo escapa del contenedor sigue encerrado en una VM que no contiene ni la base de datos ni los secretos de GitHub.
+- **VM Linux + Docker + gVisor** (elegida): unos 2 s por ejecución medidos con gVisor (arranque del contenedor y de la JVM), todas las opciones de endurecimiento disponibles, y si algo escapa del contenedor sigue encerrado en una VM que no contiene ni la base de datos ni los secretos de GitHub.
 
 Si el Windows Server es a su vez una VM sin virtualización anidada, el runner se despliega en **otra máquina Linux** (física o un VPS pequeño) con el mismo procedimiento; al servidor web le da igual dónde esté (`RUNNER_URL`).
 
@@ -59,13 +59,14 @@ Si el Windows Server es a su vez una VM sin virtualización anidada, el runner s
 | Sistema de ficheros | `--read-only`, código montado en solo lectura, `/tmp` en `tmpfs` de 16 MB `noexec` | `run.mjs` |
 | Sin privilegios | usuario 10001, `--cap-drop ALL`, `--security-opt no-new-privileges` | `run.mjs`, `sandbox/Dockerfile` |
 | Límites de recursos | memoria 320 MB sin swap, 1 CPU, 64 procesos/hilos, ficheros ≤ 8 MB, heap de la JVM 128 MB | `run.mjs` |
-| Tiempo | 10 s de reloj; después `docker kill` | `run.mjs` |
+| Tiempo | 10 s de reloj más 5 s de margen para arrancar el contenedor; después `docker kill` | `run.mjs` |
 | Salida | máximo 64 KB; al superarlo se mata el proceso | `run.mjs` |
 | Kernel aislado | runtime gVisor (`SANDBOX_RUNTIME=runsc`) | configuración |
 | Hipervisor | la VM del runner solo ve un vSwitch interno | Hyper-V |
 | Sin inyección de comandos | nunca se usa shell; el fichero se llama siempre `Main.java` (modo *source launcher*), así que nada del alumno llega a una ruta o a un argumento | `run.mjs` |
 | Cola acotada | N ejecuciones simultáneas y M en espera; el resto recibe 503 | `runner/src/index.mjs` |
 | Límite de peticiones | 30 ejecuciones/min por IP; 6 exámenes cada 5 min | `server/src/routes.mjs` |
+| Configuración regional | la JVM arranca con la del idioma del curso (es-ES, en-US o pt-BR), elegida de una lista cerrada: lo que envía el cliente nunca llega a la línea de comandos | `run.mjs` |
 | Validación de entrada | esquemas JSON, tamaño máximo de código (64 KB) y de entrada (16 KB) | `routes.mjs` |
 | Fallo seguro | el driver sin aislamiento se niega a arrancar con `NODE_ENV=production` o fuera de loopback | `runner/src/config.mjs` |
 

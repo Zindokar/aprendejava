@@ -128,7 +128,7 @@
     },
     "prog-ut09": {
       "title": "Coleções e genéricos",
-      "description": "Estruturas dinâmicas de dados: listas, conjuntos, mapas, genéricos e streams.",
+      "description": "Estruturas dinâmicas de dados: listas, conjuntos, mapas, genéricos, streams e documentos XML.",
       "lessons": [
         "ArrayList: listas dinâmicas",
         "Tipos genéricos",
@@ -137,7 +137,8 @@
         "Mapas: HashMap e TreeMap",
         "Ordenar objetos: Comparable e Comparator",
         "Pilhas, filas e LinkedList",
-        "Lambdas e Stream API: filter, map e collect"
+        "Lambdas e Stream API: filter, map e collect",
+        "Documentos XML: ler e escrever com DOM"
       ],
       "exam": "Prova UT9 · Coleções"
     },
