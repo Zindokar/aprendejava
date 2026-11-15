@@ -138,31 +138,39 @@
           "title": "Uso de objetos y clases de la biblioteca",
           "description": "Primer contacto con la POO: crear objetos, llamar a sus métodos y usar la API de Java.",
           "ra": "RA2",
-          "status": "draft",
+          "status": "published",
           "lessons": [
             {
+              "slug": "objetos-y-clases",
               "title": "Objetos, clases, atributos y métodos"
             },
             {
+              "slug": "crear-objetos",
               "title": "Crear objetos: new, constructores y referencias"
             },
             {
+              "slug": "null-y-referencias",
               "title": "null, referencias compartidas y recolector de basura"
             },
             {
+              "slug": "string-a-fondo",
               "title": "String a fondo: métodos, inmutabilidad y comparación"
             },
             {
+              "slug": "math-random-wrappers",
               "title": "Math, Random y clases envoltorio (wrappers)"
             },
             {
+              "slug": "fechas-y-horas",
               "title": "Fechas y horas con java.time"
             },
             {
+              "slug": "paquetes-e-import",
               "title": "Paquetes, import y la documentación de la API"
             }
           ],
           "exam": {
+            "slug": "prog-ut04",
             "title": "Examen UT4 · Uso de objetos"
           }
         },
