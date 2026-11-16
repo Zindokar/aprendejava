@@ -31,7 +31,7 @@ const sameIds = (a, b) => a.length === b.length && a.every((id, i) => id === b[i
  * Textos del temario en un idioma. content/course.json lleva la estructura y los textos del
  * idioma base; content/<idioma>/course.json solo los textos traducidos, por id:
  *   { title, subtitle, reference,
- *     modules: { <id>: { title, short, description } },
+ *     modules: { <id>: { title, short, tab, description } },
  *     units:   { <id>: { title, description, lessons: [títulos en el mismo orden], exam: título } } }
  * Lo que falte se queda en el idioma base.
  */
@@ -119,7 +119,7 @@ async function loadLang(dir, lang, baseCourse, base) {
           minutes: Math.max(1, Math.round(body.split(/\s+/).length / 180)),
           exercises: list,
           unit: { id: unit.id, number: unit.number, title: unit.title },
-          module: { id: mod.id, title: mod.title },
+          module: { id: mod.id, title: mod.title, kind: mod.kind ?? 'curriculum' },
         };
         lessons.set(entry.slug, lesson);
         ordered.push(lesson);
@@ -149,7 +149,7 @@ async function loadLang(dir, lang, baseCourse, base) {
         exam.lang = translated ? lang : BASE_LANG;
         exam.itemId = `exam-${slug}`;
         exam.unit = { id: unit.id, number: unit.number, title: unit.title };
-        exam.module = { id: mod.id, title: mod.title };
+        exam.module = { id: mod.id, title: mod.title, kind: mod.kind ?? 'curriculum' };
         exam.questions.forEach((qz) => validateExercise({ ...qz, type: 'quiz' }, `${lang}/${slug}`));
         exam.problems.forEach((p) => validateExercise({ ...p, type: 'code' }, `${lang}/${slug}`));
         if (baseExam && (!sameIds(exam.questions.map((x) => x.id), baseExam.questions.map((x) => x.id)) || !sameIds(exam.problems.map((x) => x.id), baseExam.problems.map((x) => x.id)))) {

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useApp } from '../store.jsx';
 import { BASE } from '../api.js';
-import { LangSwitch, rich, t } from '../i18n/index.jsx';
+import { LangSwitch, rich, t, unitLabel } from '../i18n/index.jsx';
 import { IconCheck, IconExam, IconGithub, Moka } from './Icons.jsx';
 
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -92,7 +92,7 @@ export default function Sidebar({ onNavigate }) {
           <div className="module-tabs" role="tablist">
             {course.modules.map((m) => (
               <button key={m.id} role="tab" aria-selected={m.id === activeModule.id} className={m.id === activeModule.id ? 'is-active' : ''} onClick={() => setModuleId(m.id)}>
-                {m.title}
+                {m.tab ?? m.title}
               </button>
             ))}
           </div>
@@ -139,7 +139,7 @@ export default function Sidebar({ onNavigate }) {
                           <NavLink to={`/examen/${unit.exam.slug}`} className="lesson-link is-exam" onClick={onNavigate}>
                             <span className={`dot ${isDone(unit.exam.itemId) ? 'is-done' : ''}`}>{isDone(unit.exam.itemId) ? <IconCheck width={9} height={9} /> : <IconExam />}</span>
                             <span>
-                              <b>{t('examWord')}</b> {t('unitShort', { n: unit.number })}
+                              <b>{t('examWord')}</b> {unitLabel(activeModule.kind, unit.number)}
                             </span>
                             <span className="count">{scoreOf(unit.exam.itemId) ?? ''}</span>
                           </NavLink>
@@ -147,7 +147,7 @@ export default function Sidebar({ onNavigate }) {
                           <span className="lesson-link is-locked is-exam">
                             <span className="dot" />
                             <span>
-                              <b>{t('examWord')}</b> {t('unitShort', { n: unit.number })}
+                              <b>{t('examWord')}</b> {unitLabel(activeModule.kind, unit.number)}
                             </span>
                           </span>
                         )}

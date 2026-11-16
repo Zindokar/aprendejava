@@ -49,6 +49,9 @@ export function t(key, vars) {
   return vars ? text.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? '')) : text;
 }
 
+/** Nombre corto de una unidad: «UT3» en los módulos del temario, «Bloque 3» en las actividades extra. */
+export const unitLabel = (moduleKind, n) => t(moduleKind === 'extra' ? 'blockShort' : 'unitShort', { n });
+
 /** Cambia de idioma: se guarda la elección y se recarga, para pedir todo el contenido en él. */
 export function setLang(code) {
   if (!known(code) || code === LANG) return;

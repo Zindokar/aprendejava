@@ -5,7 +5,7 @@ import { storage, useApp } from '../store.jsx';
 import { Md } from '../components/Markdown.jsx';
 import { CheckResult, DraftEditor, QuizOptions } from '../components/Exercise.jsx';
 import { useFetch } from './Lesson.jsx';
-import { LANG, LOCALE, draftKey, t } from '../i18n/index.jsx';
+import { LANG, LOCALE, draftKey, t, unitLabel } from '../i18n/index.jsx';
 
 export default function Exam() {
   const { slug } = useParams();
@@ -67,7 +67,7 @@ export default function Exam() {
         <p className="crumbs">
           <span className="pill">{t('exam')}</span>
           <span>
-            {exam.module.title} · {t('unitShort', { n: exam.unit.number })} {exam.unit.title}
+            {exam.module.title} · {unitLabel(exam.module.kind, exam.unit.number)} {exam.unit.title}
           </span>
         </p>
         <h1>{exam.title}</h1>

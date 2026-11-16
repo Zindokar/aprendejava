@@ -5,7 +5,7 @@ import { useApp } from '../store.jsx';
 import LessonBody, { slugify } from '../components/Markdown.jsx';
 import Exercise from '../components/Exercise.jsx';
 import { IconClock, IconCode, Moka } from '../components/Icons.jsx';
-import { LANG, t } from '../i18n/index.jsx';
+import { LANG, t, unitLabel } from '../i18n/index.jsx';
 
 export function useFetch(loader, deps) {
   const [state, setState] = useState({ data: null, error: null });
@@ -58,7 +58,7 @@ export default function Lesson() {
               {t('lessonOf', { i: pad(lesson.index), n: pad(lesson.total) })}
             </span>
             <span>
-              {lesson.module.title} · {t('unitShort', { n: lesson.unit.number })} {lesson.unit.title}
+              {lesson.module.title} · {unitLabel(lesson.module.kind, lesson.unit.number)} {lesson.unit.title}
             </span>
           </p>
           <h1>{lesson.title}</h1>

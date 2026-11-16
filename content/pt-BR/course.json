@@ -12,6 +12,12 @@
       "title": "Ambientes de Desenvolvimento",
       "short": "AD",
       "description": "As ferramentas e técnicas do ofício: IDE, testes, refatoração, Git e diagramas UML."
+    },
+    "extras": {
+      "title": "Atividades extras",
+      "tab": "Extras",
+      "short": "EXTRA",
+      "description": "Desafios, práticas e atividades complementares, fora do currículo oficial."
     }
   },
   "units": {

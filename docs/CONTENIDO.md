@@ -47,7 +47,27 @@ Jerarquía: **módulo** (Programación, Entornos de Desarrollo) → **unidad de 
 
 **Añadir una unidad**: copia un bloque de unidad dentro de `units` del módulo, cambia `id` (único), `number` y los textos, y déjala en `draft` hasta tener el contenido.
 
-**Añadir un módulo**: añade un objeto a `modules` con `id`, `code`, `title`, `short`, `description` y `units`. Dos cosas de la interfaz dan por hecho que hay dos módulos: las pestañas de la barra lateral (`.module-tabs` en `web/src/styles.css`, rejilla de dos columnas) y el texto «Dos módulos…» (`syllabusTitle` en `web/src/i18n/*.js`).
+**Añadir un módulo**: añade un objeto a `modules` con `id`, `code`, `title`, `short`, `description` y `units` (y, si quieres un nombre más corto en la pestaña de la barra lateral, `tab`). Si es un módulo del temario oficial, recuerda que la portada dice «Dos módulos…» (`syllabusTitle` en `web/src/i18n/*.js`).
+
+## Actividades extra
+
+El módulo **Actividades extra** (`"id": "extras"`, al final de `modules` en `course.json`) es para el material que no forma parte del temario oficial: retos, prácticas, proyectos, repasos… Funciona exactamente igual que los otros módulos (lecciones en Markdown, ejercicios de código o de test, examen opcional), con estas diferencias, que vienen de `"kind": "extra"`:
+
+- En la portada sale en su propia sección, «Más allá del temario», debajo del temario, y no cuenta en el número de unidades.
+- Sus unidades se llaman **bloques** («Bloque 1») en lugar de «UT1», y no llevan `ra`.
+- En la barra lateral es la pestaña **Extra** (el campo `tab`).
+
+Viene con un bloque de ejemplo, *Retos de programación*, con una actividad (`reto-fizzbuzz`) que puedes usar de plantilla o borrar.
+
+**Añadir una actividad a un bloque que ya existe**:
+
+1. Elige un `slug` nuevo (por ejemplo `reto-palindromos`) y crea `content/es/lessons/reto-palindromos.md` y `reto-palindromos.exercises.mjs` (copia los de `reto-fizzbuzz` y cámbialos).
+2. Los `id` de los ejercicios no se pueden repetir en todo el curso: usa el slug como prefijo (`reto-palindromos-1`, `reto-palindromos-2`…).
+3. Añade la lección a la lista del bloque en `course.json`: `{ "slug": "reto-palindromos", "title": "Reto: palíndromos" }`.
+
+**Añadir un bloque nuevo**: copia el bloque `extra-01` dentro de `units` del módulo `extras`, con `id` y `number` nuevos (`extra-02`, `2`). Si quieres que tenga examen, añade `"exam": { "slug": "extra-02", "title": "..." }` y crea `content/es/exams/extra-02.mjs`; si no, quita la clave `exam`. Mientras lo preparas puedes dejarlo en `"status": "draft"`: aparecerá como «próximamente» con los títulos.
+
+Las actividades se pueden escribir solo en español: en inglés y portugués se mostrarán en español con el aviso de contenido sin traducir.
 
 ## La lección: `content/es/lessons/<slug>.md`
 

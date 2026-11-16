@@ -19,6 +19,8 @@ export default {
   soon: 'soon',
   examWord: 'exam',
   unitShort: 'Unit {n}',
+  blockShort: 'Block {n}',
+  extrasEyebrow: 'Beyond the syllabus',
   openMenu: 'Open syllabus',
 
   notFoundText: 'This page does not exist.',

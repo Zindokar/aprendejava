@@ -12,6 +12,12 @@
       "title": "Development Environments",
       "short": "DE",
       "description": "The tools and techniques of the trade: IDEs, testing, refactoring, Git and UML diagrams."
+    },
+    "extras": {
+      "title": "Extra activities",
+      "tab": "Extra",
+      "short": "EXTRA",
+      "description": "Challenges, projects and complementary activities outside the official syllabus."
     }
   },
   "units": {

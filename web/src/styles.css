@@ -368,7 +368,8 @@ em {
 }
 .module-tabs {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
   gap: 4px;
   padding: 4px;
   border-radius: 9px;

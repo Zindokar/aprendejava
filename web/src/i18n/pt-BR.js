@@ -19,6 +19,8 @@ export default {
   soon: 'em breve',
   examWord: 'prova',
   unitShort: 'UT{n}',
+  blockShort: 'Bloco {n}',
+  extrasEyebrow: 'Além do currículo',
   openMenu: 'Abrir conteúdo',
 
   notFoundText: 'Esta página não existe.',

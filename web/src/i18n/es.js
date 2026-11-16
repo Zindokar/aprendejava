@@ -23,6 +23,8 @@ export default {
   soon: 'pronto',
   examWord: 'examen',
   unitShort: 'UT{n}',
+  blockShort: 'Bloque {n}',
+  extrasEyebrow: 'Más allá del temario',
   openMenu: 'Abrir temario',
 
   // Página no encontrada
