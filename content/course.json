@@ -668,28 +668,35 @@
           "title": "Diagramas de clases",
           "description": "UML estructural: clases, atributos, métodos y relaciones. Del diagrama al código y viceversa.",
           "ra": "RA5",
-          "status": "draft",
+          "status": "published",
           "lessons": [
             {
+              "slug": "uml-diagrama-de-clases",
               "title": "UML y la notación del diagrama de clases"
             },
             {
+              "slug": "atributos-metodos-visibilidad",
               "title": "Atributos, métodos y visibilidad"
             },
             {
+              "slug": "relaciones-entre-clases",
               "title": "Relaciones: asociación, agregación y composición"
             },
             {
+              "slug": "herencia-realizacion-dependencia",
               "title": "Herencia, realización y dependencia"
             },
             {
+              "slug": "codigo-desde-diagramas",
               "title": "Generar código a partir de diagramas"
             },
             {
+              "slug": "ingenieria-inversa",
               "title": "Ingeniería inversa: del código al diagrama"
             }
           ],
           "exam": {
+            "slug": "ed-ut05",
             "title": "Examen UT5 · Diagramas de clases"
           }
         },
