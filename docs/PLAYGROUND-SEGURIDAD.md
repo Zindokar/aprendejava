@@ -137,7 +137,7 @@ Se lanzan con `node scripts/probar-sandbox.mjs http://10.10.10.2:4100` (directam
 
 - Latencia medida: unos 2 s por ejecución con gVisor (el diseño estimaba 0,5 s). Si resulta lenta en clase, estudiar cómo reducirla sin quitar capas de aislamiento.
 - Actualizar con regularidad Windows, la VM, Docker, gVisor, la imagen del JDK y las dependencias (`npm audit`).
-- Para las unidades de ficheros, JDBC y JUnit habrá que ampliar el sandbox (directorio de trabajo temporal y librerías en la imagen), manteniendo `--network none`.
+- Hecho (2026-11-16): el directorio de trabajo es un `/tmp` temporal (16 MB, `noexec`, nuevo en cada ejecución) y la imagen incluye, de solo lectura en `/opt/aj/lib`, H2 2.5.252, JUnit 5 (consola 1.14.4) e Hibernate 7.4.14 (JPA 3.2), siempre con `--network none`. El runner solo las pone en el *classpath* si el código las menciona (`org.junit`, `java.sql`/`org.h2`, `jakarta.persistence`/`org.hibernate`), porque cada librería alarga el arranque. Se descargan con versiones fijas y su SHA-256 queda en `lib/SHA256SUMS` (`runner/sandbox/descargar-librerias.sh`). Las pruebas de §5 se repitieron con la imagen nueva: todas superadas.
 - Si el sitio se usa con muchos grupos a la vez, activar `RUN_REQUIRES_LOGIN=1` para limitar por cuenta y no solo por IP (toda el aula suele salir por la misma IP pública).
 - Una revisión de seguridad externa antes de exponerlo fuera de la red del centro es muy recomendable.
 

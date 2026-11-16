@@ -115,7 +115,7 @@ public class Taller {
 
 El diagrama es:
 
-```text
+```plantuml codigo
 @startuml
 abstract class Vehiculo {
   - matricula : String

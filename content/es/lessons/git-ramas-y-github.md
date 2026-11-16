@@ -11,10 +11,24 @@ git switch main               # vuelve a main
 git branch -d nueva-busqueda  # borra una rama ya fusionada
 ```
 
-```text
-                  C4 ── C5      ← nueva-busqueda
-                 /
-  C1 ── C2 ── C3 ── C6          ← main
+```plantuml
+left to right direction
+skinparam rectangleRoundCorner 30
+rectangle C1
+rectangle C2
+rectangle C3
+rectangle C6
+rectangle C4
+rectangle C5
+label "main" as LM
+label "nueva-busqueda" as LN
+C1 -- C2
+C2 -- C3
+C3 -- C6
+C3 -- C4
+C4 -- C5
+C6 .. LM
+C5 .. LN
 ```
 
 Mientras trabajas en `nueva-busqueda`, `main` sigue intacta: si surge un error urgente, cambias a `main`, lo corriges y vuelves.
@@ -33,10 +47,27 @@ Hay dos casos:
 - **Avance rápido** (*fast-forward*): si `main` no ha cambiado desde que se creó la rama, Git solo mueve el puntero de `main` hasta el último commit de la rama. No se crea ningún commit nuevo.
 - **Fusión de tres vías**: si las dos ramas han avanzado por separado, Git combina los cambios a partir de su **ancestro común** (el último commit compartido) y crea un **commit de fusión** con dos padres.
 
-```text
-  C1 ── C2 ── C3 ── C6 ── M     ← main (M: commit de fusión)
-                \        /
-                 C4 ── C5       ← nueva-busqueda
+```plantuml
+left to right direction
+skinparam rectangleRoundCorner 30
+rectangle C1
+rectangle C2
+rectangle C3
+rectangle C6
+rectangle C4
+rectangle C5
+rectangle M
+label "main (M: commit de fusión)" as LM
+label "nueva-busqueda" as LN
+C1 -- C2
+C2 -- C3
+C3 -- C6
+C6 -- M
+C3 -- C4
+C4 -- C5
+C5 -- M
+M .. LM
+C5 .. LN
 ```
 
 ## Conflictos

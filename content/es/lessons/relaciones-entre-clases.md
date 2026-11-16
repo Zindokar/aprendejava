@@ -4,10 +4,10 @@ Las clases no viven aisladas: un alumno se matricula en un ciclo, un pedido tien
 
 Una **asociación** indica que los objetos de una clase están **conectados** con los de otra y pueden comunicarse. Se dibuja como una línea entre las dos clases:
 
-```text
-┌──────────┐  1     imparte     0..*  ┌──────────┐
-│ Profesor │──────────────────────────│  Módulo  │
-└──────────┘                          └──────────┘
+```plantuml
+class Profesor
+class "Módulo" as Modulo
+Profesor "1" - "0..*" Modulo : imparte >
 ```
 
 Una asociación puede llevar:
@@ -22,10 +22,14 @@ Se lee así: «un `Profesor` imparte `0..*` módulos; un `Módulo` es impartido 
 
 Una flecha en un extremo indica que la relación se puede **recorrer en ese sentido**: desde un objeto se puede llegar al otro.
 
-```text
-┌──────────┐                   ┌───────────┐
-│  Pedido  │──────────────────►│  Cliente  │      el pedido conoce a su cliente,
-└──────────┘ 0..*            1 └───────────┘      el cliente no conoce sus pedidos
+```plantuml
+class Pedido
+class Cliente
+Pedido "0..*" -> "1" Cliente
+note bottom of Pedido
+  El pedido conoce a su cliente;
+  el cliente no conoce sus pedidos.
+end note
 ```
 
 En Java, la navegabilidad es un **atributo**: `Pedido` tiene un atributo `Cliente cliente`. Si la asociación es bidireccional, cada clase tiene un atributo de la otra.
@@ -48,10 +52,10 @@ Una clase puede asociarse **consigo misma**: un `Empleado` tiene un `jefe` que t
 
 La **agregación** es una asociación de tipo **todo-parte** débil: el todo **contiene** partes, pero las partes **pueden existir por su cuenta** y pueden pertenecer a varios todos. Se dibuja con un **rombo blanco** en el lado del todo:
 
-```text
-┌──────────┐ 1          0..* ┌──────────┐
-│  Equipo  │◇────────────────│ Jugador  │
-└──────────┘                 └──────────┘
+```plantuml
+class Equipo
+class Jugador
+Equipo "1" o- "0..*" Jugador
 ```
 
 Un jugador existe aunque el equipo desaparezca, y puede cambiar de equipo.
@@ -60,10 +64,10 @@ Un jugador existe aunque el equipo desaparezca, y puede cambiar de equipo.
 
 La **composición** es una relación todo-parte **fuerte**: las partes **no tienen sentido sin el todo**, pertenecen a un solo todo y **se crean y destruyen con él**. Se dibuja con un **rombo negro**:
 
-```text
-┌──────────┐ 1          1..* ┌──────────────┐
-│ Factura  │◆────────────────│ LineaFactura │
-└──────────┘                 └──────────────┘
+```plantuml
+class Factura
+class LineaFactura
+Factura "1" *- "1..*" LineaFactura
 ```
 
 Si se borra la factura, sus líneas desaparecen con ella; una línea no puede pasar a otra factura.
@@ -147,16 +151,15 @@ class LineaFactura {
 
 A veces la propia relación tiene datos. La **nota** no es del alumno ni del módulo: es del alumno **en** ese módulo. Se modela con una **clase de asociación**, unida a la línea de la asociación con una línea discontinua:
 
-```text
-┌──────────┐ 0..*        0..* ┌──────────┐
-│  Alumno  │──────────────────│  Módulo  │
-└──────────┘        ┆         └──────────┘
-              ┌─────┴──────┐
-              │ Matrícula  │
-              ├────────────┤
-              │ - nota     │
-              │ - convoc.  │
-              └────────────┘
+```plantuml
+class Alumno
+class "Módulo" as Modulo
+class "Matrícula" as Matricula {
+  - nota : double
+  - convocatoria : int
+}
+Alumno "0..*" - "0..*" Modulo
+(Alumno, Modulo) .. Matricula
 ```
 
 En Java se implementa como una clase normal, `Matricula`, con referencias al alumno y al módulo, y sus propios atributos.

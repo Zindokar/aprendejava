@@ -58,7 +58,7 @@ public class Main {
     type: 'code',
     title: 'Implementar el diagrama',
     prompt:
-      'Implementa en Java este diagrama:\n\n```text\n@startuml\ninterface Medible {\n  + medida() : double\n}\nabstract class Figura {\n  # nombre : String\n  + Figura(nombre : String)\n  + describir() : String\n}\nMedible <|.. Figura\nFigura <|-- Circulo\nFigura <|-- Cuadrado\nCirculo : - radio : double\nCuadrado : - lado : double\nclass Regla\nRegla ..> Medible : usa\n@enduml\n```\n\n- `medida()` es el área: π·r² para el círculo y lado² para el cuadrado.\n- `describir()` devuelve el nombre, dos puntos y la medida con dos decimales (usa `String.format`).\n- `Regla` tiene un método `Medible mayor(Medible a, Medible b)` que devuelve el de mayor medida (si empatan, el primero).\n\nEl `main` ya está escrito.\n\nPara la entrada `1 2`:\n\n```text\nCírculo: 3,14\nCuadrado: 4,00\nMayor: Cuadrado: 4,00\n```',
+      'Implementa en Java este diagrama:\n\n```plantuml\n@startuml\ninterface Medible {\n  + medida() : double\n}\nabstract class Figura {\n  # nombre : String\n  + Figura(nombre : String)\n  + describir() : String\n}\nMedible <|.. Figura\nFigura <|-- Circulo\nFigura <|-- Cuadrado\nCirculo : - radio : double\nCuadrado : - lado : double\nclass Regla\nRegla ..> Medible : usa\n@enduml\n```\n\n- `medida()` es el área: π·r² para el círculo y lado² para el cuadrado.\n- `describir()` devuelve el nombre, dos puntos y la medida con dos decimales (usa `String.format`).\n- `Regla` tiene un método `Medible mayor(Medible a, Medible b)` que devuelve el de mayor medida (si empatan, el primero).\n\nEl `main` ya está escrito.\n\nPara la entrada `1 2`:\n\n```text\nCírculo: 3,14\nCuadrado: 4,00\nMayor: Cuadrado: 4,00\n```',
     starter: java`
 import java.util.Scanner;
 

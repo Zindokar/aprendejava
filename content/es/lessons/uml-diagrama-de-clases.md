@@ -28,18 +28,20 @@ En esta unidad trabajarás el diagrama de clases y, en la siguiente, los de comp
 
 Una clase se dibuja como un rectángulo dividido en **tres compartimentos**: nombre, atributos y operaciones (métodos).
 
-```text
-┌──────────────────────────────┐
-│           Cuenta             │  ← nombre
-├──────────────────────────────┤
-│ - titular: String            │  ← atributos
-│ - saldo: double              │
-├──────────────────────────────┤
-│ + Cuenta(titular: String)    │  ← operaciones
-│ + ingresar(c: double): void  │
-│ + retirar(c: double): boolean│
-│ + getSaldo(): double         │
-└──────────────────────────────┘
+```plantuml
+class Cuenta {
+  - titular : String
+  - saldo : double
+  + Cuenta(titular : String)
+  + ingresar(c : double) : void
+  + retirar(c : double) : boolean
+  + getSaldo() : double
+}
+note right of Cuenta
+  Arriba, el **nombre**
+  En medio, los **atributos**
+  Abajo, las **operaciones**
+end note
 ```
 
 Solo el nombre es obligatorio: según el nivel de detalle, se pueden omitir los atributos, las operaciones o ambos. En un diagrama de análisis se suele empezar solo con los nombres y las relaciones; en uno de diseño se detalla todo.
@@ -80,7 +82,7 @@ GitHub muestra directamente los diagramas Mermaid incluidos en los ficheros Mark
 | Clase abstracta | Nombre en *cursiva* (o con `{abstract}`) | `abstract class Figura` |
 | Método abstracto | En *cursiva* | `{abstract} area() : double` |
 | Interfaz | Estereotipo `«interface»` sobre el nombre | `interface Volador` |
-| Enumerado | Estereotipo `«enumeration»` y los valores en el segundo compartimento | `enum Estado { PENDIENTE ENVIADO }` |
+| Enumerado | Estereotipo `«enumeration»` y los valores en el segundo compartimento | `enum Estado {` y un valor por línea, hasta la `}` |
 | Miembro estático | Subrayado | `{static} contador : int` |
 
 ## Del problema a las clases

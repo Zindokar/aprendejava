@@ -21,9 +21,13 @@ Hay dos modelos:
 
 Un proyecto con Git tiene tres zonas, y entenderlas es la clave de todo:
 
-```text
- Directorio de trabajo  ──git add──►  Área de preparación  ──git commit──►  Repositorio
- (tus ficheros)                        (staging / índice)                   (historia: .git)
+```plantuml
+left to right direction
+rectangle "Directorio de trabajo\n(tus ficheros)" as W
+rectangle "Área de preparación\n(staging / índice)" as S
+database "Repositorio\n(historia: .git)" as R
+W --> S : git add
+S --> R : git commit
 ```
 
 - **Directorio de trabajo**: los ficheros tal como los ves y editas.

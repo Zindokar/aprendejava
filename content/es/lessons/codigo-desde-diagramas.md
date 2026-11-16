@@ -24,9 +24,13 @@ Un diagrama de clases de diseño contiene casi toda la información necesaria pa
 
 ## Un ejemplo completo
 
-```text
+```plantuml codigo
 @startuml
-enum Estado { PENDIENTE ENVIADO ENTREGADO }
+enum Estado {
+  PENDIENTE
+  ENVIADO
+  ENTREGADO
+}
 
 class Cliente {
   - nombre : String

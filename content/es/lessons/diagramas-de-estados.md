@@ -17,25 +17,15 @@ La etiqueta de una transición tiene tres partes, todas opcionales:
 
 ## Un ejemplo: el ciclo de vida de un pedido
 
-```text
-        ●
-        │
-        ▼
- ┌──────────────┐   pagar [importe correcto] / emitirFactura()   ┌──────────────┐
- │  Pendiente   │──────────────────────────────────────────────►│    Pagado    │
- └──────────────┘                                                └──────────────┘
-        │                                                               │
-        │ cancelar                                                      │ enviar / avisarCliente()
-        ▼                                                               ▼
- ┌──────────────┐                                                ┌──────────────┐
- │  Cancelado   │◄──────────── cancelar / devolverDinero() ──────│   Enviado    │
- └──────────────┘                                                └──────────────┘
-        │                                                               │
-        ▼                                                               │ entregar
-        ◉                                                               ▼
-                                                                 ┌──────────────┐
-                                                                 │  Entregado   │──► ◉
-                                                                 └──────────────┘
+```plantuml
+[*] --> Pendiente
+Pendiente --> Pagado : pagar [importe correcto] / emitirFactura()
+Pendiente --> Cancelado : cancelar
+Pagado --> Enviado : enviar / avisarCliente()
+Pagado --> Cancelado : cancelar / devolverDinero()
+Enviado --> Entregado : entregar
+Entregado --> [*]
+Cancelado --> [*]
 ```
 
 Lo que el diagrama **no** muestra es tan importante como lo que muestra: no hay ninguna flecha de *Entregado* a *Cancelado*, así que un pedido entregado **no se puede cancelar**. Cualquier evento que no tenga transición desde el estado actual no está permitido.
@@ -44,14 +34,16 @@ Lo que el diagrama **no** muestra es tan importante como lo que muestra: no hay 
 
 Un estado puede tener sus propias actividades:
 
-```text
-┌────────────────────────────┐
-│          Enviado           │
-├────────────────────────────┤
-│ entry / generarSeguimiento │   al entrar en el estado
-│ do / actualizarPosicion    │   mientras se está en él
-│ exit / cerrarSeguimiento   │   al salir
-└────────────────────────────┘
+```plantuml
+state Enviado
+Enviado : entry / generarSeguimiento
+Enviado : do / actualizarPosicion
+Enviado : exit / cerrarSeguimiento
+note right of Enviado
+  **entry**: al entrar en el estado
+  **do**: mientras se está en él
+  **exit**: al salir
+end note
 ```
 
 ## Estados compuestos
@@ -59,6 +51,8 @@ Un estado puede tener sus propias actividades:
 Un estado puede contener otros **subestados**. Por ejemplo, *Enviado* puede dividirse en *En almacén*, *En reparto* y *En punto de recogida*, y la transición *cancelar* que sale del estado compuesto se aplica desde cualquiera de sus subestados. Así se simplifican diagramas que, si no, tendrían muchas flechas repetidas.
 
 ## En PlantUML
+
+El diagrama del pedido de arriba está dibujado a partir de este texto. `[*]` es el estado inicial (y final, si está a la derecha de la flecha), y la etiqueta va tras los dos puntos:
 
 ```text
 @startuml

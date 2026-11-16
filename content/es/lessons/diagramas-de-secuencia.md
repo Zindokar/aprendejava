@@ -2,23 +2,17 @@ Un caso de uso dice qué hace el sistema; el **diagrama de secuencia** muestra *
 
 ## Elementos
 
-```text
-   :Cajero              :Banco               :Cuenta
-      │                    │                    │
-      │  validarPin(pin)   │                    │
-      │───────────────────►│                    │
-      │      true          │                    │
-      │◄ - - - - - - - - - │                    │
-      │                    │                    │
-      │  retirar(c, 50)    │                    │
-      │───────────────────►│  getSaldo()        │
-      │                    │───────────────────►│
-      │                    │      120           │
-      │                    │◄ - - - - - - - - - │
-      │                    │  restar(50)        │
-      │                    │───────────────────►│
-      │       ok           │                    │
-      │◄ - - - - - - - - - │                    │
+```plantuml
+participant ":Cajero" as Cajero
+participant ":Banco" as Banco
+participant ":Cuenta" as Cuenta
+Cajero -> Banco : validarPin(pin)
+Banco --> Cajero : true
+Cajero -> Banco : retirar(c, 50)
+Banco -> Cuenta : getSaldo()
+Cuenta --> Banco : 120
+Banco -> Cuenta : restar(50)
+Banco --> Cajero : ok
 ```
 
 | Elemento | Representación | Significado |
@@ -54,24 +48,19 @@ Para representar decisiones y bucles, una zona del diagrama se encierra en un **
 | `par` | Fragmentos que ocurren en paralelo | Hilos |
 | `ref` | Referencia a otro diagrama de secuencia | Llamada a un proceso descrito aparte |
 
-```text
-   :Cajero              :Banco
-      │                    │
-  ┌ alt ─────────────────────────────────┐
-  │ [saldo suficiente]                   │
-  │   │  entregarBilletes(50)            │
-  │   │──────────────────►               │
-  ├ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ┤
-  │ [else]                               │
-  │   │  mostrarError("sin saldo")       │
-  │   │──┐                               │
-  │   │◄─┘                               │
-  └──────────────────────────────────────┘
+```plantuml
+participant ":Cajero" as Cajero
+participant ":Banco" as Banco
+alt saldo suficiente
+  Cajero -> Banco : entregarBilletes(50)
+else else
+  Cajero -> Cajero : mostrarError("sin saldo")
+end
 ```
 
 ## En PlantUML
 
-```text
+```plantuml codigo
 @startuml
 actor Cliente
 participant ":Cajero" as Cajero

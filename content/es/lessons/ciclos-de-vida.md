@@ -4,12 +4,17 @@ Las fases del desarrollo (análisis, diseño, codificación, pruebas…) aparece
 
 El modelo clásico: cada fase empieza cuando termina la anterior, y su resultado (un documento) es la entrada de la siguiente.
 
-```text
-Análisis
-   └─► Diseño
-          └─► Codificación
-                 └─► Pruebas
-                        └─► Mantenimiento
+```plantuml
+left to right direction
+rectangle "Análisis" as A
+rectangle "Diseño" as D
+rectangle "Codificación" as C
+rectangle "Pruebas" as P
+rectangle "Mantenimiento" as M
+A --> D
+D --> C
+C --> P
+P --> M
 ```
 
 - **Ventajas**: sencillo de planificar y de controlar; mucha documentación; funciona cuando los requisitos están muy claros y no van a cambiar.
@@ -21,11 +26,25 @@ Existe una variante, la **cascada con retroalimentación**, que permite volver a
 
 Una evolución de la cascada que empareja cada fase de desarrollo con un nivel de pruebas:
 
-```text
-Requisitos ─────────────────────────► Pruebas de aceptación
-   Diseño del sistema ──────────► Pruebas del sistema
-      Diseño de módulos ──► Pruebas de integración
-           Codificación ► Pruebas unitarias
+```plantuml
+rectangle "Requisitos" as R
+rectangle "Diseño del sistema" as DS
+rectangle "Diseño de módulos" as DM
+rectangle "Codificación" as C
+rectangle "Pruebas unitarias" as PU
+rectangle "Pruebas de integración" as PI
+rectangle "Pruebas del sistema" as PS
+rectangle "Pruebas de aceptación" as PA
+R --> DS
+DS --> DM
+DM --> C
+C --> PU
+PU -up-> PI
+PI -up-> PS
+PS -up-> PA
+R .right. PA : se comprueba con
+DS .right. PS
+DM .right. PI
 ```
 
 Las pruebas se **planifican** al mismo tiempo que la fase con la que se emparejan: al escribir los requisitos ya se piensa cómo se comprobará que se cumplen. Lo retomarás en la unidad de pruebas.

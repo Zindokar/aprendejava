@@ -6,7 +6,7 @@ export default [
     type: 'code',
     title: 'Una máquina de estados',
     prompt:
-      'Implementa la máquina de estados de un **reproductor de música** según este diagrama:\n\n```text\n@startuml\n[*] --> Parado\nParado --> Reproduciendo : play\nReproduciendo --> Pausado : pause\nPausado --> Reproduciendo : play\nReproduciendo --> Parado : stop\nPausado --> Parado : stop\n@enduml\n```\n\nCompleta el `enum Estado` y el método `procesar(String evento)`: si la transición existe, cambia de estado y devuelve `true`; si no, no cambia nada y devuelve `false`. El `main` procesa los eventos de la entrada y muestra el resultado de cada uno.\n\nPara la entrada `play pause stop pause play`:\n\n```text\nplay: PARADO -> REPRODUCIENDO\npause: REPRODUCIENDO -> PAUSADO\nstop: PAUSADO -> PARADO\npause: no permitido en PARADO\nplay: PARADO -> REPRODUCIENDO\n```',
+      'Implementa la máquina de estados de un **reproductor de música** según este diagrama:\n\n```plantuml\n@startuml\n[*] --> Parado\nParado --> Reproduciendo : play\nReproduciendo --> Pausado : pause\nPausado --> Reproduciendo : play\nReproduciendo --> Parado : stop\nPausado --> Parado : stop\n@enduml\n```\n\nCompleta el `enum Estado` y el método `procesar(String evento)`: si la transición existe, cambia de estado y devuelve `true`; si no, no cambia nada y devuelve `false`. El `main` procesa los eventos de la entrada y muestra el resultado de cada uno.\n\nPara la entrada `play pause stop pause play`:\n\n```text\nplay: PARADO -> REPRODUCIENDO\npause: REPRODUCIENDO -> PAUSADO\nstop: PAUSADO -> PARADO\npause: no permitido en PARADO\nplay: PARADO -> REPRODUCIENDO\n```',
     starter: java`
 import java.util.Scanner;
 

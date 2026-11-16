@@ -4,19 +4,26 @@ Los ficheros de la UT10 sirven para guardar datos, pero en cuanto hay muchos, va
 
 **JDBC** (*Java Database Connectivity*) es la API estándar de Java para trabajar con bases de datos relacionales. Está en el paquete `java.sql` y define **interfaces** (`Connection`, `Statement`, `ResultSet`…) que son iguales para cualquier gestor: MySQL, PostgreSQL, Oracle, SQL Server, SQLite, H2…
 
-```text
-   Tu programa
-       │  usa las interfaces de java.sql (siempre las mismas)
-       ▼
-   ┌───────────────┐
-   │   API JDBC    │
-   └───────┬───────┘
-           │  implementadas por
-   ┌───────┴───────┬──────────────────┬─────────────────┐
-   ▼               ▼                  ▼                 ▼
- Driver MySQL   Driver PostgreSQL   Driver Oracle     Driver H2
-   │               │                  │                 │
- MySQL          PostgreSQL          Oracle            H2
+```plantuml
+rectangle "Tu programa" as P
+rectangle "API JDBC\n(interfaces de java.sql)" as API
+rectangle "Driver MySQL" as D1
+rectangle "Driver PostgreSQL" as D2
+rectangle "Driver Oracle" as D3
+rectangle "Driver H2" as D4
+database "MySQL" as B1
+database "PostgreSQL" as B2
+database "Oracle" as B3
+database "H2" as B4
+P --> API : usa siempre\nlas mismas interfaces
+API <|.. D1
+API <|.. D2
+API <|.. D3
+API <|.. D4
+D1 --> B1
+D2 --> B2
+D3 --> B3
+D4 --> B4
 ```
 
 Cada gestor proporciona un **driver** (o **conector**): un JAR que implementa esas interfaces para hablar su protocolo. Tu código usa solo las interfaces de `java.sql`; para cambiar de MySQL a PostgreSQL basta, en principio, con cambiar el driver y la dirección de conexión. Es el polimorfismo de la UT7 aplicado a gran escala.

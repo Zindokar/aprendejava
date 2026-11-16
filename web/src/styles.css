@@ -1598,3 +1598,49 @@ kbd {
   background: var(--panel);
   color: var(--muted);
 }
+
+/* ---------- Diagramas (PlantUML dibujado en SVG) ---------- */
+.diagram {
+  margin: 1.4em 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  overflow: hidden;
+}
+.diagram-canvas {
+  padding: 18px 16px;
+  overflow-x: auto;
+  text-align: center;
+  background-image: radial-gradient(var(--grid) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+.diagram-canvas img {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+  vertical-align: top;
+}
+.diagram details {
+  border-top: 1px solid var(--border);
+}
+.diagram summary {
+  cursor: pointer;
+  padding: 8px 14px;
+  font-size: 13px;
+  color: var(--muted);
+  user-select: none;
+}
+.diagram summary:hover {
+  color: var(--text);
+}
+.diagram details pre {
+  font-variant-ligatures: none;
+  margin: 0;
+  padding: 12px 16px 14px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--code-fg);
+  background: var(--code-bg);
+  border-top: 1px solid var(--border);
+}

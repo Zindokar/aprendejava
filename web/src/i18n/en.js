@@ -110,6 +110,8 @@ export default {
   examRetry: 'Retake the exam',
   examSummaryQuiz: '{a} of {b} questions correct',
   examQuizOnly: 'Quiz',
+  diagramSource: 'Show the PlantUML source of the diagram',
+  diagramAlt: 'Diagram',
   examPart1: 'Part 1 · Quiz',
   examPart2: 'Part 2 · Problems',
   failsAllTests: 'It does not pass all the tests.',

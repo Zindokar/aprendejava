@@ -13,22 +13,18 @@ El hardware sin software no hace nada útil; el software sin hardware no tiene d
 
 Casi todos los ordenadores actuales siguen el modelo que describió John von Neumann en 1945:
 
-```text
-            ┌──────────────────────────────┐
-            │            CPU               │
-            │  ┌────────────┐ ┌──────────┐ │
-            │  │ Unidad de  │ │   ALU    │ │
-            │  │  control   │ │          │ │
-            │  └────────────┘ └──────────┘ │
-            │        registros             │
-            └──────────────┬───────────────┘
-                           │  buses
-          ┌────────────────┼────────────────┐
-   ┌──────┴──────┐                   ┌──────┴──────┐
-   │   Memoria   │                   │ Entrada /   │
-   │ (programa + │                   │   salida    │
-   │   datos)    │                   │             │
-   └─────────────┘                   └─────────────┘
+```plantuml
+rectangle CPU [
+  **CPU**
+  ----
+  Unidad de control
+  ALU
+  Registros
+]
+rectangle "Memoria\n(programa + datos)" as MEM
+rectangle "Entrada / salida" as ES
+CPU <--> MEM : buses
+CPU <--> ES : buses
 ```
 
 - **CPU** (procesador): ejecuta las instrucciones. La **unidad de control** las lee una a una y la **ALU** (unidad aritmético-lógica) hace los cálculos. Los **registros** son pequeñas memorias ultrarrápidas dentro de la propia CPU.

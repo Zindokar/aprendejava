@@ -62,21 +62,18 @@ En Java, una multiplicidad mayor que uno se implementa con un **array** o, mejor
 
 ## Un ejemplo completo
 
-```text
-┌────────────────────────────────────────────┐
-│                  Alumno                    │
-├────────────────────────────────────────────┤
-│ - dni : String {readOnly}                  │
-│ - nombre : String                          │
-│ - notas : double [0..*]                    │
-│ - totalAlumnos : int = 0          (static) │
-├────────────────────────────────────────────┤
-│ + Alumno(dni : String, nombre : String)    │
-│ + getNombre() : String                     │
-│ + anadirNota(nota : double)                │
-│ + media() : double                         │
-│ + getTotalAlumnos() : int         (static) │
-└────────────────────────────────────────────┘
+```plantuml
+class Alumno {
+  - dni : String {readOnly}
+  - nombre : String
+  - notas : double [0..*]
+  - {static} totalAlumnos : int = 0
+  + Alumno(dni : String, nombre : String)
+  + getNombre() : String
+  + anadirNota(nota : double)
+  + media() : double
+  + {static} getTotalAlumnos() : int
+}
 ```
 
 Que en Java es:

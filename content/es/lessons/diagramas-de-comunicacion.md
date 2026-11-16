@@ -2,19 +2,13 @@ El **diagrama de comunicación** (en UML 1 se llamaba **de colaboración**) mues
 
 ## Elementos
 
-```text
-                       1: validarPin(pin)
-                       2: retirar(c, 50)  ──►
-   ┌────────────┐                               ┌────────────┐
-   │  :Cajero   │───────────────────────────────│   :Banco   │
-   └────────────┘                               └────────────┘
-                                                      │
-                                                      │  2.1: getSaldo()  ▼
-                                                      │  2.2: restar(50)  ▼
-                                                      │
-                                                ┌────────────┐
-                                                │  :Cuenta   │
-                                                └────────────┘
+```plantuml
+left to right direction
+rectangle ":Cajero" as Cajero
+rectangle ":Banco" as Banco
+rectangle ":Cuenta" as Cuenta
+Cajero -- Banco : "1: validarPin(pin) →\n2: retirar(c, 50) →"
+Banco -- Cuenta : "2.1: getSaldo() →\n2.2: restar(50) →"
 ```
 
 | Elemento | Representación | Significado |

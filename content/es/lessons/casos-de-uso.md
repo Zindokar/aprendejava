@@ -9,17 +9,20 @@ Antes de diseñar clases hay que saber qué tiene que hacer el sistema, y eso se
 | **Sistema** (límite) | Un rectángulo con su nombre | Delimita qué está dentro del sistema (los casos de uso) y qué fuera (los actores) |
 | **Asociación** | Una línea entre actor y caso de uso | El actor participa en ese caso de uso |
 
-```text
-                ┌─────────────── Secretaría virtual ────────────────┐
-                │                                                    │
-   O            │    ( Consultar notas )                             │
-  /|\ ──────────┼──── ( Matricularse )                               │
-  / \           │                                                    │
- Alumno         │    ( Poner notas ) ──────────────────────────────┼──── O
-                │                                                    │    /|\
-                │    ( Generar actas ) ─────────────────────────────┼─── / \
-                │                                                    │  Profesor
-                └────────────────────────────────────────────────────┘
+```plantuml
+left to right direction
+actor Alumno
+actor Profesor
+rectangle "Secretaría virtual" {
+  usecase "Consultar notas" as UC1
+  usecase "Matricularse" as UC2
+  usecase "Poner notas" as UC3
+  usecase "Generar actas" as UC4
+}
+Alumno -- UC1
+Alumno -- UC2
+UC3 -- Profesor
+UC4 -- Profesor
 ```
 
 Un actor es un **rol**, no una persona: una misma persona puede ser *Profesor* y *Tutor*; un mismo actor *Alumno* representa a todos los alumnos.
@@ -30,18 +33,28 @@ Un actor es un **rol**, no una persona: una misma persona puede ser *Profesor* y
 
 Un caso de uso **incluye** siempre a otro: el incluido se ejecuta **obligatoriamente** como parte del primero. Sirve para no repetir comportamiento común a varios casos de uso. Se dibuja con una flecha discontinua **hacia el incluido**:
 
-```text
-( Matricularse ) - - - «include» - - - > ( Identificarse )
-( Consultar notas ) - - «include» - - - > ( Identificarse )
+```plantuml
+left to right direction
+usecase "Matricularse" as M
+usecase "Consultar notas" as C
+usecase "Identificarse" as I
+M ..> I : <<include>>
+C ..> I : <<include>>
 ```
 
 ### Extensión: «extend»
 
 Un caso de uso **extiende** a otro cuando añade comportamiento **opcional**, solo en ciertas condiciones. La flecha va **desde el que extiende hacia el extendido**:
 
-```text
-( Pagar con tarjeta ) - - - «extend» - - - > ( Matricularse )
-     condición: el alumno elige el pago con tarjeta
+```plantuml
+left to right direction
+usecase "Pagar con tarjeta" as P
+usecase "Matricularse" as M
+P ..> M : <<extend>>
+note bottom of P
+  condición: el alumno
+  elige el pago con tarjeta
+end note
 ```
 
 Se puede indicar el **punto de extensión** (en qué momento del caso base se inserta) y la condición.

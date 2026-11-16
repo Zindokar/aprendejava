@@ -103,6 +103,31 @@ public class Main {
 
 La clase tiene que llamarse siempre `Main`.
 
+## Diagramas
+
+Los diagramas (UML y cualquier esquema de cajas y flechas) se escriben en **PlantUML** dentro de un bloque ` ```plantuml `, en una lección o en el enunciado de un ejercicio o examen. La web los muestra **dibujados**, con un desplegable para ver el texto PlantUML. Con ` ```plantuml codigo ` el texto se muestra ya desplegado (útil cuando lo que se enseña es la propia sintaxis). `@startuml`/`@enduml` son opcionales, y una línea `title ...` sirve también de texto alternativo de la imagen.
+
+````markdown
+```plantuml
+abstract class Empleado
+Empleado <|-- Fijo
+Empleado <|-- Comercial
+```
+````
+
+El servidor **no** ejecuta PlantUML: los dibujos se generan antes, en el ordenador donde se edita, y se suben al repositorio como `content/diagramas/<hash>.svg` (el nombre depende del texto del diagrama y del tema de colores, así que cada cambio da un fichero nuevo):
+
+```bash
+node scripts/dibujar-diagramas.mjs           # dibuja los que falten y borra los que ya no se usan
+node scripts/dibujar-diagramas.mjs --todos   # los redibuja todos
+```
+
+Necesita Java y el jar de PlantUML en `tools/plantuml/` (versión MIT de Maven Central, `net.sourceforge.plantuml:plantuml-mit`; o la ruta en `PLANTUML_JAR`). Si un diagrama tiene un error de sintaxis, el script dice en qué fichero y línea y no deja ningún SVG con el error dibujado. Un bloque sin su SVG se ve como código, no como imagen rota.
+
+El tema oscuro (colores de la web) está en `server/src/diagramas.mjs`. Si lo cambias, sube `THEME_VERSION` y vuelve a ejecutar el script: se redibujan todos.
+
+> **Ojo:** dentro de las etiquetas, `\n` es un salto de línea para PlantUML. Para los estereotipos usa `<<include>>`, `<<usa>>`…: PlantUML los dibuja con comillas angulares (« »).
+
 ## Los ejercicios: `content/es/lessons/<slug>.exercises.mjs`
 
 Es un módulo JavaScript que exporta una lista. Hay dos tipos.
@@ -224,5 +249,6 @@ Comprueba, para cada ejercicio de código y cada problema de examen, que **la so
 
 Para publicar los cambios:
 
+- **Diagramas**: `node scripts/dibujar-diagramas.mjs` y subir los SVG nuevos de `content/diagramas/` junto con las lecciones.
 - **Contenido** (`content/`) o **código del servidor**: reiniciar el servidor, porque el temario se carga al arrancar. En producción: `deploy\windows\instalar-servicio.ps1` como administrador. Si un fichero tiene un error (falta un `slug`, un `id` duplicado, los ids de una traducción no coinciden), el servidor no arranca y el motivo queda en `data\server.log`: por eso conviene pasar antes `verify:content`, que carga el temario igual que el servidor.
 - **Interfaz** (`web/`): `npm run build`. No hace falta reiniciar.

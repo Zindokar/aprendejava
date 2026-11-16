@@ -2,18 +2,20 @@ Si el código JDBC se reparte por todo el programa, mezclado con la lógica de n
 
 ## La idea
 
-```text
-   Interfaz de usuario  (consola, ventana, web)
-            │
-            ▼
-   Lógica de negocio   (servicios: reglas, cálculos)
-            │  usa objetos Producto y la interfaz ProductoDao
-            ▼
-   Acceso a datos       ProductoDao ◄─── ProductoDaoJdbc   (SQL, JDBC)
-                                    ◄─── ProductoDaoMemoria (pruebas)
-            │
-            ▼
-       Base de datos
+```plantuml
+allowmixing
+rectangle "Interfaz de usuario\n(consola, ventana, web)" as UI
+rectangle "Lógica de negocio\n(servicios: reglas, cálculos)" as LN
+interface ProductoDao
+class ProductoDaoJdbc
+class ProductoDaoMemoria
+database "Base de datos" as BD
+UI --> LN
+LN --> ProductoDao : usa objetos Producto\ny la interfaz
+ProductoDao <|.. ProductoDaoJdbc
+ProductoDao <|.. ProductoDaoMemoria
+ProductoDaoJdbc --> BD : SQL (JDBC)
+note bottom of ProductoDaoMemoria : para las pruebas
 ```
 
 El patrón tiene tres piezas:

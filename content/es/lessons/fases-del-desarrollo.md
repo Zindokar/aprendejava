@@ -6,8 +6,21 @@ La historia de la informática está llena de proyectos que fracasaron no por fa
 
 ## Las fases
 
-```text
- Análisis ─► Diseño ─► Codificación ─► Pruebas ─► Documentación ─► Explotación ─► Mantenimiento
+```plantuml
+skinparam ranksep 22
+rectangle "Análisis" as A
+rectangle "Diseño" as D
+rectangle "Codificación" as C
+rectangle "Pruebas" as P
+rectangle "Documentación" as DO
+rectangle "Explotación" as E
+rectangle "Mantenimiento" as M
+A --> D
+D --> C
+C --> P
+P --> DO
+DO --> E
+E --> M
 ```
 
 ### 1. Análisis de requisitos

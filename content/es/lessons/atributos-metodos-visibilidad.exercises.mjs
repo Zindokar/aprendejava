@@ -70,7 +70,7 @@ public class Main {
     type: 'code',
     title: 'Implementar una clase del diagrama',
     prompt:
-      'Implementa en Java la clase `Producto` según este diagrama, escrito en PlantUML:\n\n```text\nclass Producto {\n  - codigo : String {readOnly}\n  - precio : double\n  - {static} creados : int = 0\n  + Producto(codigo : String, precio : double)\n  + getCodigo() : String\n  + getPrecio() : double\n  + subirPrecio(porcentaje : double)\n  + {static} getCreados() : int\n}\n```\n\n`subirPrecio(10)` sube un 10 %. El `main` ya está escrito.\n\nPara la entrada `A1 50 B2 20`:\n\n```text\nA1: 55,00\nCreados: 2\n```',
+      'Implementa en Java la clase `Producto` según este diagrama, escrito en PlantUML:\n\n```plantuml\nclass Producto {\n  - codigo : String {readOnly}\n  - precio : double\n  - {static} creados : int = 0\n  + Producto(codigo : String, precio : double)\n  + getCodigo() : String\n  + getPrecio() : double\n  + subirPrecio(porcentaje : double)\n  + {static} getCreados() : int\n}\n```\n\n`subirPrecio(10)` sube un 10 %. El `main` ya está escrito.\n\nPara la entrada `A1 50 B2 20`:\n\n```text\nA1: 55,00\nCreados: 2\n```',
     starter: java`
 import java.util.Scanner;
 

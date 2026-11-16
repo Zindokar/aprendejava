@@ -26,19 +26,41 @@ Los flujos de caracteres se encargan de la **codificación**: traducen los bytes
 
 ## La jerarquía
 
-```text
-java.io
-├── InputStream                   ├── Reader
-│   ├── FileInputStream           │   ├── InputStreamReader
-│   ├── BufferedInputStream       │   │   └── FileReader
-│   ├── DataInputStream           │   ├── BufferedReader
-│   └── ObjectInputStream         │   └── StringReader
-├── OutputStream                  ├── Writer
-│   ├── FileOutputStream          │   ├── OutputStreamWriter
-│   ├── BufferedOutputStream      │   │   └── FileWriter
-│   ├── DataOutputStream          │   ├── BufferedWriter
-│   └── ObjectOutputStream        │   ├── PrintWriter
-│   └── PrintStream (System.out)  │   └── StringWriter
+```plantuml
+title Flujos de bytes
+left to right direction
+skinparam nodesep 12
+skinparam ranksep 60
+abstract class InputStream
+abstract class OutputStream
+InputStream <|-- FileInputStream
+InputStream <|-- BufferedInputStream
+InputStream <|-- DataInputStream
+InputStream <|-- ObjectInputStream
+OutputStream <|-- FileOutputStream
+OutputStream <|-- BufferedOutputStream
+OutputStream <|-- DataOutputStream
+OutputStream <|-- ObjectOutputStream
+OutputStream <|-- PrintStream
+note right of PrintStream : la clase de System.out
+```
+
+```plantuml
+title Flujos de caracteres
+left to right direction
+skinparam nodesep 12
+skinparam ranksep 60
+abstract class Reader
+abstract class Writer
+Reader <|-- InputStreamReader
+InputStreamReader <|-- FileReader
+Reader <|-- BufferedReader
+Reader <|-- StringReader
+Writer <|-- OutputStreamWriter
+OutputStreamWriter <|-- FileWriter
+Writer <|-- BufferedWriter
+Writer <|-- PrintWriter
+Writer <|-- StringWriter
 ```
 
 Hay muchas clases, pero responden a una idea sencilla.

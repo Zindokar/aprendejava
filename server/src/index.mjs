@@ -79,6 +79,25 @@ await app.register(
     registerAuth(site, db);
     registerRoutes(site, db, content);
 
+    // Diagramas de las lecciones (SVG generados por scripts/dibujar-diagramas.mjs).
+    // El nombre es el hash del contenido: se pueden cachear sin fecha de caducidad.
+    const diagramDir = `${config.contentDir}/diagramas`;
+    if (fs.existsSync(diagramDir)) {
+      await site.register(fastifyStatic, {
+        root: diagramDir,
+        prefix: '/diagramas/',
+        decorateReply: false,
+        index: false,
+        list: false,
+        cacheControl: false,
+        allowedPath: (p) => /^\/[0-9a-f]{20}\.svg$/.test(p),
+        setHeaders(res) {
+          res.header('cache-control', 'public, max-age=31536000, immutable');
+          res.header('content-security-policy', "default-src 'none'; style-src 'unsafe-inline'");
+        },
+      });
+    }
+
     if (!fs.existsSync(config.webDist)) {
       site.log.warn('No existe web/dist: ejecuta "npm run build" para servir el frontend.');
       return;

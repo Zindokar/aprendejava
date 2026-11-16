@@ -26,6 +26,7 @@ Curso interactivo de Java (en español, inglés y portugués de Brasil) para **1
 | Actividades extra (módulo aparte, fuera del temario) | Preparado, con un bloque de ejemplo (reto FizzBuzz). Cómo añadir actividades: `docs/CONTENIDO.md` |
 | Programación · UT11 (6 lecciones, 36 ejercicios, examen) | Implementada y verificada en español, con H2 en memoria en el sandbox; sin traducir |
 | Programación · UT12 (4 lecciones, 24 ejercicios, examen) | Implementada y verificada en español, con JPA (Hibernate 7) sobre H2 en el sandbox; sin traducir |
+| Diagramas (UML y esquemas) | Dibujados como SVG con el tema oscuro: se escriben en PlantUML y se generan con `scripts/dibujar-diagramas.mjs` (ver `docs/CONTENIDO.md`) |
 | Playground y corrección automática | Funciona; en producción, driver `docker` con gVisor en una VM aparte |
 | Login con GitHub y sincronización de progreso | Funciona en producción (GitHub App) |
 

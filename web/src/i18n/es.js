@@ -120,6 +120,8 @@ export default {
   examRetry: 'Repetir el examen',
   examSummaryQuiz: '{a} de {b} preguntas correctas',
   examQuizOnly: 'Test',
+  diagramSource: 'Ver el código PlantUML del diagrama',
+  diagramAlt: 'Diagrama',
   examPart1: 'Parte 1 · Test',
   examPart2: 'Parte 2 · Problemas',
   failsAllTests: 'No supera todas las pruebas.',

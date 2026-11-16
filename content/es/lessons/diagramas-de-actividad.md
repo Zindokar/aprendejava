@@ -17,37 +17,29 @@ El **diagrama de actividad** describe un **proceso** paso a paso: qué acciones 
 
 ## Un ejemplo: retirar dinero de un cajero
 
-```text
-        ●
-        │
-  ( Introducir tarjeta )
-        │
-  ( Pedir PIN ) ◄──────────────────────┐
-        │                              │
-        ◇───[PIN incorrecto y          │
-        │    intentos < 3]─────────────┘
-        │
-        ◇───[PIN incorrecto y intentos = 3]──► ( Retener tarjeta ) ──► ◉
-        │
-   [PIN correcto]
-        │
-  ( Pedir cantidad )
-        │
-        ◇───[sin saldo]──► ( Mostrar error ) ───┐
-        │                                       │
-   [con saldo]                                  │
-        │                                       │
-        ━━━━━━━━━━━  (bifurcación)              │
-        │        │                              │
- ( Dar billetes ) ( Actualizar saldo )          │
-        │        │                              │
-        ━━━━━━━━━━━  (unión)                    │
-        │                                       │
-        ◇ ◄─────────────────────────────────────┘ (fusión)
-        │
-  ( Devolver tarjeta )
-        │
-        ◉
+```plantuml
+start
+:Introducir tarjeta;
+repeat
+  :Pedir PIN;
+repeat while () is ([PIN incorrecto y intentos < 3]) not ([PIN correcto o intentos = 3])
+if () then ([PIN correcto])
+  :Pedir cantidad;
+  if () then ([con saldo])
+    fork
+      :Dar billetes;
+    fork again
+      :Actualizar saldo;
+    end fork
+  else ([sin saldo])
+    :Mostrar error;
+  endif
+  :Devolver tarjeta;
+  stop
+else ([PIN incorrecto y intentos = 3])
+  :Retener tarjeta;
+  stop
+endif
 ```
 
 Las guardas de una decisión deben ser **mutuamente excluyentes** y cubrir todos los casos (de ahí el `[else]`).
@@ -56,22 +48,28 @@ Las guardas de una decisión deben ser **mutuamente excluyentes** y cubrir todos
 
 En los procesos de negocio es importante quién realiza cada paso. Las **calles** dividen el diagrama en columnas, una por responsable:
 
-```text
- │     Alumno       │    Secretaría     │    Sistema de pago   │
- │                  │                   │                      │
- │  ●               │                   │                      │
- │  │               │                   │                      │
- │ (Rellenar        │                   │                      │
- │  solicitud) ─────┼─► (Revisar        │                      │
- │                  │    documentación) │                      │
- │                  │        │          │                      │
- │                  │        ◇─[falta]──┼──► ...               │
- │                  │        │          │                      │
- │                  │    [completa]     │                      │
- │                  │        └──────────┼─► (Cobrar tasas)     │
+```plantuml
+|Alumno|
+start
+:Rellenar solicitud;
+|Secretaría|
+:Revisar documentación;
+if () then ([completa])
+  |Sistema de pago|
+  :Cobrar tasas;
+  stop
+else ([falta])
+  |Secretaría|
+  :Pedir lo que falta;
+  |Alumno|
+  :Completar documentación;
+  end
+endif
 ```
 
 ## En PlantUML
+
+El diagrama del cajero de arriba está dibujado a partir de este texto. Las guardas van entre paréntesis en `then`, `else` e `is`/`not`; `fork` abre la bifurcación y `stop`, el nodo final:
 
 ```text
 @startuml
@@ -79,23 +77,24 @@ start
 :Introducir tarjeta;
 repeat
   :Pedir PIN;
-repeat while (¿PIN incorrecto y quedan intentos?) is (sí)
-if (¿PIN correcto?) then (sí)
+repeat while () is ([PIN incorrecto y intentos < 3]) not ([PIN correcto o intentos = 3])
+if () then ([PIN correcto])
   :Pedir cantidad;
-  if (¿hay saldo?) then (sí)
+  if () then ([con saldo])
     fork
       :Dar billetes;
     fork again
       :Actualizar saldo;
     end fork
-  else (no)
+  else ([sin saldo])
     :Mostrar error;
   endif
   :Devolver tarjeta;
-else (no)
+  stop
+else ([PIN incorrecto y intentos = 3])
   :Retener tarjeta;
+  stop
 endif
-stop
 @enduml
 ```
 

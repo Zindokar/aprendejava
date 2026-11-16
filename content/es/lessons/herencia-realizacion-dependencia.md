@@ -4,23 +4,25 @@ Además de las asociaciones, el diagrama de clases tiene tres relaciones más, q
 
 La **generalización** es la relación «**es un**» entre una clase general (superclase) y otra más específica (subclase). Se dibuja con una línea continua terminada en un **triángulo hueco** que apunta a la superclase:
 
-```text
-              ┌──────────────┐
-              │   Empleado   │   (abstracta: nombre en cursiva)
-              ├──────────────┤
-              │ # nombre     │
-              ├──────────────┤
-              │ + sueldo()   │   (abstracta: en cursiva)
-              └──────▲───────┘
-                     │
-          ┌──────────┴───────────┐
-   ┌──────┴──────┐        ┌──────┴──────┐
-   │    Fijo     │        │  Comercial  │
-   ├─────────────┤        ├─────────────┤
-   │ - mensual   │        │ - ventas    │
-   ├─────────────┤        ├─────────────┤
-   │ + sueldo()  │        │ + sueldo()  │
-   └─────────────┘        └─────────────┘
+```plantuml
+abstract class Empleado {
+  # nombre : String
+  + {abstract} sueldo() : double
+}
+class Fijo {
+  - mensual : double
+  + sueldo() : double
+}
+class Comercial {
+  - ventas : double
+  + sueldo() : double
+}
+Empleado <|-- Fijo
+Empleado <|-- Comercial
+note right of Empleado
+  Abstracta: el nombre y los
+  métodos abstractos en cursiva
+end note
 ```
 
 - La subclase **no repite** los atributos y operaciones heredados; solo muestra los suyos y los que **sobrescribe** (`sueldo()`).
@@ -33,18 +35,14 @@ En PlantUML: `Empleado <|-- Fijo`.
 
 La **realización** indica que una clase **implementa** una interfaz: se compromete a cumplir el contrato. Se dibuja con una línea **discontinua** y un **triángulo hueco** hacia la interfaz:
 
-```text
-     ┌───────────────────┐
-     │   «interface»     │
-     │     Volador       │
-     ├───────────────────┤
-     │ + despegar()      │
-     └─────────▲─────────┘
-               ┆
-        ┌──────┴──────┐
-   ┌────┴────┐   ┌────┴────┐
-   │  Pato   │   │  Avion  │
-   └─────────┘   └─────────┘
+```plantuml
+interface Volador {
+  + despegar()
+}
+class Pato
+class Avion
+Volador <|.. Pato
+Volador <|.. Avion
 ```
 
 También se usa una notación abreviada, la **piruleta** (*lollipop*): un círculo unido a la clase con el nombre de la interfaz.
@@ -55,12 +53,12 @@ En PlantUML: `Volador <|.. Pato`.
 
 Una **dependencia** indica que una clase **usa** otra de forma temporal: la recibe como parámetro de un método, la crea dentro de un método o llama a sus métodos estáticos, pero **no la guarda** como atributo. Si la clase usada cambia, la que depende de ella puede verse afectada. Se dibuja con una línea **discontinua** y una **flecha abierta**:
 
-```text
-┌──────────────────────────┐                ┌─────────────┐
-│         Informe          │ - - - - - - - >│  Impresora  │
-├──────────────────────────┤     «usa»      └─────────────┘
-│ + imprimir(i: Impresora) │
-└──────────────────────────┘
+```plantuml
+class Informe {
+  + imprimir(i : Impresora)
+}
+class Impresora
+Informe .> Impresora : <<usa>>
 ```
 
 ```java
@@ -86,7 +84,7 @@ Es la relación más débil. La diferencia con la asociación está en la duraci
 
 En PlantUML:
 
-```text
+```plantuml codigo
 @startuml
 abstract class Empleado
 interface Pagable

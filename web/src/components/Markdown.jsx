@@ -3,6 +3,8 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import Runnable from './Runnable.jsx';
 import { Moka } from './Icons.jsx';
+import { BASE } from '../api.js';
+import { t } from '../i18n/index.jsx';
 
 export const slugify = (s) =>
   s
@@ -55,6 +57,9 @@ const components = {
     const codeEl = node.children.find((c) => c.tagName === 'code');
     const lang = (codeEl?.properties?.className ?? []).map(String).find((c) => c.startsWith('language-'))?.slice(9) ?? '';
     const code = hastText(codeEl ?? node).replace(/\n$/, '');
+    // ```plantuml-<hash>[-codigo]: diagrama ya dibujado (el servidor pone el hash si existe el SVG)
+    const diagram = lang.match(/^plantuml-([0-9a-f]{20})(-codigo)?$/);
+    if (diagram) return <Diagram hash={diagram[1]} src={code} open={Boolean(diagram[2])} />;
     return (
       <div className="static-code">
         {lang && lang !== 'text' ? <span className="lang-tag">{lang}</span> : null}
@@ -95,6 +100,25 @@ const components = {
 
 // ```java-run (+ ```stdin opcional a continuación) = bloque ejecutable
 const RUN_BLOCK = /```java-run\n([\s\S]*?)\n```(?:\n```stdin\n([\s\S]*?)\n```)?/g;
+
+/** El texto alternativo sale del título del diagrama (`title ...`), si lo tiene. */
+const diagramTitle = (src) => src.match(/^\s*title\s+(.+)$/m)?.[1].trim() ?? t('diagramAlt');
+
+function Diagram({ hash, src, open }) {
+  return (
+    <figure className="diagram">
+      <div className="diagram-canvas">
+        <img src={`${BASE}/diagramas/${hash}.svg`} alt={diagramTitle(src)} loading="lazy" />
+      </div>
+      <details open={open}>
+        <summary>{t('diagramSource')}</summary>
+        <pre>
+          <code>{src}</code>
+        </pre>
+      </details>
+    </figure>
+  );
+}
 
 /** react-markdown no interpreta HTML incrustado: el contenido nunca se inyecta como HTML. */
 export function Md({ children }) {

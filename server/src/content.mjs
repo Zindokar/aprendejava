@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { BASE_LANG, LANGS } from './i18n.mjs';
+import { tagDiagrams } from './diagramas.mjs';
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -71,6 +72,11 @@ async function loadLang(dir, lang, baseCourse, base) {
   const exerciseLang = new Map();
   const missing = [];
   const fileOf = (...parts) => path.join(dir, lang, ...parts);
+  // Los bloques ```plantuml se marcan con el hash de su dibujo (content/diagramas/<hash>.svg).
+  const svgOf = (hash) => fs.existsSync(path.join(dir, 'diagramas', `${hash}.svg`));
+  const withDiagrams = (item) => {
+    if (typeof item.prompt === 'string') item.prompt = tagDiagrams(item.prompt, svgOf);
+  };
   const addExercise = (ex, where) => {
     validateExercise(ex, where);
     if (exercises.has(ex.id)) throw new Error(`${where}: id duplicado ${ex.id}`);
@@ -91,7 +97,7 @@ async function loadLang(dir, lang, baseCourse, base) {
         const translated = fs.existsSync(mdFile);
         if (!translated && !baseLesson) throw new Error(`Falta ${mdFile}`);
         if (!translated) missing.push(`lessons/${entry.slug}.md`);
-        const body = translated ? fs.readFileSync(mdFile, 'utf8') : baseLesson.body;
+        const body = translated ? tagDiagrams(fs.readFileSync(mdFile, 'utf8'), svgOf) : baseLesson.body;
 
         // Ejercicios: igual. Los ids (y su orden) tienen que coincidir con los del idioma base,
         // porque el progreso del alumno se guarda por id y es el mismo en todos los idiomas.
@@ -107,6 +113,7 @@ async function loadLang(dir, lang, baseCourse, base) {
           throw new Error(`${where}: los ids de los ejercicios no coinciden con los de ${BASE_LANG} (mismos ids, mismo orden)`);
         }
         list.forEach((ex) => {
+          withDiagrams(ex);
           addExercise(ex, where);
           exerciseLang.set(ex.id, ownExercises ? lang : BASE_LANG);
         });
@@ -150,6 +157,8 @@ async function loadLang(dir, lang, baseCourse, base) {
         exam.itemId = `exam-${slug}`;
         exam.unit = { id: unit.id, number: unit.number, title: unit.title };
         exam.module = { id: mod.id, title: mod.title, kind: mod.kind ?? 'curriculum' };
+        exam.questions.forEach(withDiagrams);
+        exam.problems.forEach(withDiagrams);
         exam.questions.forEach((qz) => validateExercise({ ...qz, type: 'quiz' }, `${lang}/${slug}`));
         exam.problems.forEach((p) => validateExercise({ ...p, type: 'code' }, `${lang}/${slug}`));
         if (baseExam && (!sameIds(exam.questions.map((x) => x.id), baseExam.questions.map((x) => x.id)) || !sameIds(exam.problems.map((x) => x.id), baseExam.problems.map((x) => x.id)))) {
