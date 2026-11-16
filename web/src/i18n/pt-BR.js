@@ -106,6 +106,8 @@ export default {
   examFailed: 'Ainda não foi aprovada',
   examSummary: '{a} de {b} perguntas corretas · {c} de {d} problemas resolvidos',
   examRetry: 'Refazer a prova',
+  examSummaryQuiz: '{a} de {b} perguntas corretas',
+  examQuizOnly: 'Teste',
   examPart1: 'Parte 1 · Teste',
   examPart2: 'Parte 2 · Problemas',
   failsAllTests: 'Não passa em todos os testes.',

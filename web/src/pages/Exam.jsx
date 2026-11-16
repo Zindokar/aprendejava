@@ -81,7 +81,9 @@ export default function Exam() {
           <div>
             <strong>{result.passed ? t('examPassed') : t('examFailed')}</strong>
             <p>
-              {t('examSummary', { a: result.questions.filter((q) => q.correct).length, b: result.questions.length, c: result.problems.filter((p) => p.passed).length, d: result.problems.length })}
+              {result.problems.length
+                ? t('examSummary', { a: result.questions.filter((q) => q.correct).length, b: result.questions.length, c: result.problems.filter((p) => p.passed).length, d: result.problems.length })
+                : t('examSummaryQuiz', { a: result.questions.filter((q) => q.correct).length, b: result.questions.length })}
             </p>
             <button className="btn btn-outline btn-sm" onClick={retry}>
               {t('examRetry')}
@@ -95,7 +97,7 @@ export default function Exam() {
       )}
 
       <section className="exam-part">
-        <h2>{t('examPart1')}</h2>
+        <h2>{exam.problems.length ? t('examPart1') : t('examQuizOnly')}</h2>
         {exam.questions.map((q, i) => {
           const r = byQuestion[q.id];
           const marks = r ? q.options.map((_, j) => (j === r.answer ? 'is-right' : j === answers[q.id] ? 'is-wrong' : '')) : null;
@@ -118,6 +120,7 @@ export default function Exam() {
         })}
       </section>
 
+      {exam.problems.length ? (
       <section className="exam-part">
         <h2>{t('examPart2')}</h2>
         {exam.problems.map((p) => (
@@ -148,6 +151,7 @@ export default function Exam() {
           </div>
         ))}
       </section>
+      ) : null}
 
       {!result ? (
         <div className="exam-submit">

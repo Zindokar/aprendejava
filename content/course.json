@@ -507,31 +507,39 @@
           "title": "Desarrollo de software",
           "description": "Del código fuente al ejecutable: lenguajes, compilación, máquinas virtuales y fases del desarrollo.",
           "ra": "RA1",
-          "status": "draft",
+          "status": "published",
           "lessons": [
             {
+              "slug": "software-y-hardware",
               "title": "Programa, software y hardware"
             },
             {
+              "slug": "codigo-fuente-objeto-ejecutable",
               "title": "Código fuente, código objeto y código ejecutable"
             },
             {
+              "slug": "lenguajes-y-paradigmas",
               "title": "Lenguajes de programación: clasificación y paradigmas"
             },
             {
+              "slug": "compiladores-e-interpretes",
               "title": "Compiladores, intérpretes y máquinas virtuales (la JVM)"
             },
             {
+              "slug": "fases-del-desarrollo",
               "title": "Fases del desarrollo de una aplicación"
             },
             {
+              "slug": "ciclos-de-vida",
               "title": "Ciclos de vida y metodologías ágiles"
             },
             {
+              "slug": "roles-del-equipo",
               "title": "Roles en un equipo de desarrollo"
             }
           ],
           "exam": {
+            "slug": "ed-ut01",
             "title": "Examen UT1 · Desarrollo de software"
           }
         },
