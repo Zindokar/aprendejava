@@ -19,7 +19,7 @@ Curso interactivo de Java (en español, inglés y portugués de Brasil) para **1
 | Programación · UT10 (7 lecciones, 42 ejercicios, examen) | Implementada y verificada en español; sin traducir (se muestra en español). Swing sin ejemplos ejecutables: el sandbox no tiene pantalla |
 | Entornos de Desarrollo · UT1 (7 lecciones, 42 ejercicios, examen de test) | Implementada y verificada en español; sin traducir (se muestra en español) |
 | Entornos de Desarrollo · UT2 (7 lecciones, 42 ejercicios, examen de test) | Implementada y verificada en español; sin traducir (se muestra en español) |
-| Entornos de Desarrollo · UT3 (6 lecciones, 36 ejercicios, examen de test) | Implementada y verificada en español; sin traducir. Las pruebas unitarias usan un mini-JUnit incluido en cada ejercicio (`content/_mini-junit.mjs`), porque el sandbox no tiene JUnit |
+| Entornos de Desarrollo · UT3 (6 lecciones, 36 ejercicios, examen de test) | Implementada y verificada en español; sin traducir. Las pruebas unitarias usan JUnit 5 real, que el sandbox incluye |
 | Entornos de Desarrollo · UT4 (6 lecciones, 36 ejercicios, examen de test) | Implementada y verificada en español; sin traducir (se muestra en español) |
 | Entornos de Desarrollo · UT5 (6 lecciones, 36 ejercicios, examen de test) | Implementada y verificada en español; sin traducir (se muestra en español) |
 | Entornos de Desarrollo · UT6 (6 lecciones, 36 ejercicios, examen de test) | Implementada y verificada en español; sin traducir (se muestra en español) |

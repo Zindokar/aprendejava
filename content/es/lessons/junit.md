@@ -134,16 +134,34 @@ Los IDE generan el esqueleto de la clase de prueba (en IntelliJ, *Alt+Intro* sob
 
 ## JUnit en este playground
 
-El playground no tiene la biblioteca JUnit, así que los ejercicios incluyen al final del código un **mini-JUnit**: una imitación reducida con `@Test`, `assertEquals`, `assertTrue`, `assertFalse`, `assertNull`, `assertNotNull` y `assertThrows`. Tus pruebas se escriben exactamente igual que en JUnit, con una diferencia: en lugar del `import static`, la clase de prueba **hereda de `Pruebas`**, que contiene las aserciones.
-
-Además, para comprobar que tus pruebas son buenas, el ejercicio las ejecuta también contra versiones de la clase con **errores introducidos a propósito** (*mutantes*). Unas pruebas buenas pasan con el código correcto y **fallan con cada mutante**. Esta técnica existe de verdad y se llama **pruebas de mutación** (por ejemplo, con la herramienta PIT).
+El playground tiene **JUnit 5 de verdad**: los `import` y las anotaciones son exactamente los mismos que en el IDE. La única diferencia es que aquí no hay botón de «Ejecutar pruebas», así que el `main` lanza JUnit con su API (*Launcher*) y muestra el resultado. En los ejercicios ese `main` ya está escrito: tú solo escribes la clase de prueba.
 
 ```java-run
+import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass;
+
+import org.junit.jupiter.api.Test;
+import org.junit.platform.engine.TestExecutionResult;
+import org.junit.platform.launcher.TestExecutionListener;
+import org.junit.platform.launcher.TestIdentifier;
+import org.junit.platform.launcher.core.LauncherDiscoveryRequestBuilder;
+import org.junit.platform.launcher.core.LauncherFactory;
+
 public class Main {
-    public static void main(String[] args) throws Exception {
+    public static void main(String[] args) {
         System.out.println("Pruebas de CalculadoraTest:");
-        int fallos = Ejecutor.ejecutar(CalculadoraTest.class, true);
-        System.out.println(fallos == 0 ? "Barra verde" : "Barra roja: " + fallos + " fallan");
+        LauncherFactory.create().execute(
+                LauncherDiscoveryRequestBuilder.request().selectors(selectClass(CalculadoraTest.class)).build(),
+                new TestExecutionListener() {
+                    @Override
+                    public void executionFinished(TestIdentifier prueba, TestExecutionResult resultado) {
+                        if (prueba.isTest()) {
+                            boolean ok = resultado.getStatus() == TestExecutionResult.Status.SUCCESSFUL;
+                            String motivo = resultado.getThrowable().map(t -> ": " + t.getMessage()).orElse("");
+                            System.out.println((ok ? "  ✔ " : "  ✘ ") + prueba.getDisplayName() + motivo);
+                        }
+                    }
+                });
     }
 }
 
@@ -160,7 +178,7 @@ class Calculadora {
     }
 }
 
-class CalculadoraTest extends Pruebas {
+class CalculadoraTest {
     Calculadora calc = new Calculadora();
 
     @Test
@@ -183,53 +201,9 @@ class CalculadoraTest extends Pruebas {
         assertEquals(4, calc.sumar(2, 3));       // esta falla: el esperado es incorrecto
     }
 }
-
-@java.lang.annotation.Retention(java.lang.annotation.RetentionPolicy.RUNTIME)
-@interface Test { }
-
-interface Ejecutable {
-    void ejecutar() throws Throwable;
-}
-
-class Pruebas {
-    static void assertEquals(Object esperado, Object obtenido) {
-        if (!java.util.Objects.equals(esperado, obtenido)) {
-            throw new AssertionError("esperado <" + esperado + "> pero fue <" + obtenido + ">");
-        }
-    }
-
-    static <T extends Throwable> T assertThrows(Class<T> tipo, Ejecutable codigo) {
-        try {
-            codigo.ejecutar();
-        } catch (Throwable t) {
-            if (tipo.isInstance(t)) return tipo.cast(t);
-            throw new AssertionError("se esperaba " + tipo.getSimpleName() + " pero se lanzó " + t.getClass().getSimpleName());
-        }
-        throw new AssertionError("se esperaba " + tipo.getSimpleName() + " pero no se lanzó nada");
-    }
-}
-
-class Ejecutor {
-    static int ejecutar(Class<?> clase, boolean mostrar) throws Exception {
-        java.lang.reflect.Method[] metodos = clase.getDeclaredMethods();
-        java.util.Arrays.sort(metodos, java.util.Comparator.comparing(java.lang.reflect.Method::getName));
-        int fallos = 0;
-        for (java.lang.reflect.Method m : metodos) {
-            if (!m.isAnnotationPresent(Test.class)) continue;
-            m.setAccessible(true);
-            Object instancia = clase.getDeclaredConstructor().newInstance();
-            try {
-                m.invoke(instancia);
-                if (mostrar) System.out.println("  ✔ " + m.getName());
-            } catch (java.lang.reflect.InvocationTargetException e) {
-                fallos++;
-                if (mostrar) System.out.println("  ✘ " + m.getName() + ": " + e.getCause().getMessage());
-            }
-        }
-        return fallos;
-    }
-}
 ```
+
+Además, para comprobar que tus pruebas son buenas, los ejercicios las ejecutan también contra versiones de la clase con **errores introducidos a propósito** (*mutantes*). Unas pruebas buenas pasan con el código correcto y **fallan con cada mutante**. Esta técnica existe de verdad y se llama **pruebas de mutación** (por ejemplo, con la herramienta PIT).
 
 ## TDD: primero la prueba
 

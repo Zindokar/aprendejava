@@ -1,22 +1,44 @@
 import { java } from '../../_helpers.mjs';
-import { MINI_JUNIT } from '../../_mini-junit.mjs';
 
 // ---------- Ejercicio 1: Descuento ----------
 const DESCUENTO_MAIN = java`
+import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass;
+
+import org.junit.jupiter.api.Test;
+import org.junit.platform.launcher.Launcher;
+import org.junit.platform.launcher.core.LauncherDiscoveryRequestBuilder;
+import org.junit.platform.launcher.core.LauncherFactory;
+import org.junit.platform.launcher.listeners.SummaryGeneratingListener;
+
+// Main ejecuta tus pruebas con JUnit 5, como haría el IDE, contra el código correcto
+// y contra tres versiones con errores (mutantes). No hace falta modificarlo.
 public class Main {
-    public static void main(String[] args) throws Exception {
+    public static void main(String[] args) {
         Descuento.mutante = 0;
-        int fallos = Ejecutor.ejecutar(DescuentoTest.class, true);
+        long fallos = ejecutar(DescuentoTest.class, true);
         System.out.println(fallos == 0 ? "Con el código correcto: todas superadas" : "Con el código correcto: " + fallos + " fallan");
 
         int detectados = 0;
         for (int m = 1; m <= 3; m++) {
             Descuento.mutante = m;
-            if (Ejecutor.ejecutar(DescuentoTest.class, false) > 0) {
+            if (ejecutar(DescuentoTest.class, false) > 0) {
                 detectados++;
             }
         }
         System.out.println("Mutantes detectados: " + detectados + " de 3");
+    }
+
+    static final Launcher JUNIT = LauncherFactory.create();
+
+    // Ejecuta las pruebas de la clase con JUnit y devuelve cuántas fallan.
+    static long ejecutar(Class<?> clase, boolean mostrar) {
+        SummaryGeneratingListener resumen = new SummaryGeneratingListener();
+        JUNIT.execute(LauncherDiscoveryRequestBuilder.request().selectors(selectClass(clase)).build(), resumen);
+        if (mostrar) {
+            resumen.getSummary().getFailures().forEach(f -> System.out.println("  ✘ " + f.getTestIdentifier().getDisplayName() + ": " + f.getException().getMessage()));
+        }
+        return resumen.getSummary().getTotalFailureCount();
     }
 }
 
@@ -44,20 +66,43 @@ class Descuento {
 
 // ---------- Ejercicio 2: Pila ----------
 const PILA_MAIN = java`
+import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass;
+
+import org.junit.jupiter.api.Test;
+import org.junit.platform.launcher.Launcher;
+import org.junit.platform.launcher.core.LauncherDiscoveryRequestBuilder;
+import org.junit.platform.launcher.core.LauncherFactory;
+import org.junit.platform.launcher.listeners.SummaryGeneratingListener;
+
+// Main ejecuta tus pruebas con JUnit 5, como haría el IDE, contra el código correcto
+// y contra tres versiones con errores (mutantes). No hace falta modificarlo.
 public class Main {
-    public static void main(String[] args) throws Exception {
+    public static void main(String[] args) {
         Pila.mutante = 0;
-        int fallos = Ejecutor.ejecutar(PilaTest.class, true);
+        long fallos = ejecutar(PilaTest.class, true);
         System.out.println(fallos == 0 ? "Con el código correcto: todas superadas" : "Con el código correcto: " + fallos + " fallan");
 
         int detectados = 0;
         for (int m = 1; m <= 3; m++) {
             Pila.mutante = m;
-            if (Ejecutor.ejecutar(PilaTest.class, false) > 0) {
+            if (ejecutar(PilaTest.class, false) > 0) {
                 detectados++;
             }
         }
         System.out.println("Mutantes detectados: " + detectados + " de 3");
+    }
+
+    static final Launcher JUNIT = LauncherFactory.create();
+
+    // Ejecuta las pruebas de la clase con JUnit y devuelve cuántas fallan.
+    static long ejecutar(Class<?> clase, boolean mostrar) {
+        SummaryGeneratingListener resumen = new SummaryGeneratingListener();
+        JUNIT.execute(LauncherDiscoveryRequestBuilder.request().selectors(selectClass(clase)).build(), resumen);
+        if (mostrar) {
+            resumen.getSummary().getFailures().forEach(f -> System.out.println("  ✘ " + f.getTestIdentifier().getDisplayName() + ": " + f.getException().getMessage()));
+        }
+        return resumen.getSummary().getTotalFailureCount();
     }
 }
 
@@ -96,7 +141,7 @@ export default [
     starter:
       DESCUENTO_MAIN +
       java`
-class DescuentoTest extends Pruebas {
+class DescuentoTest {
 
     @Test
     void diezPorCientoDeCien() {
@@ -106,13 +151,12 @@ class DescuentoTest extends Pruebas {
     // Añade aquí más pruebas
 
 }
-` +
-      MINI_JUNIT,
+`,
     hint: 'Hacen falta, al menos: un caso normal (ya está), un porcentaje negativo que lance la excepción, el límite 100 (es válido y deja el precio a 0) y un caso que distinga «descuento» de «lo que se paga» con un porcentaje distinto de 50.',
     solution:
       DESCUENTO_MAIN +
       java`
-class DescuentoTest extends Pruebas {
+class DescuentoTest {
 
     @Test
     void diezPorCientoDeCien() {
@@ -139,10 +183,9 @@ class DescuentoTest extends Pruebas {
         assertEquals(80.0, Descuento.aplicar(80, 0), 0.001);
     }
 }
-` +
-      MINI_JUNIT,
+`,
     require: [{ pattern: 'assertThrows\\s*\\(', message: 'Prueba también los casos en que debe lanzarse una excepción, con `assertThrows`.' }],
-    forbid: [{ pattern: 'class\\s+DescuentoTest[\\s\\S]*?\\bmutante\\b[\\s\\S]*class\\s+Pruebas', message: 'Las pruebas no deben consultar la variable `mutante`: tienen que detectar los errores por el resultado.' }],
+    forbid: [{ pattern: 'class\\s+DescuentoTest[\\s\\S]*?\\bmutante\\b', message: 'Las pruebas no deben consultar la variable `mutante`: tienen que detectar los errores por el resultado.' }],
     tests: [{ name: 'Pruebas y mutantes', expected: 'Con el código correcto: todas superadas\nMutantes detectados: 3 de 3\n' }],
   },
   {
@@ -154,7 +197,7 @@ class DescuentoTest extends Pruebas {
     starter:
       PILA_MAIN +
       java`
-class PilaTest extends Pruebas {
+class PilaTest {
 
     @Test
     void pilaNuevaEstaVacia() {
@@ -165,13 +208,12 @@ class PilaTest extends Pruebas {
     // Añade aquí más pruebas
 
 }
-` +
-      MINI_JUNIT,
+`,
     hint: 'Prueba que tras apilar un solo elemento la pila no está vacía; que al apilar «a» y «b» se desapila primero «b»; y que desapilar una pila vacía lanza `IllegalStateException`.',
     solution:
       PILA_MAIN +
       java`
-class PilaTest extends Pruebas {
+class PilaTest {
 
     @Test
     void pilaNuevaEstaVacia() {
@@ -201,9 +243,8 @@ class PilaTest extends Pruebas {
         assertThrows(IllegalStateException.class, () -> p.desapilar());
     }
 }
-` +
-      MINI_JUNIT,
-    forbid: [{ pattern: 'class\\s+PilaTest[\\s\\S]*?\\bmutante\\b[\\s\\S]*class\\s+Pruebas', message: 'Las pruebas no deben consultar la variable `mutante`.' }],
+`,
+    forbid: [{ pattern: 'class\\s+PilaTest[\\s\\S]*?\\bmutante\\b', message: 'Las pruebas no deben consultar la variable `mutante`.' }],
     tests: [{ name: 'Pruebas y mutantes', expected: 'Con el código correcto: todas superadas\nMutantes detectados: 3 de 3\n' }],
   },
   {
