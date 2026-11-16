@@ -125,7 +125,7 @@ public class Main {
 
 - `starter` es el código que ve el alumno al empezar; `solution` nunca se envía al navegador.
 - `tests`: cada uno ejecuta el programa con su `stdin` y compara la salida con `expected` (se ignoran los espacios al final de cada línea y los saltos finales). El primer test es el que se usa como «entrada de ejemplo» en el editor.
-- `require` / `forbid`: expresiones regulares que el código (sin comentarios) debe o no debe contener, cada una con su mensaje. Sirven para exigir que se use lo que se está enseñando. Ojo con las barras dobles: `'\\bfor\\b'`.
+- `require` / `forbid`: expresiones regulares que el código (sin comentarios) debe o no debe contener, cada una con su mensaje. Sirven para exigir que se use lo que se está enseñando. Ojo con las barras dobles: `'\\bfor\\b'`. Si una regla tiene que mirar dentro de los comentarios (por ejemplo, para exigir un Javadoc), añádele `raw: true`.
 - Dentro de `` java`...` `` el código Java se escribe tal cual (`\n`, `\t` y las comillas no hay que escaparlos). En `prompt`, `hint` y `expected`, que son cadenas normales de JavaScript, `\n` es un salto de línea.
 
 **De tipo test** (`type: 'quiz'`):

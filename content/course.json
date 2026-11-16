@@ -630,28 +630,35 @@
           "title": "Optimización y documentación",
           "description": "Mejora el código sin cambiar lo que hace, contrólalo con Git y documéntalo.",
           "ra": "RA4",
-          "status": "draft",
+          "status": "published",
           "lessons": [
             {
+              "slug": "refactorizacion",
               "title": "Refactorización: concepto y malos olores"
             },
             {
+              "slug": "patrones-de-refactorizacion",
               "title": "Patrones de refactorización más usados"
             },
             {
+              "slug": "analizadores-de-codigo",
               "title": "Analizadores de código estático"
             },
             {
+              "slug": "git-basico",
               "title": "Control de versiones con Git"
             },
             {
+              "slug": "git-ramas-y-github",
               "title": "Ramas, fusiones y trabajo en equipo con GitHub"
             },
             {
+              "slug": "javadoc",
               "title": "Documentar con Javadoc"
             }
           ],
           "exam": {
+            "slug": "ed-ut04",
             "title": "Examen UT4 · Optimización y documentación"
           }
         },

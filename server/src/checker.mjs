@@ -46,10 +46,13 @@ const stripComments = (src) => src.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, ' ');
  * entrada/salida ejecutados en el sandbox. Se detiene en el primer test fallido.
  */
 export async function checkCode(exercise, source, { reveal = true, lang = BASE_LANG, locale = LOCALES[lang] } = {}) {
+  // Las reglas se comprueban sin comentarios (para que no se cumplan escribiéndolas en uno),
+  // salvo las marcadas con raw: true, pensadas para ejercicios sobre los propios comentarios (Javadoc).
   const code = stripComments(source);
+  const target = (r) => (r.raw ? source : code);
   const messages = [];
-  for (const r of exercise.require ?? []) if (!new RegExp(r.pattern).test(code)) messages.push(r.message);
-  for (const r of exercise.forbid ?? []) if (new RegExp(r.pattern).test(code)) messages.push(r.message);
+  for (const r of exercise.require ?? []) if (!new RegExp(r.pattern).test(target(r))) messages.push(r.message);
+  for (const r of exercise.forbid ?? []) if (new RegExp(r.pattern).test(target(r))) messages.push(r.message);
   if (messages.length) return { passed: false, kind: 'rules', messages, results: [] };
 
   const results = [];

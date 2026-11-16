@@ -20,7 +20,8 @@ Curso interactivo de Java (en español, inglés y portugués de Brasil) para **1
 | Entornos de Desarrollo · UT1 (7 lecciones, 42 ejercicios, examen de test) | Implementada y verificada en español; sin traducir (se muestra en español) |
 | Entornos de Desarrollo · UT2 (7 lecciones, 42 ejercicios, examen de test) | Implementada y verificada en español; sin traducir (se muestra en español) |
 | Entornos de Desarrollo · UT3 (6 lecciones, 36 ejercicios, examen de test) | Implementada y verificada en español; sin traducir. Las pruebas unitarias usan un mini-JUnit incluido en cada ejercicio (`content/_mini-junit.mjs`), porque el sandbox no tiene JUnit |
-| Resto de unidades (5) | Solo títulos («próximamente») |
+| Entornos de Desarrollo · UT4 (6 lecciones, 36 ejercicios, examen de test) | Implementada y verificada en español; sin traducir (se muestra en español) |
+| Resto de unidades (4) | Solo títulos («próximamente») |
 | Playground y corrección automática | Funciona; en producción, driver `docker` con gVisor en una VM aparte |
 | Login con GitHub y sincronización de progreso | Funciona en producción (GitHub App) |
 
