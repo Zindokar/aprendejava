@@ -8,24 +8,24 @@ Curso interactivo de Java (en español, inglés y portugués de Brasil) para **1
 | --- | --- |
 | Temario completo (18 UT, lecciones y exámenes) | Las 18 unidades implementadas y verificadas en español |
 | Programación · UT1 (6 lecciones, 31 ejercicios, examen) | Implementada y verificada, en los tres idiomas |
-| Programación · UT2 (8 lecciones, 42 ejercicios, examen) | Implementada y verificada en español; sin traducir (se muestra en español) |
-| Programación · UT3 (6 lecciones, 33 ejercicios, examen) | Implementada y verificada en español; sin traducir (se muestra en español) |
-| Programación · UT4 (7 lecciones, 40 ejercicios, examen) | Implementada y verificada en español; sin traducir (se muestra en español) |
-| Programación · UT5 (7 lecciones, 42 ejercicios, examen) | Implementada y verificada en español; sin traducir (se muestra en español) |
-| Programación · UT6 (8 lecciones, 48 ejercicios, examen) | Implementada y verificada en español; sin traducir (se muestra en español) |
-| Programación · UT7 (7 lecciones, 42 ejercicios, examen) | Implementada y verificada en español; sin traducir (se muestra en español) |
-| Programación · UT8 (6 lecciones, 36 ejercicios, examen) | Implementada y verificada en español; sin traducir (se muestra en español) |
-| Programación · UT9 (9 lecciones, 54 ejercicios, examen) | Implementada y verificada en español; sin traducir (se muestra en español) |
-| Programación · UT10 (7 lecciones, 42 ejercicios, examen) | Implementada y verificada en español; sin traducir (se muestra en español). Swing sin ejemplos ejecutables: el sandbox no tiene pantalla |
-| Entornos de Desarrollo · UT1 (7 lecciones, 42 ejercicios, examen de test) | Implementada y verificada en español; sin traducir (se muestra en español) |
-| Entornos de Desarrollo · UT2 (7 lecciones, 42 ejercicios, examen de test) | Implementada y verificada en español; sin traducir (se muestra en español) |
-| Entornos de Desarrollo · UT3 (6 lecciones, 36 ejercicios, examen de test) | Implementada y verificada en español; sin traducir. Las pruebas unitarias usan JUnit 5 real, que el sandbox incluye |
-| Entornos de Desarrollo · UT4 (6 lecciones, 36 ejercicios, examen de test) | Implementada y verificada en español; sin traducir (se muestra en español) |
-| Entornos de Desarrollo · UT5 (6 lecciones, 36 ejercicios, examen de test) | Implementada y verificada en español; sin traducir (se muestra en español) |
-| Entornos de Desarrollo · UT6 (6 lecciones, 36 ejercicios, examen de test) | Implementada y verificada en español; sin traducir (se muestra en español) |
-| Actividades extra (módulo aparte, fuera del temario) | Preparado, con un bloque de ejemplo (reto FizzBuzz). Cómo añadir actividades: `docs/CONTENIDO.md` |
-| Programación · UT11 (6 lecciones, 36 ejercicios, examen) | Implementada y verificada en español, con H2 en memoria en el sandbox; sin traducir |
-| Programación · UT12 (4 lecciones, 24 ejercicios, examen) | Implementada y verificada en español, con JPA (Hibernate 7) sobre H2 en el sandbox; sin traducir |
+| Programación · UT2 (8 lecciones, 42 ejercicios, examen) | Implementada y verificada en español e inglés; sin traducir a portugués (se muestra en español) |
+| Programación · UT3 (6 lecciones, 33 ejercicios, examen) | Implementada y verificada en español e inglés; sin traducir a portugués (se muestra en español) |
+| Programación · UT4 (7 lecciones, 40 ejercicios, examen) | Implementada y verificada en español e inglés; sin traducir a portugués (se muestra en español) |
+| Programación · UT5 (7 lecciones, 42 ejercicios, examen) | Implementada y verificada en español e inglés; sin traducir a portugués (se muestra en español) |
+| Programación · UT6 (8 lecciones, 48 ejercicios, examen) | Implementada y verificada en español e inglés; sin traducir a portugués (se muestra en español) |
+| Programación · UT7 (7 lecciones, 42 ejercicios, examen) | Implementada y verificada en español e inglés; sin traducir a portugués (se muestra en español) |
+| Programación · UT8 (6 lecciones, 36 ejercicios, examen) | Implementada y verificada en español e inglés; sin traducir a portugués (se muestra en español) |
+| Programación · UT9 (9 lecciones, 54 ejercicios, examen) | Implementada y verificada en español e inglés; sin traducir a portugués (se muestra en español) |
+| Programación · UT10 (7 lecciones, 42 ejercicios, examen) | Implementada y verificada en español e inglés; sin traducir a portugués (se muestra en español). Swing sin ejemplos ejecutables: el sandbox no tiene pantalla |
+| Entornos de Desarrollo · UT1 (7 lecciones, 42 ejercicios, examen de test) | Implementada y verificada en español e inglés; sin traducir a portugués (se muestra en español) |
+| Entornos de Desarrollo · UT2 (7 lecciones, 42 ejercicios, examen de test) | Implementada y verificada en español e inglés; sin traducir a portugués (se muestra en español) |
+| Entornos de Desarrollo · UT3 (6 lecciones, 36 ejercicios, examen de test) | Implementada y verificada en español e inglés; sin traducir a portugués. Las pruebas unitarias usan JUnit 5 real, que el sandbox incluye |
+| Entornos de Desarrollo · UT4 (6 lecciones, 36 ejercicios, examen de test) | Implementada y verificada en español e inglés; sin traducir a portugués (se muestra en español) |
+| Entornos de Desarrollo · UT5 (6 lecciones, 36 ejercicios, examen de test) | Implementada y verificada en español e inglés; sin traducir a portugués (se muestra en español) |
+| Entornos de Desarrollo · UT6 (6 lecciones, 36 ejercicios, examen de test) | Implementada y verificada en español e inglés; sin traducir a portugués (se muestra en español) |
+| Actividades extra (módulo aparte, fuera del temario) | Preparado, con un bloque de ejemplo (reto FizzBuzz), en español e inglés. Cómo añadir actividades: `docs/CONTENIDO.md` |
+| Programación · UT11 (6 lecciones, 36 ejercicios, examen) | Implementada y verificada en español e inglés, con H2 en memoria en el sandbox; sin traducir a portugués |
+| Programación · UT12 (4 lecciones, 24 ejercicios, examen) | Implementada y verificada en español e inglés, con JPA (Hibernate 7) sobre H2 en el sandbox; sin traducir a portugués |
 | Diagramas (UML y esquemas) | Dibujados como SVG con el tema oscuro: se escriben en PlantUML y se generan con `scripts/dibujar-diagramas.mjs` (ver `docs/CONTENIDO.md`) |
 | Playground y corrección automática | Funciona; en producción, driver `docker` con gVisor en una VM aparte |
 | Login con GitHub y sincronización de progreso | Funciona en producción (GitHub App) |
