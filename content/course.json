@@ -549,31 +549,39 @@
           "title": "Entornos integrados de desarrollo (IDE)",
           "description": "Instala, configura y domina un IDE para editar, compilar, ejecutar y empaquetar.",
           "ra": "RA2",
-          "status": "draft",
+          "status": "published",
           "lessons": [
             {
+              "slug": "que-es-un-ide",
               "title": "Qué es un IDE y qué componentes tiene"
             },
             {
+              "slug": "instalar-jdk-e-ide",
               "title": "Instalar el JDK e IntelliJ IDEA / Eclipse / VS Code"
             },
             {
+              "slug": "proyectos-en-el-ide",
               "title": "Proyectos: estructura, compilación y ejecución"
             },
             {
+              "slug": "edicion-productiva",
               "title": "Edición productiva: autocompletado, atajos y plantillas"
             },
             {
+              "slug": "plugins-y-personalizacion",
               "title": "Plugins y personalización del entorno"
             },
             {
+              "slug": "maven-y-gradle",
               "title": "Automatización con Maven y Gradle"
             },
             {
+              "slug": "ficheros-jar",
               "title": "Generar ejecutables: ficheros JAR"
             }
           ],
           "exam": {
+            "slug": "ed-ut02",
             "title": "Examen UT2 · IDE"
           }
         },
