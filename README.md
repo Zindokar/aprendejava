@@ -16,7 +16,8 @@ Curso interactivo de Java (en español, inglés y portugués de Brasil) para **1
 | Programación · UT7 (7 lecciones, 42 ejercicios, examen) | Implementada y verificada en español; sin traducir (se muestra en español) |
 | Programación · UT8 (6 lecciones, 36 ejercicios, examen) | Implementada y verificada en español; sin traducir (se muestra en español) |
 | Programación · UT9 (9 lecciones, 54 ejercicios, examen) | Implementada y verificada en español; sin traducir (se muestra en español) |
-| Resto de unidades (9) | Solo títulos («próximamente») |
+| Programación · UT10 (7 lecciones, 42 ejercicios, examen) | Implementada y verificada en español; sin traducir (se muestra en español). Swing sin ejemplos ejecutables: el sandbox no tiene pantalla |
+| Resto de unidades (8) | Solo títulos («próximamente») |
 | Playground y corrección automática | Funciona; en producción, driver `docker` con gVisor en una VM aparte |
 | Login con GitHub y sincronización de progreso | Funciona en producción (GitHub App) |
 

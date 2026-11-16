@@ -398,32 +398,40 @@
           "title": "Entrada/salida, ficheros e interfaces gráficas",
           "description": "Flujos de datos, ficheros de texto y binarios, serialización e interfaces de usuario sencillas.",
           "ra": "RA5",
-          "status": "draft",
+          "status": "published",
           "note": "Requiere ampliar el sandbox con un directorio temporal de trabajo por ejecución.",
           "lessons": [
             {
+              "slug": "flujos",
               "title": "Flujos (streams) de entrada y salida"
             },
             {
+              "slug": "ficheros-de-texto",
               "title": "Leer y escribir ficheros de texto"
             },
             {
+              "slug": "path-y-files",
               "title": "java.nio.file: Path y Files"
             },
             {
+              "slug": "ficheros-binarios",
               "title": "Ficheros binarios y acceso aleatorio"
             },
             {
+              "slug": "serializacion",
               "title": "Serialización de objetos"
             },
             {
+              "slug": "formato-y-localizacion",
               "title": "Formato de salida y localización"
             },
             {
+              "slug": "interfaces-graficas",
               "title": "Interfaces gráficas: ventanas, controles y eventos (JavaFX/Swing)"
             }
           ],
           "exam": {
+            "slug": "prog-ut10",
             "title": "Examen UT10 · Entrada y salida"
           }
         },
