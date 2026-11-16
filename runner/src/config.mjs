@@ -22,6 +22,9 @@ export const config = {
   driver: process.env.SANDBOX_DRIVER || 'docker',
   image: process.env.SANDBOX_IMAGE || 'aprendejava-sandbox:21',
   runtime: process.env.SANDBOX_RUNTIME || '',
+  // Solo driver "process" (desarrollo): carpeta local de las librerías (runner/sandbox/lib).
+  // Con el driver docker están dentro de la imagen, en /opt/aj/lib.
+  localLibDir: path.resolve(root, process.env.SANDBOX_LIB_DIR || 'runner/sandbox/lib'),
   runTimeoutMs: int('RUN_TIMEOUT_MS', 10_000),
   maxConcurrent: int('MAX_CONCURRENT_RUNS', Math.max(1, Math.floor(os.cpus().length / 2))),
   maxQueued: int('MAX_QUEUED_RUNS', 20),

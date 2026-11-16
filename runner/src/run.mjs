@@ -31,6 +31,33 @@ const jvmFlags = (locale) => [
   '-Dstderr.encoding=UTF-8',
 ];
 
+/**
+ * Librerías del curso que necesita un programa, según lo que menciona su código. Solo se añaden
+ * cuando hacen falta, porque tenerlas en el classpath encarece unos 0,2 s cada compilación.
+ * Devuelve nombres de una lista cerrada (las carpetas de runner/sandbox/lib): nada del código
+ * del alumno llega a la línea de comandos.
+ */
+export function librariesFor(source) {
+  const libs = new Set();
+  if (/\borg\s*\.\s*junit\b/.test(source)) libs.add('junit');
+  if (/\bjava\s*\.\s*sql\b|\borg\s*\.\s*h2\b/.test(source)) libs.add('h2');
+  if (/\bjakarta\s*\.\s*persistence\b|\borg\s*\.\s*hibernate\b/.test(source)) {
+    libs.add('hibernate');
+    libs.add('h2');
+  }
+  return [...libs].sort();
+}
+
+/** Opciones de la JVM para usar las librerías: classpath y logging silencioso. */
+const libraryFlags = (libs, libDir, sep) =>
+  libs.length
+    ? [
+        '--class-path',
+        libs.map((l) => `${libDir}/${l}/*`).join(sep),
+        `-Djava.util.logging.config.file=${libDir}/../logging.properties`,
+      ]
+    : [];
+
 /** Lanza un proceso sin shell, con stdin, límite de salida y de tiempo. */
 function execCapture(cmd, args, { cwd, env, stdin, timeoutMs, maxOutput, onTimeout }) {
   return new Promise((resolve) => {
@@ -95,7 +122,7 @@ function execCapture(cmd, args, { cwd, env, stdin, timeoutMs, maxOutput, onTimeo
   });
 }
 
-async function runWithProcess(jobDir, stdin, locale) {
+async function runWithProcess(jobDir, stdin, locale, libs) {
   // SOLO DESARROLLO: sin aislamiento. validateConfig() impide usarlo en producción.
   const javaBin = process.env.JAVA_HOME
     ? path.join(process.env.JAVA_HOME, 'bin', process.platform === 'win32' ? 'java.exe' : 'java')
@@ -103,7 +130,7 @@ async function runWithProcess(jobDir, stdin, locale) {
   // Entorno mínimo: el código ejecutado no hereda secretos (RUNNER_TOKEN, etc.).
   const env = { PATH: process.env.PATH ?? '', TEMP: jobDir, TMP: jobDir, TMPDIR: jobDir };
   if (process.env.SystemRoot) env.SystemRoot = process.env.SystemRoot;
-  return execCapture(javaBin, [...jvmFlags(locale), 'Main.java'], {
+  return execCapture(javaBin, [...jvmFlags(locale), ...libraryFlags(libs, config.localLibDir, path.delimiter), 'Main.java'], {
     cwd: jobDir,
     env,
     stdin,
@@ -112,7 +139,7 @@ async function runWithProcess(jobDir, stdin, locale) {
   });
 }
 
-async function runWithDocker(jobDir, stdin, id, locale) {
+async function runWithDocker(jobDir, stdin, id, locale, libs) {
   const name = `aj-run-${id}`;
   const args = [
     'run', '--rm', '-i',
@@ -135,7 +162,7 @@ async function runWithDocker(jobDir, stdin, id, locale) {
     '--log-driver', 'none',
     '--volume', `${jobDir}:/job:ro`,
     config.image,
-    'java', ...jvmFlags(locale), '/job/Main.java',
+    'java', ...jvmFlags(locale), ...libraryFlags(libs, '/opt/aj/lib', ':'), '/job/Main.java',
   ];
   const killContainer = () => execFile('docker', ['kill', name], { windowsHide: true }, () => {});
   return execCapture('docker', args, {
@@ -170,8 +197,9 @@ export async function runJava({ source, stdin = '', locale }) {
     await fs.writeFile(path.join(jobDir, 'Main.java'), source, { encoding: 'utf8', mode: 0o644 });
     if (process.platform !== 'win32') await fs.chmod(jobDir, 0o755);
 
+    const libs = librariesFor(source);
     const res =
-      config.driver === 'docker' ? await runWithDocker(jobDir, stdin, id, locale) : await runWithProcess(jobDir, stdin, locale);
+      config.driver === 'docker' ? await runWithDocker(jobDir, stdin, id, locale, libs) : await runWithProcess(jobDir, stdin, locale, libs);
     const status = classify(res, config.driver);
 
     if (status === 'internal_error') {

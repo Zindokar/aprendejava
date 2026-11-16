@@ -39,3 +39,8 @@ Thumbs.db
 !/docs/CONTENIDO.md
 !/content/*/lessons/*.md
 web/dist-next/
+
+# Herramientas locales (JDK y Maven portables para preparar librerías y dibujar diagramas)
+/tools/
+# Librerías del sandbox (se descargan con runner/sandbox/descargar-librerias.sh)
+/runner/sandbox/lib/
