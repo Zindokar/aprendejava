@@ -179,10 +179,10 @@
       "title": "Object persistence",
       "description": "Object-oriented and object-relational databases: storing and retrieving objects.",
       "lessons": [
-        "Object-oriented databases: characteristics",
-        "Storing, retrieving, updating and deleting objects",
-        "Queries over objects and structured types",
-        "Object-relational mapping: an introduction to JPA"
+        "Object-oriented databases and object-relational mapping",
+        "JPA entities: store, retrieve, update and delete",
+        "Relationships between objects and structured types",
+        "Querying objects with JPQL"
       ],
       "exam": "Unit 12 exam · Object persistence"
     },

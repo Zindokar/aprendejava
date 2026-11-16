@@ -6,7 +6,7 @@ Curso interactivo de Java (en español, inglés y portugués de Brasil) para **1
 
 | Parte | Estado |
 | --- | --- |
-| Temario completo (18 UT, lecciones y exámenes) | 17 de 18 unidades implementadas en español; falta Programación UT12 |
+| Temario completo (18 UT, lecciones y exámenes) | Las 18 unidades implementadas y verificadas en español |
 | Programación · UT1 (6 lecciones, 31 ejercicios, examen) | Implementada y verificada, en los tres idiomas |
 | Programación · UT2 (8 lecciones, 42 ejercicios, examen) | Implementada y verificada en español; sin traducir (se muestra en español) |
 | Programación · UT3 (6 lecciones, 33 ejercicios, examen) | Implementada y verificada en español; sin traducir (se muestra en español) |
@@ -25,7 +25,7 @@ Curso interactivo de Java (en español, inglés y portugués de Brasil) para **1
 | Entornos de Desarrollo · UT6 (6 lecciones, 36 ejercicios, examen de test) | Implementada y verificada en español; sin traducir (se muestra en español) |
 | Actividades extra (módulo aparte, fuera del temario) | Preparado, con un bloque de ejemplo (reto FizzBuzz). Cómo añadir actividades: `docs/CONTENIDO.md` |
 | Programación · UT11 (6 lecciones, 36 ejercicios, examen) | Implementada y verificada en español, con H2 en memoria en el sandbox; sin traducir |
-| Programación UT12 (persistencia de objetos) | Pendiente |
+| Programación · UT12 (4 lecciones, 24 ejercicios, examen) | Implementada y verificada en español, con JPA (Hibernate 7) sobre H2 en el sandbox; sin traducir |
 | Playground y corrección automática | Funciona; en producción, driver `docker` con gVisor en una VM aparte |
 | Login con GitHub y sincronización de progreso | Funciona en producción (GitHub App) |
 

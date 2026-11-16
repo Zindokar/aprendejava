@@ -478,24 +478,29 @@
           "id": "prog-ut12",
           "number": 12,
           "title": "Persistencia de objetos",
-          "description": "Bases de datos orientadas a objetos y objeto-relacionales: almacenar y recuperar objetos.",
+          "description": "Guarda y recupera objetos sin escribir SQL: bases de datos orientadas a objetos, JPA e Hibernate.",
           "ra": "RA8",
-          "status": "draft",
+          "status": "published",
           "lessons": [
             {
-              "title": "Bases de datos orientadas a objetos: características"
+              "slug": "bd-objetos",
+              "title": "Bases de datos orientadas a objetos y mapeo objeto-relacional"
             },
             {
-              "title": "Almacenar, recuperar, modificar y borrar objetos"
+              "slug": "jpa-entidades",
+              "title": "Entidades JPA: almacenar, recuperar, modificar y borrar"
             },
             {
-              "title": "Consultas sobre objetos y tipos estructurados"
+              "slug": "jpa-relaciones",
+              "title": "Relaciones entre objetos y tipos estructurados"
             },
             {
-              "title": "Mapeo objeto-relacional: introducción a JPA"
+              "slug": "jpql",
+              "title": "Consultas sobre objetos con JPQL"
             }
           ],
           "exam": {
+            "slug": "prog-ut12",
             "title": "Examen UT12 · Persistencia de objetos"
           }
         }

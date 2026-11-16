@@ -179,10 +179,10 @@
       "title": "Persistência de objetos",
       "description": "Bancos de dados orientados a objetos e objeto-relacionais: armazenar e recuperar objetos.",
       "lessons": [
-        "Bancos de dados orientados a objetos: características",
-        "Armazenar, recuperar, modificar e excluir objetos",
-        "Consultas sobre objetos e tipos estruturados",
-        "Mapeamento objeto-relacional: introdução à JPA"
+        "Bancos de dados orientados a objetos e mapeamento objeto-relacional",
+        "Entidades JPA: armazenar, recuperar, modificar e excluir",
+        "Relacionamentos entre objetos e tipos estruturados",
+        "Consultas sobre objetos com JPQL"
       ],
       "exam": "Prova UT12 · Persistência de objetos"
     },
