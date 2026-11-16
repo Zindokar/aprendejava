@@ -706,28 +706,35 @@
           "title": "Diagramas de comportamiento",
           "description": "UML dinámico: casos de uso, secuencia, actividad y estados.",
           "ra": "RA6",
-          "status": "draft",
+          "status": "published",
           "lessons": [
             {
+              "slug": "diagramas-de-comportamiento",
               "title": "Tipos de diagramas de comportamiento"
             },
             {
+              "slug": "casos-de-uso",
               "title": "Diagramas de casos de uso"
             },
             {
+              "slug": "diagramas-de-secuencia",
               "title": "Diagramas de secuencia"
             },
             {
+              "slug": "diagramas-de-comunicacion",
               "title": "Diagramas de colaboración (comunicación)"
             },
             {
+              "slug": "diagramas-de-actividad",
               "title": "Diagramas de actividad"
             },
             {
+              "slug": "diagramas-de-estados",
               "title": "Diagramas de estados"
             }
           ],
           "exam": {
+            "slug": "ed-ut06",
             "title": "Examen UT6 · Diagramas de comportamiento"
           }
         }
