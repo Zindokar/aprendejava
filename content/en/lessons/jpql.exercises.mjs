@@ -32,7 +32,7 @@ class Purchase {
 }
 `;
 
-// Loads the data: each line of the input is «customer city [product amount]...».
+// Loads the data: each line of the input is "customer city [product amount]...".
 // The last line (after a "---" line) is the data for the query.
 const HEADER = java`
 import jakarta.persistence.*;

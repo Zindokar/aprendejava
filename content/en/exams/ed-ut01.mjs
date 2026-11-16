@@ -53,7 +53,7 @@ export default {
       prompt: 'Which phase of the compiler splits the source code into *tokens*?',
       options: ['Lexical analysis', 'Syntax analysis', 'Semantic analysis', 'Code generation'],
       answer: 0,
-      explanation: 'Lexical analysis recognizes keywords, identifiers, numbers and operators.',
+      explanation: 'Lexical analysis recognises keywords, identifiers, numbers and operators.',
     },
     {
       id: 'q7',
@@ -95,7 +95,7 @@ export default {
       prompt: 'In Scrum, who decides what is built and in what order?',
       options: ['The *scrum master*', 'The *product owner*', 'The most senior developer', 'The project manager'],
       answer: 1,
-      explanation: 'The *product owner* prioritizes the *product backlog*; the team decides how to build it.',
+      explanation: 'The *product owner* prioritises the *product backlog*; the team decides how to build it.',
     },
   ],
   problems: [],

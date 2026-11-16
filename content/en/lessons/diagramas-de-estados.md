@@ -72,7 +72,7 @@ Cancelled --> [*]
 The most direct way of implementing a state machine is:
 
 1. An **`enum`** with the states.
-2. An **attribute** with the current state, initialized to the initial state.
+2. An **attribute** with the current state, initialised to the initial state.
 3. **One method per event** that checks whether the transition is valid from the current state, carries out the action and changes state. If it isn't valid, it rejects it (with an exception or by returning `false`).
 
 ```java-run

@@ -1,4 +1,4 @@
-With `DataOutputStream` you can save a student field by field: their name, their age, their mark… and read them later in the same order. It works, but it's tedious, and it gets complicated with objects that contain lists or other objects. Java offers something more direct: **serialization**, which turns a whole object, with everything it contains, into a sequence of bytes, and rebuilds it later.
+With `DataOutputStream` you can save a student field by field: their name, their age, their mark… and read them later in the same order. It works, but it's tedious, and it gets complicated with objects that contain lists or other objects. Java offers something more direct: **serialisation**, which turns a whole object, with everything it contains, into a sequence of bytes, and rebuilds it later.
 
 ## Serializable
 
@@ -65,7 +65,7 @@ class Student implements Serializable {
 
 ## Objects that contain objects
 
-Serialization saves the **whole graph**: if the object has attributes that are other objects, lists or maps, they are saved too, as long as they are serializable. `String`, the wrappers, the `java.util` collections and records with serializable components already are.
+Serialisation saves the **whole graph**: if the object has attributes that are other objects, lists or maps, they are saved too, as long as they are serializable. `String`, the wrappers, the `java.util` collections and records with serializable components already are.
 
 ```java-run
 import java.io.FileInputStream;
@@ -150,7 +150,7 @@ public class Main {
 
 class User implements Serializable {
     private String login;
-    private transient String password;       // not serialized
+    private transient String password;       // not serialised
 
     User(String login, String password) {
         this.login = login;
@@ -162,7 +162,7 @@ class User implements Serializable {
 }
 ```
 
-**`static`** attributes aren't serialized either: they belong to the class, not to the object.
+**`static`** attributes aren't serialised either: they belong to the class, not to the object.
 
 ## Several objects in one file
 
@@ -188,16 +188,16 @@ class Student implements Serializable {
 
 As long as you don't change that number, Java will try to read the old objects: new attributes will take their default value and those that no longer exist will be ignored.
 
-## Limits of serialization
+## Limits of serialisation
 
-Java serialization is convenient for saving the state of your program, but it has drawbacks:
+Java serialisation is convenient for saving the state of your program, but it has drawbacks:
 
 - The format is **binary and specific to Java**: other languages don't read it.
 - It is **fragile** when classes change.
-- Data from an unknown source must **never** be deserialized: a tampered file can make your program run malicious code. It's one of Java's best-known vulnerabilities.
+- Data from an unknown source must **never** be deserialised: a tampered file can make your program run malicious code. It's one of Java's best-known vulnerabilities.
 
 That's why, to exchange data between programs, text formats such as **JSON** or **XML** (unit 9) are preferred, and to store data reliably, a **database**, which you'll see in the next unit.
 
 > **Watch out:** `Serializable` has to be put on **all** the classes of the objects being saved, not just the main one. If a serializable `Order` contains a `Customer` that isn't, writing fails.
 
-> **Moka:** Serializing is freezing an object to thaw it later. Useful for saving games or preferences; to share data with the world, better a format everyone understands.
+> **Moka:** Serialising is freezing an object to thaw it later. Useful for saving games or preferences; to share data with the world, you are better off with a format everyone understands.

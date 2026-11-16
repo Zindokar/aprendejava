@@ -123,7 +123,7 @@ public class Main {
     id: 'analizador-3',
     type: 'quiz',
     title: 'Static',
-    prompt: 'What characterizes **static** code analysis?',
+    prompt: 'What characterises **static** code analysis?',
     options: ['That it is done by running the program', 'That it examines the code without running it', 'That it only measures performance', 'That the end user does it'],
     answer: 1,
     explanation: 'Tests and profilers are dynamic analysis; analysers such as PMD or SonarQube, static.',

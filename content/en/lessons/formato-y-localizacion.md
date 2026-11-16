@@ -1,4 +1,4 @@
-A program used in several countries has to adapt to each one: in Spain people write `1.234,56 €` and `15/03/2025`; in the United States, `$1,234.56` and `3/15/2025`. This adaptation is called **localization**, and Java handles it with the **`Locale`** class. You've already noticed it without knowing: in this course, `printf("%.2f")` writes a decimal point because the program runs with the US English regional settings; in the Spanish version of the course, the same code writes a comma.
+A program used in several countries has to adapt to each one: in Spain people write `1.234,56 €` and `15/03/2025`; in the United States, `$1,234.56` and `3/15/2025`. This adaptation is called **localisation**, and Java handles it with the **`Locale`** class. You've already noticed it without knowing: in this course, `printf("%.2f")` writes a decimal point because the program runs with the US English regional settings; in the Spanish version of the course, the same code writes a comma.
 
 ## Locale
 

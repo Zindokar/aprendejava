@@ -43,6 +43,6 @@ Can you see what happens with 15? Think about what order the comparisons should 
 - The modulo operator `%` to find out whether a number is a multiple of another (unit 1).
 - `if` / `else if` and the **order** of the conditions (unit 2).
 - `for` loops (unit 2).
-- In the second exercise, generalizing the problem with lists (unit 9) or arrays (unit 5).
+- In the second exercise, generalising the problem with lists (unit 9) or arrays (unit 5).
 
 > **Moka:** If you get it right first time, try solving it without writing `% 15` or `&&`. There are at least two ways.

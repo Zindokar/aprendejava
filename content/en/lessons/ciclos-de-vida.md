@@ -1,4 +1,4 @@
-The development phases (analysis, design, coding, testing…) appear in every project. What changes is **how they are linked together**: in what order, how many times they are repeated and when the client sees the product. That organization is the software **life cycle**, and choosing one or another completely changes the way the team works.
+The development phases (analysis, design, coding, testing…) appear in every project. What changes is **how they are linked together**: in what order, how many times they are repeated and when the client sees the product. That organisation is the software **life cycle**, and choosing one or another completely changes the way the team works.
 
 ## Waterfall model
 
@@ -75,11 +75,11 @@ In 2001, a group of developers signed the **Agile Manifesto**, which values:
 
 ### Scrum
 
-The most widespread agile methodology. Work is organized in **sprints**: fixed-length iterations (usually 1 to 4 weeks) that end with a working **increment** of the product.
+The most widespread agile methodology. Work is organised in **sprints**: fixed-length iterations (usually 1 to 4 weeks) that end with a working **increment** of the product.
 
 | Element | What it is |
 | --- | --- |
-| **Product backlog** | Prioritized list of everything the product must have, usually as **user stories**: "As a *teacher*, I want to *export the marks* so that I can *upload them to the platform*" |
+| **Product backlog** | Prioritised list of everything the product must have, usually as **user stories**: "As a *teacher*, I want to *export the marks* so that I can *upload them to the platform*" |
 | **Sprint planning** | Meeting at the start of the sprint to choose which backlog items will be done |
 | **Sprint backlog** | The tasks committed to for the current sprint |
 | **Daily scrum** | 15-minute daily meeting: what I did yesterday, what I'll do today, what's blocking me |
@@ -90,7 +90,7 @@ Tasks are estimated in **story points** (a relative measure of effort), and the 
 
 ### Kanban
 
-It visualizes the work on a **board** with columns (for example, *To do*, *In progress*, *In review*, *Done*) through which the task cards move. Its key rule is to **limit work in progress**: nothing new is started if the *In progress* column is full. It doesn't use fixed iterations: work flows continuously.
+It visualises the work on a **board** with columns (for example, *To do*, *In progress*, *In review*, *Done*) through which the task cards move. Its key rule is to **limit work in progress**: nothing new is started if the *In progress* column is full. It doesn't use fixed iterations: work flows continuously.
 
 ### Extreme programming (XP)
 

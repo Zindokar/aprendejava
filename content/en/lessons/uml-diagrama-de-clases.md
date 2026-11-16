@@ -2,7 +2,7 @@ Before building a house, plans are drawn; before programming a large system, its
 
 ## What UML is
 
-**UML** (*Unified Modeling Language*) is a **graphical**, standardized (by the OMG) language for specifying, visualizing, building and documenting software systems. It isn't a methodology or a programming language: it's a common **notation** any team understands.
+**UML** (*Unified Modeling Language*) is a **graphical**, standardised (by the OMG) language for specifying, visualising, building and documenting software systems. It isn't a methodology or a programming language: it's a common **notation** any team understands.
 
 UML defines fourteen types of diagrams, in two large groups:
 

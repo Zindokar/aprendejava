@@ -1,4 +1,4 @@
-Each code smell has its remedies. In his book *Refactoring*, Martin Fowler compiled a catalogue of named transformations, each with its motivation and its steps. Knowing the most common ones lets you recognize them, talk about them with the team and, above all, apply them with the IDE's automatic tools.
+Each code smell has its remedies. In his book *Refactoring*, Martin Fowler compiled a catalogue of named transformations, each with its motivation and its steps. Knowing the most common ones lets you recognise them, talk about them with the team and, above all, apply them with the IDE's automatic tools.
 
 ## Rename
 

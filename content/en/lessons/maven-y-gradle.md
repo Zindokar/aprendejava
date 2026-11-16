@@ -20,7 +20,7 @@ Everything is described in a project file, so that anyone can build it with a si
 <project xmlns="http://maven.apache.org/POM/4.0.0">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.example</groupId>          <!-- organization -->
+    <groupId>com.example</groupId>          <!-- organisation -->
     <artifactId>contacts</artifactId>       <!-- name of the project -->
     <version>1.0.0</version>
     <packaging>jar</packaging>
@@ -52,7 +52,7 @@ The **scope** indicates when a dependency is needed: `compile` (the default, alw
 
 ### The Maven life cycle
 
-Maven organizes the build into **phases**, and asking for one runs all the previous ones:
+Maven organises the build into **phases**, and asking for one runs all the previous ones:
 
 | Command | What it does |
 | --- | --- |

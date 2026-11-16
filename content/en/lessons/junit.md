@@ -105,9 +105,9 @@ Decimals are never compared with exact equality: `0.1 + 0.2` isn't exactly `0.3`
 | `@AfterAll` | Once, after all of them |
 | `@Disabled` | Disables a test (saying why) |
 
-## Parameterized tests
+## Parameterised tests
 
-To test many values (for example, the boundary values from the black-box lesson) without repeating the method, **parameterized tests** are used:
+To test many values (for example, the boundary values from the black-box lesson) without repeating the method, **parameterised tests** are used:
 
 ```java
 @ParameterizedTest

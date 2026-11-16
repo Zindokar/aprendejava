@@ -2,7 +2,7 @@ In unit 11 you stored objects in a relational database by hand: for each `Produc
 
 ## The mismatch between objects and tables
 
-Object-oriented programs and relational databases organize information in different ways. That clash is called the **object-relational impedance mismatch**:
+Object-oriented programs and relational databases organise information in different ways. That clash is called the **object-relational impedance mismatch**:
 
 | In Java (objects) | In a relational database |
 | --- | --- |

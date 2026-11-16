@@ -209,7 +209,7 @@ class Calculator {
     id: 'gui-3',
     type: 'quiz',
     title: 'Event-driven',
-    prompt: 'What characterizes a program with a graphical interface compared with a console one?',
+    prompt: 'What characterises a program with a graphical interface compared with a console one?',
     options: [
       'That it runs faster',
       'That it sets up the interface and waits for the user to generate events, to which it reacts',

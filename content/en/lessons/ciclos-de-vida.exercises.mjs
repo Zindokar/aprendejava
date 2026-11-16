@@ -78,7 +78,7 @@ public class Main {
     id: 'ciclos-3',
     type: 'quiz',
     title: 'Spiral',
-    prompt: 'What characterizes the spiral model?',
+    prompt: 'What characterises the spiral model?',
     options: [
       'It has no iterations',
       'It is iterative and focuses on risk analysis in each turn',

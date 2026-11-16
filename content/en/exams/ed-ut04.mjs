@@ -5,7 +5,7 @@ export default {
   questions: [
     {
       id: 'q1',
-      prompt: 'What characterizes a refactoring?',
+      prompt: 'What characterises a refactoring?',
       options: [
         'It adds new features',
         'It improves the internal structure of the code without changing its observable behaviour',
@@ -52,10 +52,10 @@ export default {
       id: 'q6',
       prompt: 'What is the `.gitignore` file for?',
       options: [
-        'For listing the project\'s collaborators',
-        'For indicating which files Git must not version, such as compiled files or secrets',
-        'For hiding the repository on GitHub',
-        'For undoing commits',
+        'To list the project\'s collaborators',
+        'To indicate which files Git must not version, such as compiled files or secrets',
+        'To hide the repository on GitHub',
+        'To undo commits',
       ],
       answer: 1,
       explanation: 'What is generated and what is private must not go into the repository.',

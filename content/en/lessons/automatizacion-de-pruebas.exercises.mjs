@@ -24,7 +24,7 @@ export default [
   {
     id: 'automatizar-1',
     type: 'code',
-    title: 'Summarizing a test report',
+    title: 'Summarising a test report',
     prompt:
       'A continuous integration server generates a test report in XML. Read it with DOM (unit 9 of Programming) and show, for each `<testcase>` that has **not** passed, its suite, its name, the type (`FAILURE` if it contains `<failure>`, `ERROR` if it contains `<error>`) and the message. Those that contain `<skipped>` haven\'t passed, but haven\'t failed either: they aren\'t listed. At the end, the summary in the format of the example and `GREEN` or `RED` depending on whether there are failures and errors or not.\n\nFor the input:\n\n```xml\n' + REPORT + '```\n\nThe output is:\n\n```text\nFAILURE CalculatorTest.addsWithNegative: expected -1 but was 5\nERROR ContactsTest.deleteMissing: NullPointerException\nTotal: 6, passed: 3, failures: 1, errors: 1, skipped: 1\nRED\n```',
     starter: java`

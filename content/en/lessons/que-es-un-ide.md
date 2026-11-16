@@ -11,7 +11,7 @@ An **IDE** (*Integrated Development Environment*) is an application that integra
 | **Code editor** | Writing code with syntax highlighting, automatic indentation, autocompletion and error detection while you type |
 | **Compiler / interpreter** | Translating the code; the IDE invokes it for you and shows the errors linked to the line |
 | **Debugger** | Running step by step, stopping at breakpoints and inspecting variables (you'll see it in unit 3) |
-| **Project explorer** | Seeing and organizing the files, packages and resources |
+| **Project explorer** | Seeing and organising the files, packages and resources |
 | **Build tool** | Compiling the whole project, managing dependencies and packaging (with Maven or Gradle) |
 | **Version control** | Integration with Git: seeing changes, making commits, managing branches (unit 4) |
 | **Refactoring** | Renaming, extracting methods, moving classes… changing all the references safely (unit 4) |

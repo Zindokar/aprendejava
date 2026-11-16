@@ -125,7 +125,7 @@ class Book {
     prompt: 'What is the object-relational impedance mismatch?',
     options: [
       'A connection error with the database',
-      'The difference between how objects (references, inheritance, collections) and relational tables organize information',
+      'The difference between how objects (references, inheritance, collections) and relational tables organise information',
       'The difference in speed between memory and disk',
       'An electrical problem in the server',
     ],

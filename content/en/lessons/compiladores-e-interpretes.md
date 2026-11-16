@@ -12,7 +12,7 @@ A compiler works in **phases**:
 | **Syntax analysis** | Checks that the tokens follow the grammar and builds a tree | Missing `;` or parentheses |
 | **Semantic analysis** | Checks that the program makes sense: types, declared variables… | `int x = "hello";`, undeclared variable |
 | **Intermediate code generation** | Translates the tree into an internal representation | — |
-| **Optimization** | Improves that code: removes unnecessary calculations, simplifies | — |
+| **Optimisation** | Improves that code: removes unnecessary calculations, simplifies | — |
 | **Final code generation** | Produces the object code | — |
 
 The first three make up the **analysis** (or *front end*); the last three, the **synthesis** (*back end*). The error messages of `javac` come from the analysis phases.

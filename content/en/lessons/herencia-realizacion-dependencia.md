@@ -1,8 +1,8 @@
-Besides associations, the class diagram has three more relationships, which correspond directly to Java concepts you already know: **inheritance** (`extends`), **realization** (`implements`) and **dependency** (a class that uses another one occasionally).
+Besides associations, the class diagram has three more relationships, which correspond directly to Java concepts you already know: **inheritance** (`extends`), **realisation** (`implements`) and **dependency** (a class that uses another one occasionally).
 
-## Generalization (inheritance)
+## Generalisation (inheritance)
 
-**Generalization** is the "**is a**" relationship between a general class (superclass) and a more specific one (subclass). It is drawn with a solid line ending in a **hollow triangle** pointing to the superclass:
+**Generalisation** is the "**is a**" relationship between a general class (superclass) and a more specific one (subclass). It is drawn with a solid line ending in a **hollow triangle** pointing to the superclass:
 
 ```plantuml
 abstract class Employee {
@@ -31,9 +31,9 @@ end note
 
 In PlantUML: `Employee <|-- Permanent`.
 
-## Realization (implementing interfaces)
+## Realisation (implementing interfaces)
 
-**Realization** indicates that a class **implements** an interface: it commits to fulfilling the contract. It is drawn with a **dashed** line and a **hollow triangle** towards the interface:
+**Realisation** indicates that a class **implements** an interface: it commits to fulfilling the contract. It is drawn with a **dashed** line and a **hollow triangle** towards the interface:
 
 ```plantuml
 interface Flyer {
@@ -78,8 +78,8 @@ It's the weakest relationship. The difference from association lies in the durat
 | Association | Solid | Nothing or open arrow | Knows | Attribute |
 | Aggregation | Solid | White diamond (at the whole) | Has (weak) | Attribute that comes from outside |
 | Composition | Solid | Black diamond (at the whole) | Is made up of | Attribute created inside |
-| Generalization | Solid | Hollow triangle (at the superclass) | Is a | `extends` |
-| Realization | Dashed | Hollow triangle (at the interface) | Implements | `implements` |
+| Generalisation | Solid | Hollow triangle (at the superclass) | Is a | `extends` |
+| Realisation | Dashed | Hollow triangle (at the interface) | Implements | `implements` |
 | Dependency | Dashed | Open arrow | Uses | Parameter, local variable |
 
 In PlantUML:
@@ -97,7 +97,7 @@ Payroll ..> Employee : uses
 @enduml
 ```
 
-(`*--` composition, `o--` aggregation, `<|--` inheritance, `<|..` realization, `..>` dependency.)
+(`*--` composition, `o--` aggregation, `<|--` inheritance, `<|..` realisation, `..>` dependency.)
 
 ## From the diagram to the code and back
 
@@ -118,19 +118,19 @@ interface Payable {                                   // «interface»
     double amount();
 }
 
-abstract class Employee implements Payable {          // realization: Payable <|.. Employee
+abstract class Employee implements Payable {          // realisation: Payable <|.. Employee
     protected final String name;
     Employee(String name) { this.name = name; }
 }
 
-class Permanent extends Employee {                    // generalization: Employee <|-- Permanent
+class Permanent extends Employee {                    // generalisation: Employee <|-- Permanent
     private final double monthly;
     Permanent(String name, double monthly) { super(name); this.monthly = monthly; }
     public double amount() { return monthly; }
     public String toString() { return name; }
 }
 
-class SalesRep extends Employee {                     // generalization: Employee <|-- SalesRep
+class SalesRep extends Employee {                     // generalisation: Employee <|-- SalesRep
     private final double base, sales;
     SalesRep(String name, double base, double sales) { super(name); this.base = base; this.sales = sales; }
     public double amount() { return base + sales * 0.1; }
@@ -144,6 +144,6 @@ class Payroll {                                       // dependency: Payroll ..>
 }
 ```
 
-> **Watch out:** The inheritance arrow and the realization arrow point **upwards**, to the general class. It's a very common mistake to draw them the other way round, "from parent to child".
+> **Watch out:** The inheritance arrow and the realisation arrow point **upwards**, to the general class. It's a very common mistake to draw them the other way round, "from parent to child".
 
 > **Moka:** Look at the type of line before the end: solid means structure (attributes, inheritance); dashed, commitment or use (interfaces, dependencies).

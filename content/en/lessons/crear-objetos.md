@@ -129,6 +129,6 @@ int age = 18;                                 // primitive: no new
 StringBuilder sb = new StringBuilder("18");   // object: it is created
 ```
 
-> **Watch out:** Declaring is not creating. `Scanner keyboard;` only reserves the variable; if you use it before assigning it an object, the program doesn't compile ("variable might not have been initialized").
+> **Watch out:** Declaring is not creating. `Scanner keyboard;` only reserves the variable; if you use it before assigning it an object, the program doesn't compile ("variable might not have been initialised").
 
 > **Moka:** Each `new` makes a new, different object, even if you pass it the same data. Two `new StringBuilder("hello")` are two different balloons with the same drawing.

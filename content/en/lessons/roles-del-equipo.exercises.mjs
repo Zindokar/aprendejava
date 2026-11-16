@@ -3,7 +3,7 @@ export default [
     id: 'roles-1',
     type: 'quiz',
     title: 'Gathering the requirements',
-    prompt: 'In a team organized the classic way, who is mainly in charge of talking to the client to gather the requirements and write the specification?',
+    prompt: 'In a team organised the classic way, who is mainly in charge of talking to the client to gather the requirements and write the specification?',
     options: ['The programmer', 'The analyst', 'The systems administrator', 'The tester'],
     answer: 1,
     explanation: 'The analyst translates the client\'s needs into a specification the rest of the team can use.',
@@ -15,9 +15,9 @@ export default [
     prompt: 'What responsibility does the *product owner* have in Scrum?',
     options: [
       'Assigning the tasks to each developer',
-      'Maintaining and prioritizing the *product backlog*: they decide what is built',
+      'Maintaining and prioritising the *product backlog*: they decide what is built',
       'Programming the most difficult parts',
-      'Organizing the *daily scrum* and removing obstacles',
+      'Organising the *daily scrum* and removing obstacles',
     ],
     answer: 1,
     explanation: 'The *product owner* represents the client and decides what adds the most value; facilitating the process is the *scrum master*\'s job.',
@@ -30,11 +30,11 @@ export default [
     options: [
       'They are the team\'s boss and hand out the work',
       'They are a facilitator: they make sure Scrum is followed and remove the team\'s obstacles',
-      'They are the one who prioritizes the backlog',
+      'They are the one who prioritises the backlog',
       'They are the client',
     ],
     answer: 1,
-    explanation: 'In Scrum the team self-organizes; the *scrum master* helps it work better, without being in charge of it.',
+    explanation: 'In Scrum the team self-organises; the *scrum master* helps it work better, without being in charge of it.',
   },
   {
     id: 'roles-4',
@@ -43,7 +43,7 @@ export default [
     prompt: 'Which role focuses on designing and running tests to find errors before they reach the user?',
     options: ['Software architect', 'Project manager', 'Tester (QA)', 'UX designer'],
     answer: 2,
-    explanation: 'Although all developers test their code, the QA profile specializes in the quality of the product.',
+    explanation: 'Although all developers test their code, the QA profile specialises in the quality of the product.',
   },
   {
     id: 'roles-5',

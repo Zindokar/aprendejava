@@ -30,7 +30,7 @@ You'll see it in detail in the next lesson.
 
 ## By paradigm
 
-A **paradigm** is a style of programming: a way of organizing the program and of thinking about the problem.
+A **paradigm** is a style of programming: a way of organising the program and of thinking about the problem.
 
 ### Imperative and structured
 
@@ -38,7 +38,7 @@ The program is a sequence of **orders** that change the state (the variables), s
 
 ### Object-oriented
 
-The program is organized into **objects** that combine data and behaviour, and that collaborate with each other. Its pillars are the ones you've studied: **encapsulation**, **inheritance**, **polymorphism** and **abstraction**. Java, C#, Python, Kotlin, C++.
+The program is organised into **objects** that combine data and behaviour, and that collaborate with each other. Its pillars are the ones you've studied: **encapsulation**, **inheritance**, **polymorphism** and **abstraction**. Java, C#, Python, Kotlin, C++.
 
 ### Functional
 

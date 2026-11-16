@@ -135,7 +135,7 @@ public class Main {
 | `ItemListener` | `itemStateChanged(ItemEvent e)` | Ticking a checkbox, choosing in a drop-down |
 | `KeyListener` | `keyPressed`, `keyReleased`, `keyTyped` | Keyboard |
 | `MouseListener` | `mouseClicked`, `mousePressed`… | Mouse |
-| `WindowListener` | `windowClosing`… | Opening, closing, minimizing the window |
+| `WindowListener` | `windowClosing`… | Opening, closing, minimising the window |
 
 Interfaces with several methods have **adapter** classes (`KeyAdapter`, `MouseAdapter`, `WindowAdapter`) with all the methods empty, so you override only the one you're interested in.
 

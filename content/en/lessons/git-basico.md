@@ -11,7 +11,7 @@ A version control system records the **changes** made to files over time, so tha
 
 There are two models:
 
-| | Centralized | Distributed |
+| | Centralised | Distributed |
 | --- | --- | --- |
 | History | On a central server | Each copy has the complete history |
 | Offline | You can't work with the history | You can do almost everything |
@@ -52,7 +52,7 @@ git init                      # turns the folder into a repository
 git status                    # what has changed and what is staged
 git add Main.java             # stages a file (git add . stages everything)
 git commit -m "Add the average calculation"
-git log --oneline             # summarized history
+git log --oneline             # summarised history
 git diff                      # changes not yet staged
 git restore Main.java         # discards the changes to a file
 ```

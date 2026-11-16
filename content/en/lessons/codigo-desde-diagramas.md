@@ -13,8 +13,8 @@ A design class diagram contains almost all the information needed to write the s
 | Underlined member | `static` |
 | Operation `+ f(a : int) : double` | `public double f(int a) { ... }` |
 | Operation in italics | `abstract` (no body) |
-| Generalization `A <\|-- B` | `class B extends A` |
-| Realization `I <\|.. C` | `class C implements I` |
+| Generalisation `A <\|-- B` | `class B extends A` |
+| Realisation `I <\|.. C` | `class C implements I` |
 | Navigable association with multiplicity `1` or `0..1` | Attribute of the other class's type |
 | Navigable association with multiplicity `*` | Attribute `List<Other>` (or `Set`) |
 | Composition | The class creates its parts (`new` inside) |
@@ -96,7 +96,7 @@ Limitations:
 
 ## Model-driven development
 
-Taking the idea to the extreme, **model-driven development** (MDD) proposes that the model be the main product and that the code be generated almost entirely from it. It is used in some domains (embedded systems, highly standardized business applications), but in most projects the diagram is a design and communication tool, and the code is written by hand.
+Taking the idea to the extreme, **model-driven development** (MDD) proposes that the model be the main product and that the code be generated almost entirely from it. It is used in some domains (embedded systems, highly standardised business applications), but in most projects the diagram is a design and communication tool, and the code is written by hand.
 
 > **Watch out:** A design diagram says **which** classes there are and **which** methods they have, but not **how** they work. Generating the code isn't programming: it's preparing the ground for programming.
 

@@ -25,7 +25,7 @@ export default {
     {
       id: 'q3',
       prompt: '*Make a transfer* always needs *Log in*. What relationship is there between them?',
-      options: ['«extend»', '«include»', 'Generalization', 'Dependency'],
+      options: ['«extend»', '«include»', 'Generalisation', 'Dependency'],
       answer: 1,
       explanation: '«include» is used for behaviour that is always run.',
     },
@@ -84,7 +84,7 @@ export default {
     {
       id: 'q10',
       prompt: 'What are the swimlanes of an activity diagram for?',
-      options: ['For indicating who carries out each action', 'For marking the loops', 'For numbering the actions', 'For separating the states'],
+      options: ['To indicate who carries out each action', 'To mark the loops', 'To number the actions', 'To separate the states'],
       answer: 0,
       explanation: 'Each swimlane corresponds to someone responsible: a role, a department or a system.',
     },

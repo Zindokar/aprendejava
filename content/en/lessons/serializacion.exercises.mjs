@@ -6,7 +6,7 @@ export default [
     type: 'code',
     title: 'Permission to save',
     prompt:
-      'The program tries to save a `Product` in a file and fails with `NotSerializableException`. Fix the class so that it can be serialized. The rest already works.\n\nFor the input `keyboard 30`:\n\n```text\nRetrieved: keyboard (30.00 €)\n```',
+      'The program tries to save a `Product` in a file and fails with `NotSerializableException`. Fix the class so that it can be serialised. The rest already works.\n\nFor the input `keyboard 30`:\n\n```text\nRetrieved: keyboard (30.00 €)\n```',
     starter: java`
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -196,7 +196,7 @@ record Contact(String name, String phone) implements Serializable { }
     type: 'code',
     title: 'What isn\'t saved',
     prompt:
-      'The class `Session` stores the user, the start time and a temporary **token** that must never be saved to disk. Mark it so that it isn\'t serialized. The program saves a session, retrieves it and shows its data.\n\nFor the input `ada 9 abc123`:\n\n```text\nada since 9, token: null\n```',
+      'The class `Session` stores the user, the start time and a temporary **token** that must never be saved to disk. Mark it so that it isn\'t serialised. The program saves a session, retrieves it and shows its data.\n\nFor the input `ada 9 abc123`:\n\n```text\nada since 9, token: null\n```',
     starter: java`
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -291,7 +291,7 @@ class Session implements Serializable {
     prompt: 'Which methods does the `Serializable` interface force you to implement?',
     options: ['`writeObject` and `readObject`', '`serialize()`', 'None: it is a marker interface', '`toString`'],
     answer: 2,
-    explanation: '`Serializable` has no methods: it only indicates that the objects of the class can be serialized.',
+    explanation: '`Serializable` has no methods: it only indicates that the objects of the class can be serialised.',
   },
   {
     id: 'serial-5',
@@ -305,13 +305,13 @@ class Session implements Serializable {
       'It doesn\'t compile',
     ],
     answer: 1,
-    explanation: 'The whole graph is serialized, and all its objects must be serializable (except `transient` attributes).',
+    explanation: 'The whole graph is serialised, and all its objects must be serializable (except `transient` attributes).',
   },
   {
     id: 'serial-6',
     type: 'quiz',
     title: 'A security risk',
-    prompt: 'Why shouldn\'t files that come from unknown sources be deserialized with `readObject`?',
+    prompt: 'Why shouldn\'t files that come from unknown sources be deserialised with `readObject`?',
     options: [
       'Because they are slower',
       'Because a tampered file can cause malicious code to run',
@@ -319,6 +319,6 @@ class Session implements Serializable {
       'Because Java doesn\'t allow it',
     ],
     answer: 1,
-    explanation: 'Insecure deserialization is a classic vulnerability. To exchange data, formats such as JSON or XML are preferred.',
+    explanation: 'Insecure deserialisation is a classic vulnerability. To exchange data, formats such as JSON or XML are preferred.',
   },
 ];

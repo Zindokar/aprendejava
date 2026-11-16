@@ -65,7 +65,7 @@ export default {
     },
     {
       id: 'q7',
-      prompt: 'What happens to an attribute marked as `transient` when an object is serialized?',
+      prompt: 'What happens to an attribute marked as `transient` when an object is serialised?',
       options: [
         'It is saved encrypted',
         'It isn\'t saved; when the object is retrieved it has its default value',
@@ -73,7 +73,7 @@ export default {
         'It causes `NotSerializableException`',
       ],
       answer: 1,
-      explanation: '`transient` excludes the attribute from serialization.',
+      explanation: '`transient` excludes the attribute from serialisation.',
     },
     {
       id: 'q8',
@@ -322,7 +322,7 @@ class Game implements Serializable {
 `,
       require: [
         { pattern: 'class\\s+Game\\s+implements\\s+Serializable', message: '`Game` must implement `Serializable`.' },
-        { pattern: 'transient\\s+String\\s+lastMessage', message: '`lastMessage` must not be serialized: mark it as `transient`.' },
+        { pattern: 'transient\\s+String\\s+lastMessage', message: '`lastMessage` must not be serialised: mark it as `transient`.' },
       ],
       tests: [
         { name: 'Example', stdin: 'Ada 10 25 -5\n', expected: 'Ada: 30 points, 3 moves, message: null\nAda: 31 points, 4 moves, message: +1\n' },

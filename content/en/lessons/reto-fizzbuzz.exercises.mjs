@@ -51,7 +51,7 @@ public class Main {
     type: 'code',
     title: 'FizzBuzz with custom rules',
     prompt:
-      'Generalize the game: the rules are read from the input. The first line has *n*; each of the following, a divisor and a word. For each number from 1 to *n*, you write **together, in the order they were given**, the words of all the divisors that divide it; if none divides it, you write the number.\n\nWith the rules `3 Fizz` and `5 Buzz` you get the classic FizzBuzz, but you can add more.\n\nFor the input:\n\n```text\n7\n2 Ping\n3 Pong\n```\n\nThe output is:\n\n```text\n1\nPing\nPong\nPing\n5\nPingPong\n7\n```',
+      'Generalise the game: the rules are read from the input. The first line has *n*; each of the following, a divisor and a word. For each number from 1 to *n*, you write **together, in the order they were given**, the words of all the divisors that divide it; if none divides it, you write the number.\n\nWith the rules `3 Fizz` and `5 Buzz` you get the classic FizzBuzz, but you can add more.\n\nFor the input:\n\n```text\n7\n2 Ping\n3 Pong\n```\n\nThe output is:\n\n```text\n1\nPing\nPong\nPing\n5\nPingPong\n7\n```',
     starter: java`
 import java.util.ArrayList;
 import java.util.List;

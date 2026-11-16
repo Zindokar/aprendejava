@@ -1,4 +1,4 @@
-In practice, very often the code exists and the diagram doesn't: you inherit a project without documentation, you join a team, or the original diagram became obsolete years ago. **Reverse engineering** goes the opposite way from the previous lesson: **obtaining the diagram from the code**, to understand how a system is organized.
+In practice, very often the code exists and the diagram doesn't: you inherit a project without documentation, you join a team, or the original diagram became obsolete years ago. **Reverse engineering** goes the opposite way from the previous lesson: **obtaining the diagram from the code**, to understand how a system is organised.
 
 ## What reverse engineering is
 
@@ -20,8 +20,8 @@ They are those of the previous lesson, the other way round:
 | `private int x;` | `- x : int` |
 | `public static int count()` | `+ count() : int` underlined |
 | `abstract class` / `abstract` method | Name in italics |
-| `class B extends A` | Generalization: `A <\|-- B` |
-| `class C implements I` | Realization: `I <\|.. C` |
+| `class B extends A` | Generalisation: `A <\|-- B` |
+| `class C implements I` | Realisation: `I <\|.. C` |
 | Attribute whose type is another class of the system | Navigable association towards that class, multiplicity `1` or `0..1` |
 | Attribute `List<Other>`, `Set<Other>`, `Other[]` | Association with multiplicity `*` |
 | The class does `new` of its parts and doesn't share them | Composition |

@@ -120,4 +120,4 @@ It's the first step towards the DAO pattern of the last lesson of the unit.
 
 > **Watch out:** Don't forget to call `next()` before reading the first row: the cursor starts **before** it. If you call `getInt` without `next()`, an `SQLException` is thrown.
 
-> **Moka:** Let the database do what it does best: filter, sort and summarize. Bring to Java only the rows you really need.
+> **Moka:** Let the database do what it does best: filter, sort and summarise. Bring to Java only the rows you really need.

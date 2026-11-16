@@ -65,11 +65,11 @@ You can indicate the **extension point** (at what moment of the base case it is 
 | Direction of the arrow | From the base to the included one | From the extending one to the base |
 | What for | Reusing a common behaviour | Adding optional or exceptional behaviour |
 
-### Generalization
+### Generalisation
 
-Between **actors**: a specialized actor inherits the use cases of the general one. A *Head of studies* is a *Teacher* who can also *Change timetables*. It is drawn with the hollow triangle of inheritance.
+Between **actors**: a specialised actor inherits the use cases of the general one. A *Head of studies* is a *Teacher* who can also *Change timetables*. It is drawn with the hollow triangle of inheritance.
 
-Between **use cases**: *Pay* is specialized into *Pay by card* and *Pay by bank transfer*.
+Between **use cases**: *Pay* is specialised into *Pay by card* and *Pay by bank transfer*.
 
 ## The use case specification
 

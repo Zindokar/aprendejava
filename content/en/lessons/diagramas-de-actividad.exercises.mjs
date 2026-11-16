@@ -118,7 +118,7 @@ public class Main {
     type: 'quiz',
     title: 'Swimlanes',
     prompt: 'What are swimlanes for in an activity diagram?',
-    options: ['For indicating the order of the actions', 'For showing who is responsible for each action', 'For marking the loops', 'For separating the diagrams of different use cases'],
+    options: ['To indicate the order of the actions', 'To show who is responsible for each action', 'To mark the loops', 'To separate the diagrams of different use cases'],
     answer: 1,
     explanation: 'Each swimlane is a participant: a role, a department or a system.',
   },

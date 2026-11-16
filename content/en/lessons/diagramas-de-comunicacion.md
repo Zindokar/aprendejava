@@ -1,4 +1,4 @@
-The **communication diagram** (in UML 1 it was called the **collaboration** diagram) shows the same information as a sequence diagram, the messages the objects exchange, but organized in a different way: instead of ordering the messages in time, from top to bottom, it highlights **which objects are connected** to which. The order of the messages is indicated with **numbers**.
+The **communication diagram** (in UML 1 it was called the **collaboration** diagram) shows the same information as a sequence diagram, the messages the objects exchange, but organised in a different way: instead of ordering the messages in time, from top to bottom, it highlights **which objects are connected** to which. The order of the messages is indicated with **numbers**.
 
 ## Elements
 

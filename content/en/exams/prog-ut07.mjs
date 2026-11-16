@@ -44,7 +44,7 @@ export default {
       prompt: 'Which of these methods **overrides** `void move(int steps)` from the superclass?',
       options: ['`void move(double steps)`', '`void move(int steps, int speed)`', '`void move(int metres)`', '`int move(int steps)`'],
       answer: 2,
-      explanation: 'For overriding, the name, the parameter types and the return type matter; the parameter name doesn\'t. Changing the return to `int` doesn\'t compile.',
+      explanation: 'To override, the name, the parameter types and the return type matter; the parameter name doesn\'t. Changing the return to `int` doesn\'t compile.',
     },
     {
       id: 'q6',

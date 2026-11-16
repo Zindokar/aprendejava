@@ -2,7 +2,7 @@ Software is almost never made by a single person. Profiles with different respon
 
 ## The classic roles
 
-In a project organized in the traditional way these profiles can be distinguished, often corresponding to the development phases:
+In a project organised in the traditional way these profiles can be distinguished, often corresponding to the development phases:
 
 | Role | Responsibilities |
 | --- | --- |
@@ -24,11 +24,11 @@ Agile methodologies reduce the roles to three, with a small (usually fewer than 
 
 | Role | Responsibilities |
 | --- | --- |
-| **Product owner** | Represents the client. Decides **what** is built: maintains and prioritizes the *product backlog* and accepts or rejects the finished work |
-| **Scrum master** | Facilitates the process: makes sure the team follows Scrum, organizes the meetings and removes the obstacles blocking it. They are **not** the team's boss |
+| **Product owner** | Represents the client. Decides **what** is built: maintains and prioritises the *product backlog* and accepts or rejects the finished work |
+| **Scrum master** | Facilitates the process: makes sure the team follows Scrum, organises the meetings and removes the obstacles blocking it. They are **not** the team's boss |
 | **Developers** (development team) | Decide **how** to build it and build it. They are cross-functional: they analyse, design, program and test |
 
-The big difference from the classic model: there is no boss handing out tasks. The team **self-organizes** to meet the sprint goal.
+The big difference from the classic model: there is no boss handing out tasks. The team **self-organises** to meet the sprint goal.
 
 ## Current profiles
 

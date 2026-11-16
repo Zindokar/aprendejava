@@ -193,7 +193,7 @@ class Line {
     type: 'quiz',
     title: 'Aggregation or composition',
     prompt: 'A `Library` contains `Book`s; a book can be donated to another library and still exists if the library closes. Which relationship is it?',
-    options: ['Composition', 'Aggregation', 'Inheritance', 'Realization'],
+    options: ['Composition', 'Aggregation', 'Inheritance', 'Realisation'],
     answer: 1,
     explanation: 'It\'s a whole-part relationship, but the part lives on its own and can change whole.',
   },

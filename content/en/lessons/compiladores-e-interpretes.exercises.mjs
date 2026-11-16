@@ -65,7 +65,7 @@ public class Main {
     type: 'quiz',
     title: 'Compiler phases',
     prompt: 'In which phase of the compiler is the error in `int age = "twenty";` detected?',
-    options: ['Lexical analysis', 'Syntax analysis', 'Semantic analysis', 'Optimization'],
+    options: ['Lexical analysis', 'Syntax analysis', 'Semantic analysis', 'Optimisation'],
     answer: 2,
     explanation: 'The tokens and the structure are correct; the problem is that the types aren\'t compatible, and that\'s checked by semantic analysis.',
   },

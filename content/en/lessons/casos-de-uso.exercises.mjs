@@ -110,7 +110,7 @@ public class Main {
     type: 'quiz',
     title: 'Include',
     prompt: '*Withdraw money* and *Check balance* always need *Validate card*. Which relationship do you use?',
-    options: ['«extend» from *Validate card*', '«include» towards *Validate card*', 'Generalization', 'An association with the actor'],
+    options: ['«extend» from *Validate card*', '«include» towards *Validate card*', 'Generalisation', 'An association with the actor'],
     answer: 1,
     explanation: '«include» is used for behaviour that is compulsory and common to several use cases.',
   },
@@ -123,7 +123,7 @@ public class Main {
       '*Place order* «include» *Apply coupon*',
       '*Apply coupon* «extend» *Place order*',
       '*Place order* «extend» *Apply coupon*',
-      'With a generalization',
+      'With a generalisation',
     ],
     answer: 1,
     explanation: 'It\'s optional, so it\'s an extension, and the arrow goes from the extending one to the base case.',
@@ -140,8 +140,8 @@ public class Main {
   {
     id: 'casosuso-6',
     type: 'quiz',
-    title: 'Generalization of actors',
-    prompt: 'In the diagram, the actor *Administrator* inherits from the actor *User* (generalization). What does it imply?',
+    title: 'Generalisation of actors',
+    prompt: 'In the diagram, the actor *Administrator* inherits from the actor *User* (generalisation). What does it imply?',
     options: [
       'That the administrator can only do their own use cases',
       'That the administrator can perform all of *User*\'s use cases, as well as their own',
@@ -149,6 +149,6 @@ public class Main {
       'That they are the same actor',
     ],
     answer: 1,
-    explanation: 'The specialized actor inherits the associations of the general one.',
+    explanation: 'The specialised actor inherits the associations of the general one.',
   },
 ];

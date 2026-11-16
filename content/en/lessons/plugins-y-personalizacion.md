@@ -1,4 +1,4 @@
-No IDE comes out of the box with everything a project might need. That's why they can all be **extended** with *plugins* (or extensions) and **customized** to fit the way you work and your team's rules.
+No IDE comes out of the box with everything a project might need. That's why they can all be **extended** with *plugins* (or extensions) and **customised** to fit the way you work and your team's rules.
 
 ## What a plugin is
 
@@ -25,7 +25,7 @@ They are installed from each IDE's **marketplace**:
 | Other languages | Kotlin, Python, Markdown, XML | Editing other kinds of file |
 | Assistants | AI assistants | Code suggestions |
 
-## Customizing the environment
+## Customising the environment
 
 From the IDE's settings you can adjust practically everything:
 
@@ -64,7 +64,7 @@ The Java version, the dependencies and the analysis plugins are fixed in the `po
 
 ## Exporting and importing the configuration
 
-IDEs let you **export** the configuration to a file and **import** it on another computer, or synchronize it with an account. It's useful when changing computers or to distribute the same configuration in a classroom.
+IDEs let you **export** the configuration to a file and **import** it on another computer, or synchronise it with an account. It's useful when changing computers or to distribute the same configuration in a classroom.
 
 ## Performance
 
@@ -76,4 +76,4 @@ Each plugin uses memory and start-up time. If the IDE is slow:
 
 > **Watch out:** Only install plugins from trusted sources. A plugin has access to all your code and your computer: a malicious one could steal credentials or modify the code.
 
-> **Moka:** Customize your IDE to be comfortable, but share with the team everything that affects the code. Your colour theme is your business; the indentation isn't.
+> **Moka:** Customise your IDE to be comfortable, but share with the team everything that affects the code. Your colour theme is your business; the indentation isn't.

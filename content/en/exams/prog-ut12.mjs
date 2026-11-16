@@ -127,7 +127,7 @@ export default {
   questions: [
     {
       id: 'q1',
-      prompt: 'What characterizes an object-oriented database?',
+      prompt: 'What characterises an object-oriented database?',
       options: [
         'It stores data in relational tables with foreign keys',
         'It stores objects directly, with their identity, their references and their collections',
