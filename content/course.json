@@ -591,29 +591,36 @@
           "title": "Diseño y realización de pruebas",
           "description": "Verifica que tu programa funciona: estrategias de prueba, depurador y JUnit.",
           "ra": "RA3",
-          "status": "draft",
+          "status": "published",
           "note": "Los ejercicios con JUnit necesitan añadir la librería a la imagen del sandbox.",
           "lessons": [
             {
+              "slug": "tipos-de-prueba",
               "title": "Tipos y niveles de prueba"
             },
             {
+              "slug": "caja-negra",
               "title": "Caja negra: clases de equivalencia y valores límite"
             },
             {
+              "slug": "caja-blanca",
               "title": "Caja blanca: cobertura y complejidad ciclomática"
             },
             {
+              "slug": "depurador",
               "title": "El depurador: puntos de ruptura e inspección"
             },
             {
+              "slug": "junit",
               "title": "Pruebas unitarias con JUnit 5"
             },
             {
+              "slug": "automatizacion-de-pruebas",
               "title": "Automatización y documentación de pruebas"
             }
           ],
           "exam": {
+            "slug": "ed-ut03",
             "title": "Examen UT3 · Pruebas"
           }
         },
