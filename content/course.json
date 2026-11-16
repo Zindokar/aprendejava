@@ -348,37 +348,47 @@
           "title": "Colecciones y genéricos",
           "description": "Estructuras dinámicas de datos: listas, conjuntos, mapas, genéricos, streams y documentos XML.",
           "ra": "RA6",
-          "status": "draft",
+          "status": "published",
           "lessons": [
             {
+              "slug": "arraylist",
               "title": "ArrayList: listas dinámicas"
             },
             {
+              "slug": "genericos",
               "title": "Tipos genéricos"
             },
             {
+              "slug": "iteradores",
               "title": "Iteradores y bucle for-each"
             },
             {
+              "slug": "conjuntos",
               "title": "Conjuntos: HashSet y TreeSet"
             },
             {
+              "slug": "mapas",
               "title": "Mapas: HashMap y TreeMap"
             },
             {
+              "slug": "comparable-comparator",
               "title": "Ordenar objetos: Comparable y Comparator"
             },
             {
+              "slug": "pilas-y-colas",
               "title": "Pilas, colas y LinkedList"
             },
             {
+              "slug": "streams",
               "title": "Lambdas y Stream API: filter, map y collect"
             },
             {
+              "slug": "xml-dom",
               "title": "Documentos XML: leer y escribir con DOM"
             }
           ],
           "exam": {
+            "slug": "prog-ut09",
             "title": "Examen UT9 · Colecciones"
           }
         },
