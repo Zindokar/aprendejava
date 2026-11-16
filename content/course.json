@@ -441,29 +441,36 @@
           "title": "Bases de datos relacionales con JDBC",
           "description": "Conecta tus programas a una base de datos: consultas, actualizaciones y transacciones.",
           "ra": "RA9",
-          "status": "draft",
+          "status": "published",
           "note": "Los ejercicios usarán una base de datos embebida (H2) dentro del sandbox, sin red.",
           "lessons": [
             {
+              "slug": "jdbc-conexion",
               "title": "Conectores JDBC y establecimiento de conexiones"
             },
             {
+              "slug": "statement-resultset",
               "title": "Consultas con Statement y ResultSet"
             },
             {
+              "slug": "preparedstatement",
               "title": "PreparedStatement e inyección SQL"
             },
             {
+              "slug": "insertar-modificar-borrar",
               "title": "Inserción, modificación y borrado"
             },
             {
+              "slug": "transacciones",
               "title": "Transacciones: commit y rollback"
             },
             {
+              "slug": "patron-dao",
               "title": "Patrón DAO: separar los datos de la lógica"
             }
           ],
           "exam": {
+            "slug": "prog-ut11",
             "title": "Examen UT11 · JDBC"
           }
         },
