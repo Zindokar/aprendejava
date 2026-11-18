@@ -148,7 +148,10 @@ async function go(view, { force = false } = {}) {
 function renderMain(top = false) {
   const main = $('#main');
   const scroll = main.scrollTop;
-  fill(main, ...[VIEWS[S.view.kind]()].flat(Infinity).filter((x) => x !== null && x !== undefined && x !== false));
+  const parts = [VIEWS[S.view.kind]()].flat(Infinity).filter((x) => x !== null && x !== undefined && x !== false);
+  const isBar = (x) => x instanceof Element && x.classList.contains('actions');
+  fill(main, ...parts.filter((x) => !isBar(x)));
+  fill($('#actions'), ...parts.filter(isBar));
   main.scrollTop = top ? 0 : scroll;
   if (top) main.focus({ preventScroll: true });
 }

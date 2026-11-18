@@ -117,7 +117,9 @@ code, .mono { font-family: var(--mono); font-size: 0.92em; }
   padding: 10px 6px 40px;
   resize: horizontal;
 }
-.main { flex: 1; overflow: auto; padding: 22px 28px 120px; outline: none; }
+.main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.view { flex: 1; min-height: 0; overflow: auto; padding: 22px 28px 40px; outline: none; }
+.actions-host:empty { display: none; }
 
 /* ---------- árbol ---------- */
 .tree-head { display: flex; align-items: center; gap: 6px; padding: 4px 8px 10px; }
@@ -262,17 +264,14 @@ textarea.short { min-height: 40px; }
 
 /* ---------- barra de acciones ---------- */
 .actions {
-  position: sticky;
-  bottom: 0;
-  margin: 24px -28px -120px;
-  padding: 12px 28px;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(6px);
+  padding: 10px 28px;
+  background: var(--panel);
   border-top: 1px solid var(--line);
+  box-shadow: 0 -4px 14px rgb(0 0 0 / 8%);
   display: flex;
   gap: 10px;
   align-items: center;
-  z-index: 2;
+  flex-wrap: wrap;
 }
 .actions .dirty { color: var(--warn); font-size: 13px; }
 
