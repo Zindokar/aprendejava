@@ -5,3 +5,6 @@ deploy/git-hooks/* text eol=lf
 *.png binary
 *.woff binary
 *.woff2 binary
+# Lanzadores del editor: el de macOS/Linux con LF; el de Windows con CRLF.
+*.command text eol=lf
+*.cmd text eol=crlf

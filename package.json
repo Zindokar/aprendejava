@@ -17,6 +17,7 @@
     "build": "npm run build -w web",
     "start:server": "node server/src/index.mjs",
     "start:runner": "node runner/src/index.mjs",
-    "verify:content": "node scripts/verify-content.mjs"
+    "verify:content": "node scripts/verify-content.mjs",
+    "editor": "node editor/server.mjs --abrir"
   }
 }

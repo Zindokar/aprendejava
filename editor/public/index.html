@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Editor de actividades · Aprende Java</title>
+    <link rel="icon" href="icono.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <img src="icono.svg" alt="" width="26" height="26" />
+        <div>
+          <strong>Editor de actividades</strong>
+          <span>Aprende Java</span>
+        </div>
+      </div>
+      <div id="langs" class="langs" aria-label="Idiomas detectados"></div>
+      <div class="top-actions">
+        <button id="btn-git" class="chip" type="button" title="Ficheros de content/ con cambios sin subir">Cambios: –</button>
+        <div id="app-pill" class="pill" title="Estado de la app en local">App: parada</div>
+        <button id="btn-app" class="btn" type="button">Arrancar app</button>
+        <button id="btn-abrir" class="btn ghost" type="button" disabled>Abrir web</button>
+        <button id="btn-log" class="btn ghost" type="button">Registro</button>
+      </div>
+    </header>
+    <div class="layout">
+      <nav id="tree" class="tree" aria-label="Temario"></nav>
+      <main id="main" class="main" tabindex="-1"></main>
+    </div>
+    <section id="drawer" class="drawer" hidden>
+      <div class="drawer-tabs" role="tablist">
+        <button type="button" data-tab="app" class="is-active">App</button>
+        <button type="button" data-tab="verificar">Verificar soluciones</button>
+        <button type="button" data-tab="diagramas">Diagramas</button>
+        <button type="button" data-tab="git">Cambios sin subir</button>
+        <span class="spacer"></span>
+        <button type="button" id="drawer-close" aria-label="Cerrar registro">✕</button>
+      </div>
+      <div id="drawer-body" class="drawer-body"></div>
+    </section>
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

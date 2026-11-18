@@ -44,6 +44,10 @@ Abre <http://localhost:3000>. La primera vez se crea un `.env` con secretos alea
 
 Para trabajar en el frontend con recarga en caliente: `npm run dev` en una terminal y `npm run dev -w web` en otra (<http://localhost:5173>).
 
+## Editor de actividades
+
+Una app local con formularios para editar el temario (lecciones, ejercicios, exámenes, unidades y módulos) en todos los idiomas, probar las soluciones y arrancar la web: doble clic en `Editor AprendeJava.cmd` (Windows) o `Editor AprendeJava.command` (macOS), o `./editor-aprendejava.sh` / `npm run editor`. Detalles en [docs/CONTENIDO.md](docs/CONTENIDO.md).
+
 ## Estructura
 
 ```text
@@ -53,7 +57,8 @@ runner/    Servicio de ejecución aislada de Java (sin dependencias)
 web/       Frontend (React + Vite + CodeMirror)
 docs/      Guía de contenido, diseño de seguridad y despliegue en Windows Server
 scripts/   dev.mjs (arranque local), verify-content.mjs y probar-sandbox.mjs
-deploy/    Scripts de despliegue (servicio de Windows, VM del runner)
+deploy/    Scripts de despliegue (servicio de Windows, VM del runner, actualizar.ps1)
+editor/    Editor de actividades (app local, sin dependencias)
 ```
 
 ### Decisiones técnicas

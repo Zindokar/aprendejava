@@ -2,6 +2,34 @@
 
 Todo el temario vive en `content/` y son ficheros de texto: no hay base de datos ni panel de administración. Se edita a mano, se verifica con un comando y se reinicia el servidor.
 
+## Editor de actividades (la forma cómoda)
+
+En vez de editar los ficheros a mano, puedes usar el **editor de actividades**: una app local con formularios para módulos, unidades, lecciones, ejercicios y exámenes, con una pestaña por idioma. Lee y escribe los mismos ficheros que se describen abajo, así que lo que guardes se sube con git como siempre.
+
+**Abrirlo** (necesita Node.js 22.13 o superior; para ejecutar código, también un JDK 21):
+
+| Sistema | Cómo |
+| --- | --- |
+| Windows | Doble clic en `Editor AprendeJava.cmd` |
+| macOS | Doble clic en `Editor AprendeJava.command` (la primera vez: clic derecho → Abrir) |
+| Linux | `./editor-aprendejava.sh` |
+| Cualquiera | `npm run editor` |
+
+Se abre en el navegador (`http://127.0.0.1:4300/…`). Deja abierta la ventana de la consola mientras lo usas: al cerrarla se cierra el editor. Solo escucha en este ordenador y cada arranque genera una clave nueva que va en la dirección, así que ninguna otra web ni ningún otro equipo puede usarlo.
+
+**Qué hace:**
+
+- **Árbol del temario** a la izquierda, con buscador. Los puntos de cada lección indican en qué idiomas está traducida. **+ Lección**, **+ Unidad** y **+ Módulo** crean elementos nuevos.
+- **Pestañas de idioma** (las de `server/src/i18n.mjs`; avisa si hay carpetas de idioma en `content/` que el servidor no conoce). En el idioma base se decide todo: ejercicios, orden, ids, respuesta correcta. En las demás pestañas se traduce: **Traducir (copiar…)** crea la traducción a partir del idioma base, y **Quitar traducción** vuelve a mostrar el idioma base. Si añades o quitas ejercicios en el idioma base, las traducciones se ajustan solas al guardar (los nuevos, copiados sin traducir).
+- **Guardar** (o Ctrl+S) crea lo que no existe y modifica lo que sí. Antes de dejar nada escrito comprueba que el temario carga **exactamente como lo cargaría el servidor**; si no (un id repetido, una expresión regular mal escrita…), no guarda nada y dice por qué. **Eliminar** borra la lección, el examen, la unidad o el módulo en todos los idiomas (los ids y slugs no se reutilizan: el progreso de los alumnos se guarda por ellos).
+- **Arrancar app**: `npm install`, `npm run build` (solo si la web ha cambiado) y `npm run dev`; **Abrir web** la abre en `http://localhost:3000`. Tras guardar, **Reiniciar** para ver los cambios (el temario se carga al arrancar). Se niega a arrancar si el `.env` es de producción.
+- **▶ Probar solución**, en cada ejercicio de código: ejecuta la solución y el código inicial con las pruebas, sin guardar (la solución tiene que pasar y el código inicial no). **Registro → Verificar soluciones** hace lo mismo con una unidad o con todo (`verify-content`), y **Registro → Diagramas** dibuja los `plantuml`.
+- **Cambios** (arriba) lista los ficheros de `content/` con cambios sin subir.
+
+**Ojo:** el editor guarda los **datos** de cada fichero de ejercicios o examen, no su forma. Al guardar uno, las constantes locales (`const starter = …`) se escriben en su sitio y se pierden los comentarios de JavaScript (los del código Java se conservan); los fragmentos compartidos de `content/_*.mjs` (como `CREAR_TIENDA`) se mantienen como `${CREAR_TIENDA}`. Los ficheros que no toques no cambian.
+
+**Publicar**: `git add content && git commit -m "…" && git push`, y en el servidor, como administrador, `deploywindowsactualizar.ps1` (hace el pull, comprueba el temario, recompila la web si ha cambiado y reinicia el servicio; con `-SoloComprobar` solo dice qué llegaría y si cargaría).
+
 ## Dónde está cada cosa
 
 ```text
