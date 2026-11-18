@@ -265,6 +265,13 @@
         "Diagramas de estados"
       ],
       "exam": "Prova UT6 · Diagramas de comportamento"
+    },
+    "extra-01": {
+      "title": "Exercícios de arrays",
+      "description": "Criar, preencher e percorrer arrays de uma e duas dimensões, do nível básico em diante.",
+      "lessons": [
+        "Arrays: nível básico"
+      ]
     }
   }
 }

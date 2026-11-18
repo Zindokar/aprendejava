@@ -265,6 +265,13 @@
         "State diagrams"
       ],
       "exam": "Unit 6 exam · Behaviour diagrams"
+    },
+    "extra-01": {
+      "title": "Array exercises",
+      "description": "Creating, filling and going through one- and two-dimensional arrays, from the basic level upwards.",
+      "lessons": [
+        "Arrays: basic level"
+      ]
     }
   }
 }
