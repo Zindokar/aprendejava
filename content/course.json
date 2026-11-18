@@ -764,13 +764,13 @@
         {
           "id": "extra-01",
           "number": 1,
-          "title": "Retos de programación",
-          "description": "Problemas clásicos para practicar lo aprendido en Programación.",
+          "title": "Ejercicios de arrays",
+          "description": "Crear, rellenar y recorrer arrays de una y dos dimensiones, del nivel básico en adelante.",
           "status": "published",
           "lessons": [
             {
-              "slug": "reto-fizzbuzz",
-              "title": "Reto: el juego del FizzBuzz"
+              "slug": "arrays-basico",
+              "title": "Arrays: nivel básico"
             }
           ]
         }

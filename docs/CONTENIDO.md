@@ -85,11 +85,11 @@ El módulo **Actividades extra** (`"id": "extras"`, al final de `modules` en `co
 - Sus unidades se llaman **bloques** («Bloque 1») en lugar de «UT1», y no llevan `ra`.
 - En la barra lateral es la pestaña **Extra** (el campo `tab`).
 
-Viene con un bloque de ejemplo, *Retos de programación*, con una actividad (`reto-fizzbuzz`) que puedes usar de plantilla o borrar.
+Ahora tiene un bloque, *Ejercicios de arrays* (`extra-01`), con la actividad `arrays-basico`, que puedes usar de plantilla.
 
 **Añadir una actividad a un bloque que ya existe**:
 
-1. Elige un `slug` nuevo (por ejemplo `reto-palindromos`) y crea `content/es/lessons/reto-palindromos.md` y `reto-palindromos.exercises.mjs` (copia los de `reto-fizzbuzz` y cámbialos).
+1. Elige un `slug` nuevo (por ejemplo `reto-palindromos`) y crea `content/es/lessons/reto-palindromos.md` y `reto-palindromos.exercises.mjs` (copia los de `arrays-basico` y cámbialos).
 2. Los `id` de los ejercicios no se pueden repetir en todo el curso: usa el slug como prefijo (`reto-palindromos-1`, `reto-palindromos-2`…).
 3. Añade la lección a la lista del bloque en `course.json`: `{ "slug": "reto-palindromos", "title": "Reto: palíndromos" }`.
 

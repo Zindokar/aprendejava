@@ -265,13 +265,6 @@
         "State diagrams"
       ],
       "exam": "Unit 6 exam · Behaviour diagrams"
-    },
-    "extra-01": {
-      "title": "Programming challenges",
-      "description": "Classic problems to practise what you have learnt in Programming.",
-      "lessons": [
-        "Challenge: the FizzBuzz game"
-      ]
     }
   }
 }

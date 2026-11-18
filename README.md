@@ -23,7 +23,7 @@ Curso interactivo de Java (en español, inglés y portugués de Brasil) para **1
 | Entornos de Desarrollo · UT4 (6 lecciones, 36 ejercicios, examen de test) | Implementada y verificada en español e inglés; sin traducir a portugués (se muestra en español) |
 | Entornos de Desarrollo · UT5 (6 lecciones, 36 ejercicios, examen de test) | Implementada y verificada en español e inglés; sin traducir a portugués (se muestra en español) |
 | Entornos de Desarrollo · UT6 (6 lecciones, 36 ejercicios, examen de test) | Implementada y verificada en español e inglés; sin traducir a portugués (se muestra en español) |
-| Actividades extra (módulo aparte, fuera del temario) | Preparado, con un bloque de ejemplo (reto FizzBuzz), en español e inglés. Cómo añadir actividades: `docs/CONTENIDO.md` |
+| Actividades extra (módulo aparte, fuera del temario) | Un bloque, «Ejercicios de arrays» (nivel básico, 4 ejercicios), en español; sin traducir. Cómo añadir actividades: `docs/CONTENIDO.md` |
 | Programación · UT11 (6 lecciones, 36 ejercicios, examen) | Implementada y verificada en español e inglés, con H2 en memoria en el sandbox; sin traducir a portugués |
 | Programación · UT12 (4 lecciones, 24 ejercicios, examen) | Implementada y verificada en español e inglés, con JPA (Hibernate 7) sobre H2 en el sandbox; sin traducir a portugués |
 | Diagramas (UML y esquemas) | Dibujados como SVG con el tema oscuro: se escriben en PlantUML y se generan con `scripts/dibujar-diagramas.mjs` (ver `docs/CONTENIDO.md`) |

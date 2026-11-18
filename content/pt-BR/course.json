@@ -265,13 +265,6 @@
         "Diagramas de estados"
       ],
       "exam": "Prova UT6 · Diagramas de comportamento"
-    },
-    "extra-01": {
-      "title": "Desafios de programação",
-      "description": "Problemas clássicos para praticar o que você aprendeu em Programação.",
-      "lessons": [
-        "Desafio: o jogo do FizzBuzz"
-      ]
     }
   }
 }
