@@ -37,7 +37,7 @@ const jvmFlags = (locale) => [
  * Devuelve nombres de una lista cerrada (las carpetas de runner/sandbox/lib): nada del código
  * del alumno llega a la línea de comandos.
  */
-export function librariesFor(source) {
+function librariesFor(source) {
   const libs = new Set();
   if (/\borg\s*\.\s*junit\b/.test(source)) libs.add('junit');
   if (/\bjava\s*\.\s*sql\b|\borg\s*\.\s*h2\b/.test(source)) libs.add('h2');
@@ -58,8 +58,11 @@ const libraryFlags = (libs, libDir, sep) =>
       ]
     : [];
 
-/** Lanza un proceso sin shell, con stdin, límite de salida y de tiempo. */
-function execCapture(cmd, args, { cwd, env, stdin, timeoutMs, maxOutput, onTimeout }) {
+/**
+ * Lanza un proceso sin shell, con stdin, límite de salida y de tiempo. `signal` lo corta antes
+ * de tiempo (el servidor web ha colgado: nadie va a leer el resultado).
+ */
+function execCapture(cmd, args, { cwd, env, stdin, timeoutMs, maxOutput, onTimeout, signal }) {
   return new Promise((resolve) => {
     const started = Date.now();
     const child = spawn(cmd, args, { cwd, env, shell: false, windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] });
@@ -68,6 +71,7 @@ function execCapture(cmd, args, { cwd, env, stdin, timeoutMs, maxOutput, onTimeo
     let size = 0;
     let overflow = false;
     let timedOut = false;
+    let aborted = false;
     let spawnError = null;
 
     const kill = () => {
@@ -77,6 +81,13 @@ function execCapture(cmd, args, { cwd, env, stdin, timeoutMs, maxOutput, onTimeo
         /* ya terminado */
       }
     };
+    const onAbort = () => {
+      aborted = true;
+      if (onTimeout) onTimeout();
+      kill();
+    };
+    if (signal?.aborted) onAbort();
+    else signal?.addEventListener('abort', onAbort, { once: true });
     const collect = (bucket) => (chunk) => {
       if (overflow) return;
       const room = maxOutput - size;
@@ -105,16 +116,18 @@ function execCapture(cmd, args, { cwd, env, stdin, timeoutMs, maxOutput, onTimeo
     child.on('error', (e) => {
       spawnError = e;
     });
-    child.on('close', (code, signal) => {
+    child.on('close', (code, exitSignal) => {
       clearTimeout(timer);
+      signal?.removeEventListener('abort', onAbort);
       const dec = new TextDecoder('utf-8');
       resolve({
         code,
-        signal,
+        signal: exitSignal,
         stdout: dec.decode(Buffer.concat(out)),
         stderr: dec.decode(Buffer.concat(err)),
         timedOut,
         overflow,
+        aborted,
         spawnError,
         durationMs: Date.now() - started,
       });
@@ -122,7 +135,7 @@ function execCapture(cmd, args, { cwd, env, stdin, timeoutMs, maxOutput, onTimeo
   });
 }
 
-async function runWithProcess(jobDir, stdin, locale, libs) {
+async function runWithProcess(jobDir, stdin, locale, libs, signal) {
   // SOLO DESARROLLO: sin aislamiento. validateConfig() impide usarlo en producción.
   const javaBin = process.env.JAVA_HOME
     ? path.join(process.env.JAVA_HOME, 'bin', process.platform === 'win32' ? 'java.exe' : 'java')
@@ -136,10 +149,11 @@ async function runWithProcess(jobDir, stdin, locale, libs) {
     stdin,
     timeoutMs: config.runTimeoutMs,
     maxOutput: config.maxOutputBytes,
+    signal,
   });
 }
 
-async function runWithDocker(jobDir, stdin, id, locale, libs) {
+async function runWithDocker(jobDir, stdin, id, locale, libs, signal) {
   const name = `aj-run-${id}`;
   const args = [
     'run', '--rm', '-i',
@@ -172,12 +186,14 @@ async function runWithDocker(jobDir, stdin, id, locale, libs) {
     timeoutMs: config.runTimeoutMs + 5_000,
     maxOutput: config.maxOutputBytes,
     onTimeout: killContainer,
+    signal,
   });
 }
 
 const COMPILE_MARK = 'error: compilation failed';
 
 function classify(res, driver) {
+  if (res.aborted) return 'cancelled';
   if (res.spawnError) return 'internal_error';
   if (res.timedOut) return 'timeout';
   if (res.overflow) return 'output_limit';
@@ -190,7 +206,7 @@ function classify(res, driver) {
   return 'runtime_error';
 }
 
-export async function runJava({ source, stdin = '', locale }) {
+export async function runJava({ source, stdin = '', locale, signal }) {
   const id = randomBytes(8).toString('hex');
   const jobDir = await fs.mkdtemp(path.join(os.tmpdir(), 'aj-job-'));
   try {
@@ -199,9 +215,12 @@ export async function runJava({ source, stdin = '', locale }) {
 
     const libs = librariesFor(source);
     const res =
-      config.driver === 'docker' ? await runWithDocker(jobDir, stdin, id, locale, libs) : await runWithProcess(jobDir, stdin, locale, libs);
+      config.driver === 'docker'
+        ? await runWithDocker(jobDir, stdin, id, locale, libs, signal)
+        : await runWithProcess(jobDir, stdin, locale, libs, signal);
     const status = classify(res, config.driver);
 
+    if (status === 'cancelled') return { status, stdout: '', stderr: '', exitCode: null, durationMs: res.durationMs };
     if (status === 'internal_error') {
       console.error(`[runner] error interno (${id}):`, res.spawnError?.message || res.stderr.slice(0, 2000));
       return { status, stdout: '', stderr: '', exitCode: null, durationMs: res.durationMs };

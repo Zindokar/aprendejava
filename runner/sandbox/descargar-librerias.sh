@@ -16,7 +16,3 @@ for pom in librerias/*.pom.xml; do
   "$MVN" -q -B -f "$pom" dependency:copy-dependencies -DincludeScope=runtime -DoutputDirectory="$destino"
   echo "$nombre: $(ls "lib/$nombre" | wc -l) jars, $(du -sh "lib/$nombre" | cut -f1)"
 done
-
-# Huella de lo descargado, para comprobar que la imagen lleva exactamente esto.
-(cd lib && find . -name '*.jar' -type f | sort | xargs sha256sum) > lib/SHA256SUMS
-echo "Listo: lib/SHA256SUMS"

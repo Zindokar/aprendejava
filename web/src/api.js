@@ -33,5 +33,6 @@ export const api = {
   logout: () => request('/api/auth/logout', { method: 'POST', body: {} }),
   devLogin: () => request('/api/auth/dev-login', { method: 'POST', body: {} }),
   progress: () => request('/api/progress'),
+  setLastVisit: (kind, slug) => request('/api/last-visit', { method: 'POST', body: { kind, slug } }),
   importProgress: (items) => request('/api/progress/import', { method: 'POST', body: { items } }),
 };

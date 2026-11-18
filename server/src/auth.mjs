@@ -10,8 +10,32 @@ const cookiePath = config.basePath || '/';
 const prefix = !config.secureCookies ? '' : cookiePath === '/' ? '__Host-' : '__Secure-';
 const SESSION_COOKIE = `${prefix}aj_sid`;
 const STATE_COOKIE = `${prefix}aj_oauth`;
+// Identificador aleatorio del navegador sin sesión. Solo sirve para atar los comprobantes de
+// progreso anónimo a este navegador (ver routes.mjs): no se guarda en la base de datos.
+const ANON_COOKIE = `${prefix}aj_anon`;
+const ANON_ID = /^[A-Za-z0-9_-]{24}$/;
 const cookieBase = { path: cookiePath, httpOnly: true, sameSite: 'lax', secure: config.secureCookies };
 const home = (query) => `${config.basePath}/?${query}`;
+
+/** Identificador anónimo de este navegador, o null si no tiene uno válido. */
+export const anonIdOf = (req) => {
+  const id = req.cookies[ANON_COOKIE];
+  return typeof id === 'string' && ANON_ID.test(id) ? id : null;
+};
+
+/**
+ * A quién pertenece el progreso de esta petición: «u:<id>» con sesión; sin ella, «a:<id>» del
+ * navegador (si no tiene identificador, se le crea uno en la respuesta).
+ */
+export function progressSubject(req, reply) {
+  if (req.user) return `u:${req.user.id}`;
+  let id = anonIdOf(req);
+  if (!id) {
+    id = randomBytes(18).toString('base64url');
+    reply.setCookie(ANON_COOKIE, id, { ...cookieBase, maxAge: 365 * 86_400 });
+  }
+  return `a:${id}`;
+}
 
 const safeEqual = (a, b) => {
   const ha = createHash('sha256').update(String(a)).digest();
@@ -34,6 +58,7 @@ export function registerAuth(app, db) {
 
   app.get('/api/me', async (req) => ({
     user: publicUser(req.user),
+    lastVisit: req.user ? db.getLastVisit(req.user.id) : null,
     githubEnabled: Boolean(config.github.clientId && config.github.clientSecret),
     devLogin: config.devLogin,
     runRequiresLogin: config.runRequiresLogin,
@@ -104,6 +129,9 @@ export function registerAuth(app, db) {
     const token = req.cookies[SESSION_COOKIE];
     if (token) db.deleteSession(token);
     reply.clearCookie(SESSION_COOKIE, cookieBase);
+    // El navegador vuelve a empezar como anónimo nuevo (ordenadores compartidos del aula): el
+    // siguiente alumno no puede volcar a su cuenta comprobantes de este.
+    reply.clearCookie(ANON_COOKIE, cookieBase);
     return { ok: true };
   });
 

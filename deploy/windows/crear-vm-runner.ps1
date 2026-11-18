@@ -45,6 +45,24 @@ if (-not $admin) { throw 'Ejecuta este script en PowerShell como administrador.'
 
 function Remove-Rule($name) { Get-NetFirewallRule -DisplayName $name -ErrorAction SilentlyContinue | Remove-NetFirewallRule }
 
+# Bloquea toda conexion iniciada desde la VM hacia el host. Con -ExceptoProxy deja solo el
+# puerto TCP 3128 (en el cortafuegos de Windows un bloqueo gana siempre a un permiso, asi que
+# la excepcion se hace bloqueando el resto de puertos, no con una regla de permitir).
+function Block-Vm([switch]$ExceptoProxy) {
+    $desc = 'La VM del runner no puede iniciar conexiones hacia el host.'
+    if (-not $ExceptoProxy) {
+        New-NetFirewallRule -DisplayName $ruleBlock -Direction Inbound -Action Block -Profile Any `
+            -RemoteAddress '10.10.10.0/24' -Description $desc | Out-Null
+        return
+    }
+    New-NetFirewallRule -DisplayName $ruleBlock -Direction Inbound -Action Block -Profile Any -Protocol TCP `
+        -LocalPort '1-3127', '3129-65535' -RemoteAddress '10.10.10.0/24' -Description $desc | Out-Null
+    foreach ($p in 'UDP', 'ICMPv4', 'ICMPv6') {
+        New-NetFirewallRule -DisplayName $ruleBlock -Direction Inbound -Action Block -Profile Any -Protocol $p `
+            -RemoteAddress '10.10.10.0/24' -Description $desc | Out-Null
+    }
+}
+
 if ($Deshacer) {
     if (Get-VM -Name $vm -ErrorAction SilentlyContinue) {
         Stop-VM -Name $vm -TurnOff -Force -ErrorAction SilentlyContinue
@@ -59,17 +77,17 @@ if ($Deshacer) {
 
 if ($AbrirProxy) {
     Remove-Rule $ruleProxy; Remove-Rule $ruleBlock
-    New-NetFirewallRule -DisplayName $ruleProxy -Direction Inbound -Action Allow -Profile Any -Protocol TCP `r
-        -LocalAddress $hostIp -LocalPort 3128 -RemoteAddress $vmIp `r
+    New-NetFirewallRule -DisplayName $ruleProxy -Direction Inbound -Action Allow -Profile Any -Protocol TCP `
+        -LocalAddress $hostIp -LocalPort 3128 -RemoteAddress $vmIp `
         -Description 'TEMPORAL: se quita con crear-vm-runner.ps1 -CerrarRed' | Out-Null
-    Write-Host 'La VM puede usar el proxy de instalacion. Al terminar: -CerrarRed.'
+    Block-Vm -ExceptoProxy
+    Write-Host 'La VM puede usar el proxy de instalacion (y nada mas del host). Al terminar: -CerrarRed.'
     return
 }
 
 if ($CerrarRed) {
     Remove-Rule $ruleProxy; Remove-Rule $ruleBlock
-    New-NetFirewallRule -DisplayName $ruleBlock -Direction Inbound -Action Block -Profile Any `
-        -RemoteAddress '10.10.10.0/24' -Description 'La VM del runner no puede iniciar conexiones hacia el host.' | Out-Null
+    Block-Vm
     Write-Host 'Red cerrada: el host bloquea toda conexion entrante desde 10.10.10.0/24.'
     $t = Test-NetConnection $vmIp -Port 4100 -WarningAction SilentlyContinue
     Write-Host "Runner (host -> ${vmIp}:4100): $(if ($t.TcpTestSucceeded) { 'responde' } else { 'NO responde' })"
@@ -98,7 +116,8 @@ Remove-Rule $ruleProxy; Remove-Rule $ruleBlock
 New-NetFirewallRule -DisplayName $ruleProxy -Direction Inbound -Action Allow -Profile Any -Protocol TCP `
     -LocalAddress $hostIp -LocalPort 3128 -RemoteAddress $vmIp `
     -Description 'TEMPORAL: se quita con crear-vm-runner.ps1 -CerrarRed' | Out-Null
-Write-Host 'Cortafuegos: la VM puede usar el proxy de instalacion (temporal).'
+Block-Vm -ExceptoProxy
+Write-Host 'Cortafuegos: la VM solo puede usar el proxy de instalacion (temporal).'
 
 # ---------- 3. discos ----------
 Remove-Item $root, $seed -Force -ErrorAction SilentlyContinue

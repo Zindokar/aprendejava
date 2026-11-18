@@ -3,7 +3,7 @@
   --font-display: 'Alfa Slab One', Georgia, serif;
   --font-body: 'Fira Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'Fira Code', ui-monospace, 'Cascadia Code', Consolas, monospace;
-  --sidebar-w: 300px;
+  --sidebar-w: 360px;
   --radius: 10px;
 
   --bg: #0a0d14;
@@ -268,7 +268,7 @@ em {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 18px 14px 14px;
+  padding: 20px 18px 16px;
   background: var(--bg-2);
   border-right: 1px solid var(--border);
   overflow-y: auto;
@@ -379,9 +379,10 @@ em {
 .module-tabs button {
   border: none;
   background: none;
-  padding: 6px 4px;
+  padding: 8px 6px;
   border-radius: 6px;
-  font-size: 12.5px;
+  font-size: 13px;
+  line-height: 1.25;
   font-weight: 500;
   color: var(--muted);
 }
@@ -800,13 +801,29 @@ a.lesson-link:hover {
   color: var(--muted-2);
 }
 .footer {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  display: grid;
+  gap: 6px;
   padding-top: 28px;
   border-top: 1px solid var(--border);
   font-size: 13px;
   color: var(--muted-2);
+}
+.footer p {
+  margin: 0;
+}
+.footer .footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.footer a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.footer a:hover {
+  color: var(--accent);
 }
 
 /* ---------- Lesson ---------- */
@@ -1507,7 +1524,7 @@ kbd {
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1180px) {
+@media (max-width: 1240px) {
   .lesson-layout {
     grid-template-columns: minmax(0, 740px);
   }
@@ -1533,7 +1550,7 @@ kbd {
   .sidebar {
     transform: translateX(-100%);
     transition: transform 0.2s;
-    width: min(88vw, 320px);
+    width: min(88vw, 360px);
   }
   .menu-open .sidebar {
     transform: none;

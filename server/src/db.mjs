@@ -32,6 +32,13 @@ export function openDb(file, sessionDays) {
       completed_at INTEGER NOT NULL,
       PRIMARY KEY (user_id, item_id)
     );
+    -- Última lección o examen abierto, para volver a ella al entrar en la web.
+    CREATE TABLE IF NOT EXISTS last_visit (
+      user_id     INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+      kind        TEXT NOT NULL CHECK (kind IN ('lesson','exam')),
+      slug        TEXT NOT NULL,
+      updated_at  INTEGER NOT NULL
+    );
   `);
 
   // Todas las consultas son sentencias preparadas con parámetros (sin concatenar SQL).
@@ -50,9 +57,17 @@ export function openDb(file, sessionDays) {
       INSERT INTO progress (user_id, item_id, kind, score, completed_at) VALUES (?, ?, ?, ?, ?)
       ON CONFLICT(user_id, item_id) DO UPDATE SET score = MAX(COALESCE(score, 0), COALESCE(excluded.score, 0))`),
     getProgress: db.prepare('SELECT item_id, kind, score, completed_at FROM progress WHERE user_id = ?'),
+    setLastVisit: db.prepare(`
+      INSERT INTO last_visit (user_id, kind, slug, updated_at) VALUES (?, ?, ?, ?)
+      ON CONFLICT(user_id) DO UPDATE SET kind = excluded.kind, slug = excluded.slug, updated_at = excluded.updated_at`),
+    getLastVisit: db.prepare('SELECT kind, slug FROM last_visit WHERE user_id = ?'),
   };
 
+  // Las sesiones caducadas ya no valen (sessionUser mira expires_at); se borran al arrancar y
+  // cada 6 horas para que la tabla no crezca sin fin con el servidor meses encendido.
   q.purgeSessions.run(Date.now());
+  const purgeTimer = setInterval(() => q.purgeSessions.run(Date.now()), 6 * 3_600_000);
+  purgeTimer.unref();
 
   return {
     upsertUser({ githubId, login, name, avatarUrl }) {
@@ -80,6 +95,16 @@ export function openDb(file, sessionDays) {
       }
       return items;
     },
-    close: () => db.close(),
+    setLastVisit(userId, kind, slug) {
+      q.setLastVisit.run(userId, kind, slug, Date.now());
+    },
+    getLastVisit(userId) {
+      const r = q.getLastVisit.get(userId);
+      return r ? { kind: r.kind, slug: r.slug } : null;
+    },
+    close: () => {
+      clearInterval(purgeTimer);
+      db.close();
+    },
   };
 }

@@ -1,24 +1,51 @@
 import http from 'node:http';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { config, validateConfig } from './config.mjs';
 import { runJava } from './run.mjs';
 
 validateConfig();
 
+// Con un runtime configurado (runsc), Docker tiene que conocerlo: si no, mejor no arrancar
+// que descubrirlo en la primera ejecución de un alumno.
+if (config.driver === 'docker' && config.runtime) {
+  try {
+    const { stdout } = await promisify(execFile)('docker', ['info', '--format', '{{json .Runtimes}}'], { windowsHide: true, timeout: 30_000 });
+    if (!Object.hasOwn(JSON.parse(stdout), config.runtime)) throw new Error(`Docker no tiene el runtime "${config.runtime}"`);
+  } catch (e) {
+    console.error(`[runner] No se puede usar SANDBOX_RUNTIME=${config.runtime}: ${e.message}`);
+    process.exit(1);
+  }
+}
+
 const sha = (s) => createHash('sha256').update(s).digest();
 const expectedAuth = sha(`Bearer ${config.token}`);
 const authorized = (req) => timingSafeEqual(sha(req.headers.authorization ?? ''), expectedAuth);
 
-// Semáforo: como mucho N ejecuciones simultáneas y una cola acotada.
+// Semáforo: como mucho N ejecuciones simultáneas y una cola acotada. Quien cuelga mientras
+// espera sale de la cola (devuelve false sin ocupar hueco).
 let active = 0;
 const waiting = [];
-function acquire() {
+function acquire(signal) {
   if (active < config.maxConcurrent) {
     active++;
     return Promise.resolve(true);
   }
   if (waiting.length >= config.maxQueued) return Promise.resolve(false);
-  return new Promise((resolve) => waiting.push(resolve));
+  return new Promise((resolve) => {
+    const entry = (ok) => {
+      signal.removeEventListener('abort', leave);
+      resolve(ok);
+    };
+    const leave = () => {
+      const i = waiting.indexOf(entry);
+      if (i >= 0) waiting.splice(i, 1);
+      resolve(false);
+    };
+    signal.addEventListener('abort', leave, { once: true });
+    waiting.push(entry);
+  });
 }
 function release() {
   const next = waiting.shift();
@@ -67,9 +94,20 @@ const server = http.createServer(async (req, res) => {
     }
     if (source.includes('\0')) return send(res, 400, { error: 'invalid body' });
 
-    if (!(await acquire())) return send(res, 503, { error: 'busy' });
+    // Si el servidor web cuelga (el alumno cerró la página, venció su espera...), se saca de la
+    // cola o se mata el contenedor: no se gasta un hueco en un resultado que nadie va a leer.
+    const gone = new AbortController();
+    res.on('close', () => {
+      if (!res.writableEnded) gone.abort();
+    });
+    if (!(await acquire(gone.signal))) {
+      if (!gone.signal.aborted) send(res, 503, { error: 'busy' });
+      return;
+    }
     try {
-      send(res, 200, await runJava({ source, stdin, locale: typeof locale === 'string' ? locale : undefined }));
+      if (gone.signal.aborted) return;
+      const out = await runJava({ source, stdin, locale: typeof locale === 'string' ? locale : undefined, signal: gone.signal });
+      if (!gone.signal.aborted) send(res, 200, out);
     } finally {
       release();
     }

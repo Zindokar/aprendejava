@@ -4,10 +4,10 @@
 import crypto from 'node:crypto';
 
 // Si cambias el tema, sube la versión: cambia el hash de todos los diagramas y se redibujan.
-export const THEME_VERSION = 3;
+const THEME_VERSION = 3;
 
 // Colores de la web (web/src/styles.css). Fondo transparente: el panel lo pone la página.
-export const THEME = `!pragma layout smetana
+const THEME = `!pragma layout smetana
 skinparam backgroundColor transparent
 skinparam shadowing false
 skinparam roundCorner 8
@@ -109,7 +109,7 @@ activityDiagram {
 </style>`;
 
 /** Texto del diagrama tal como se escribe en la lección (sin @startuml/@enduml). */
-export function normalizeDiagram(src) {
+function normalizeDiagram(src) {
   return src
     .replace(/\r\n/g, '\n')
     .replace(/^\s*@startuml[^\n]*\n/, '')

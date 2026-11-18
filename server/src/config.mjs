@@ -9,6 +9,10 @@ try {
 }
 
 const production = process.env.NODE_ENV === 'production';
+const int = (name, def) => {
+  const v = Number.parseInt(process.env[name] ?? '', 10);
+  return Number.isFinite(v) && v > 0 ? v : def;
+};
 const publicUrl = (process.env.PUBLIC_URL || 'http://localhost:3000').replace(/\/+$/, '');
 const publicOrigin = new URL(publicUrl).origin;
 // Ruta bajo la que se publica el sitio: '' en la raíz de un dominio, '/aprendejava' en
@@ -41,6 +45,13 @@ export const config = {
   runRequiresLogin: process.env.RUN_REQUIRES_LOGIN === '1',
   runnerUrl: (process.env.RUNNER_URL || 'http://127.0.0.1:4100').replace(/\/+$/, ''),
   runnerToken: process.env.RUNNER_TOKEN || '',
+  // Reparto del runner (ver server/src/cola.mjs). Huecos: los mismos que MAX_CONCURRENT_RUNS del
+  // runner. Por alumno con sesión y por IP sin sesión: ejecuciones en marcha + en espera.
+  // A una IP sin sesión se le deja más porque un aula entera suele salir por la misma IP.
+  runSlots: int('MAX_CONCURRENT_RUNS', 2),
+  runMaxQueued: int('RUN_MAX_QUEUED', 60),
+  runMaxPerUser: int('RUN_MAX_PER_USER', 2),
+  runMaxPerIp: int('RUN_MAX_PER_IP', 10),
   sessionDays: 30,
 };
 

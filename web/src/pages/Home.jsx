@@ -161,7 +161,23 @@ export default function Home() {
       ) : null}
 
       <footer className="footer">
-        <Moka size={22} /> {t('footer')}
+        <p className="footer-brand">
+          <Moka size={22} /> {t('footer')}
+        </p>
+        <p>{t('footerAi')}</p>
+        <p>
+          {t('footerDesign')
+            .split(/(\{sql\}|\{rust\})/)
+            .map((part) =>
+              part === '{sql}' ? (
+                <a key="sql" href="https://aprendesql.dev" target="_blank" rel="noopener noreferrer">aprendesql.dev</a>
+              ) : part === '{rust}' ? (
+                <a key="rust" href="https://aprenderust.dev" target="_blank" rel="noopener noreferrer">aprenderust.dev</a>
+              ) : (
+                part
+              ),
+            )}
+        </p>
       </footer>
     </div>
   );

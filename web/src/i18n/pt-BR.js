@@ -89,6 +89,8 @@ export default {
   comingSoon: 'em breve',
   nExercises: '{n} exercícios',
   footer: 'Aprenda Java · material didático para o 1º ano de DAM',
+  footerAi: 'Feito com a ajuda de inteligência artificial por Alejandro L. · Professor de Informática',
+  footerDesign: 'Design inspirado em {sql} e {rust}, do Midudev',
 
   lessonOf: 'Lição {i} de {n}',
   minRead: '{n} min de leitura',

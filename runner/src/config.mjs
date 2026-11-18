@@ -51,6 +51,11 @@ export function validateConfig() {
   if (!/^[\w./:@-]+$/.test(config.image)) throw new Error('SANDBOX_IMAGE no válido.');
   if (config.runtime && !/^[\w.-]+$/.test(config.runtime)) throw new Error('SANDBOX_RUNTIME no válido.');
   if (!/^\d+(\.\d+)?$/.test(config.cpus)) throw new Error('SANDBOX_CPUS no válido.');
+  // En producción el aislamiento del kernel (gVisor) es obligatorio: con runc a secas, el código
+  // del alumno compartiría el núcleo de la VM. La existencia del runtime se comprueba al arrancar.
+  if (config.production && config.driver === 'docker' && config.runtime !== 'runsc') {
+    throw new Error('En producción SANDBOX_RUNTIME debe ser "runsc" (gVisor).');
+  }
   if (config.driver === 'process') {
     // El driver "process" ejecuta código arbitrario con los permisos de este proceso.
     if (config.production) {

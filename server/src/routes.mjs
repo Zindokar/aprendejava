@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { config } from './config.mjs';
-import { checkCode, runCode } from './checker.mjs';
+import { anonIdOf, progressSubject } from './auth.mjs';
+import { checkCode, runCode, runnerClient } from './checker.mjs';
 import { LOCALES, langOf, msg } from './i18n.mjs';
 
 const SOURCE = { type: 'string', minLength: 1, maxLength: 64 * 1024 };
@@ -12,14 +13,15 @@ const SLUG_PARAM = {
 const runLimit = { rateLimit: { max: 30, timeWindow: '1 minute' } };
 
 /**
- * Comprobante de progreso: prueba que ESTE servidor verificó el ejercicio. Permite
- * guardar progreso anónimo en el navegador y volcarlo a la cuenta al iniciar sesión
- * sin fiarse de lo que diga el cliente.
+ * Comprobante de progreso: prueba que ESTE servidor verificó el ejercicio, y para QUIÉN: el
+ * alumno con sesión («u:<id>») o el navegador anónimo («a:<id>», cookie aj_anon). Permite
+ * guardar progreso anónimo en el navegador y volcarlo a la cuenta al iniciar sesión sin fiarse
+ * de lo que diga el cliente; un comprobante copiado de otro alumno no vale.
  */
-const sign = (itemId, score) =>
-  createHmac('sha256', config.appSecret).update(`v1|${itemId}|${score ?? ''}`).digest('base64url');
-const validToken = (itemId, score, token) => {
-  const a = Buffer.from(sign(itemId, score));
+const sign = (subject, itemId, score) =>
+  createHmac('sha256', config.appSecret).update(`v2|${subject}|${itemId}|${score ?? ''}`).digest('base64url');
+const validToken = (subject, itemId, score, token) => {
+  const a = Buffer.from(sign(subject, itemId, score));
   const b = Buffer.from(String(token));
   return a.length === b.length && timingSafeEqual(a, b);
 };
@@ -30,9 +32,9 @@ export function registerRoutes(app, db, content) {
       return reply.code(401).send({ error: msg(langOf(req), 'loginToRun') });
     }
   };
-  const complete = (req, itemId, kind, score = null) => {
+  const complete = (req, reply, itemId, kind, score = null) => {
     if (req.user) db.recordProgress(req.user.id, itemId, kind, score);
-    return sign(itemId, score);
+    return sign(progressSubject(req, reply), itemId, score);
   };
 
   // Todas las rutas de contenido admiten ?lang=es|en|pt-BR (por defecto, el idioma base).
@@ -60,7 +62,7 @@ export function registerRoutes(app, db, content) {
         },
       },
     },
-    async (req) => runCode(req.body.source, req.body.stdin ?? '', { lang: langOf(req) }),
+    async (req, reply) => runCode(req.body.source, req.body.stdin ?? '', { lang: langOf(req), client: runnerClient(req, reply) }),
   );
 
   app.post(
@@ -90,9 +92,13 @@ export function registerRoutes(app, db, content) {
       } else {
         if (typeof req.body.source !== 'string') return reply.code(400).send({ error: msg(lang, 'missingCode') });
         // Los tests se ejecutan con la configuración regional del idioma en que están escritos.
-        result = await checkCode(ex, req.body.source, { lang, locale: LOCALES[tree.exerciseLang.get(ex.id)] });
+        result = await checkCode(ex, req.body.source, {
+          lang,
+          locale: LOCALES[tree.exerciseLang.get(ex.id)],
+          client: runnerClient(req, reply),
+        });
       }
-      if (result.passed) result.token = complete(req, ex.id, 'exercise');
+      if (result.passed) result.token = complete(req, reply, ex.id, 'exercise');
       return result;
     },
   );
@@ -135,6 +141,7 @@ export function registerRoutes(app, db, content) {
         explanation: qz.explanation ?? null,
       }));
       const problems = [];
+      const client = runnerClient(req, reply);
       for (const p of exam.problems) {
         const src = code[p.id];
         if (typeof src !== 'string' || !src.trim()) {
@@ -142,7 +149,7 @@ export function registerRoutes(app, db, content) {
           continue;
         }
         // En el examen no se revela la salida esperada de los tests.
-        const r = await checkCode(p, src, { reveal: false, lang, locale: LOCALES[exam.lang] });
+        const r = await checkCode(p, src, { reveal: false, lang, locale: LOCALES[exam.lang], client });
         problems.push({ id: p.id, passed: r.passed, kind: r.kind, messages: r.messages, stderr: r.stderr, results: r.results });
       }
 
@@ -154,7 +161,7 @@ export function registerRoutes(app, db, content) {
       const grade = Math.round((quizScore + codeScore) * 10) / 10;
       const passed = grade >= (exam.passScore ?? 5);
       const score = Math.round(grade * 10);
-      return { grade, passed, questions, problems, token: passed ? complete(req, exam.itemId, 'exam', score) : null, score };
+      return { grade, passed, questions, problems, token: passed ? complete(req, reply, exam.itemId, 'exam', score) : null, score };
     },
   );
 
@@ -162,6 +169,30 @@ export function registerRoutes(app, db, content) {
     if (!req.user) return reply.code(401).send({ error: msg(langOf(req), 'noSession') });
     return { items: db.getProgress(req.user.id) };
   });
+
+  // Recuerda la última lección o examen abierto (solo con sesión) para volver a ella al entrar.
+  app.post(
+    '/api/last-visit',
+    {
+      config: { rateLimit: { max: 60, timeWindow: '1 minute' } },
+      schema: {
+        body: {
+          type: 'object',
+          required: ['kind', 'slug'],
+          additionalProperties: false,
+          properties: { kind: { type: 'string', enum: ['lesson', 'exam'] }, slug: SLUG_PARAM.properties.slug },
+        },
+      },
+    },
+    async (req, reply) => {
+      if (!req.user) return reply.code(401).send({ error: msg(langOf(req), 'noSession') });
+      const { kind, slug } = req.body;
+      const known = kind === 'exam' ? content.base.exams.has(slug) : content.base.lessons.has(slug);
+      if (!known) return reply.code(404).send({ error: msg(langOf(req), kind === 'exam' ? 'examNotFound' : 'lessonNotFound') });
+      db.setLastVisit(req.user.id, kind, slug);
+      return { ok: true };
+    },
+  );
 
   // Vuelca a la cuenta el progreso anónimo guardado en el navegador (solo comprobantes válidos).
   app.post(
@@ -194,10 +225,13 @@ export function registerRoutes(app, db, content) {
     },
     async (req, reply) => {
       if (!req.user) return reply.code(401).send({ error: msg(langOf(req), 'noSession') });
+      // Solo se aceptan comprobantes de este navegador (obtenidos sin sesión) o de esta cuenta.
+      const anonId = anonIdOf(req);
+      const subjects = [`u:${req.user.id}`, ...(anonId ? [`a:${anonId}`] : [])];
       let imported = 0;
       for (const it of req.body.items) {
         const score = it.score ?? null;
-        if (!validToken(it.id, score, it.token)) continue;
+        if (!subjects.some((s) => validToken(s, it.id, score, it.token))) continue;
         const kind = it.id.startsWith('exam-') ? 'exam' : 'exercise';
         const known = kind === 'exam' ? [...content.base.exams.values()].some((e) => e.itemId === it.id) : content.base.exercises.has(it.id);
         if (!known) continue;

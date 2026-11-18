@@ -89,6 +89,8 @@ export default {
   comingSoon: 'coming soon',
   nExercises: '{n} exercises',
   footer: 'Learn Java · teaching material for the first year of DAM',
+  footerAi: 'Made with the help of artificial intelligence by Alejandro L. · Computer Science Teacher',
+  footerDesign: 'Design inspired by {sql} and {rust}, by Midudev',
 
   lessonOf: 'Lesson {i} of {n}',
   minRead: '{n} min read',

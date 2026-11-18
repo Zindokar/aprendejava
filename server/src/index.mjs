@@ -15,7 +15,14 @@ import { langOf, msg } from './i18n.mjs';
 validateConfig();
 
 const app = Fastify({
-  logger: { level: config.production ? 'info' : 'warn' },
+  logger: {
+    level: config.production ? 'info' : 'warn',
+    // En el registro, solo método y ruta: sin la query (la vuelta de GitHub trae ?code=&state=)
+    // ni la IP ni el puerto del alumno (datos personales que no hacen falta para nada).
+    serializers: {
+      req: (req) => ({ method: req.method, url: String(req.url ?? '').split('?')[0] }),
+    },
+  },
   bodyLimit: 256 * 1024,
   trustProxy: config.trustProxy,
 });

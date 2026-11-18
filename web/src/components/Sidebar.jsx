@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useApp } from '../store.jsx';
 import { BASE } from '../api.js';
@@ -58,11 +58,16 @@ export default function Sidebar({ onNavigate }) {
   const [query, setQuery] = useState('');
   const [moduleId, setModuleId] = useState(null);
 
+  // Al cambiar de página se olvida la pestaña elegida a mano: vuelve a mandar la de la lección
+  // abierta o, en la portada y el playground, la primera (Programación).
+  useEffect(() => setModuleId(null), [location.pathname]);
+
   // Módulo activo: el elegido a mano o, si no, el de la lección abierta.
   const activeModule = useMemo(() => {
     if (!course) return null;
+    // En la portada no hay slug: no debe coincidir con las lecciones sin slug de las unidades en borrador.
     const slug = location.pathname.split('/')[2];
-    const fromRoute = course.modules.find((m) => m.units.some((u) => u.lessons.some((l) => l.slug === slug) || u.exam?.slug === slug));
+    const fromRoute = slug && course.modules.find((m) => m.units.some((u) => u.lessons.some((l) => l.slug === slug) || u.exam?.slug === slug));
     return course.modules.find((m) => m.id === moduleId) ?? fromRoute ?? course.modules[0];
   }, [course, moduleId, location.pathname]);
 

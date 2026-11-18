@@ -61,10 +61,11 @@ Si el Windows Server es a su vez una VM sin virtualización anidada, el runner s
 | Límites de recursos | memoria 320 MB sin swap, 1 CPU, 64 procesos/hilos, ficheros ≤ 8 MB, heap de la JVM 128 MB | `run.mjs` |
 | Tiempo | 10 s de reloj más 5 s de margen para arrancar el contenedor; después `docker kill` | `run.mjs` |
 | Salida | máximo 64 KB; al superarlo se mata el proceso | `run.mjs` |
-| Kernel aislado | runtime gVisor (`SANDBOX_RUNTIME=runsc`) | configuración |
+| Kernel aislado | runtime gVisor (`SANDBOX_RUNTIME=runsc`); obligatorio con `NODE_ENV=production` y comprobado al arrancar | `runner/src/config.mjs`, `runner/src/index.mjs` |
 | Hipervisor | la VM del runner solo ve un vSwitch interno | Hyper-V |
 | Sin inyección de comandos | nunca se usa shell; el fichero se llama siempre `Main.java` (modo *source launcher*), así que nada del alumno llega a una ruta o a un argumento | `run.mjs` |
-| Cola acotada | N ejecuciones simultáneas y M en espera; el resto recibe 503 | `runner/src/index.mjs` |
+| Cola acotada | N ejecuciones simultáneas y M en espera; el resto recibe 503. Si el servidor web cuelga, la ejecución sale de la cola o se mata el contenedor (detrás de Apache, el cierre de la página no llega a Node: ver DESPLIEGUE-ALEPROFE.md) | `runner/src/index.mjs` |
+| Reparto justo | El servidor web reparte los huecos por turnos entre alumnos/IPs, con un máximo por cliente | `server/src/cola.mjs` |
 | Límite de peticiones | 30 ejecuciones/min por IP; 6 exámenes cada 5 min | `server/src/routes.mjs` |
 | Configuración regional | la JVM arranca con la del idioma del curso (es-ES, en-US o pt-BR), elegida de una lista cerrada: lo que envía el cliente nunca llega a la línea de comandos | `run.mjs` |
 | Validación de entrada | esquemas JSON, tamaño máximo de código (64 KB) y de entrada (16 KB) | `routes.mjs` |
@@ -137,7 +138,7 @@ Se lanzan con `node scripts/probar-sandbox.mjs http://10.10.10.2:4100` (directam
 
 - Latencia medida: unos 2 s por ejecución con gVisor (el diseño estimaba 0,5 s). Si resulta lenta en clase, estudiar cómo reducirla sin quitar capas de aislamiento.
 - Actualizar con regularidad Windows, la VM, Docker, gVisor, la imagen del JDK y las dependencias (`npm audit`).
-- Hecho (2026-11-16): el directorio de trabajo es un `/tmp` temporal (16 MB, `noexec`, nuevo en cada ejecución) y la imagen incluye, de solo lectura en `/opt/aj/lib`, H2 2.5.252, JUnit 5 (consola 1.14.4) e Hibernate 7.4.14 (JPA 3.2), siempre con `--network none`. El runner solo las pone en el *classpath* si el código las menciona (`org.junit`, `java.sql`/`org.h2`, `jakarta.persistence`/`org.hibernate`), porque cada librería alarga el arranque. Se descargan con versiones fijas y su SHA-256 queda en `lib/SHA256SUMS` (`runner/sandbox/descargar-librerias.sh`). Las pruebas de §5 se repitieron con la imagen nueva: todas superadas.
+- Hecho (2026-11-16): el directorio de trabajo es un `/tmp` temporal (16 MB, `noexec`, nuevo en cada ejecución) y la imagen incluye, de solo lectura en `/opt/aj/lib`, H2 2.5.252, JUnit 5 (consola 1.14.4) e Hibernate 7.4.14 (JPA 3.2), siempre con `--network none`. El runner solo las pone en el *classpath* si el código las menciona (`org.junit`, `java.sql`/`org.h2`, `jakarta.persistence`/`org.hibernate`), porque cada librería alarga el arranque. Se descargan con versiones fijas (`runner/sandbox/descargar-librerias.sh`). Las pruebas de §5 se repitieron con la imagen nueva: todas superadas.
 - Si el sitio se usa con muchos grupos a la vez, activar `RUN_REQUIRES_LOGIN=1` para limitar por cuenta y no solo por IP (toda el aula suele salir por la misma IP pública).
 - Una revisión de seguridad externa antes de exponerlo fuera de la red del centro es muy recomendable.
 
