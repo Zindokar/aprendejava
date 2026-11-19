@@ -83,6 +83,7 @@ export default {
   startFirst: 'Comenzar primera lección',
   continueWhere: 'Continuar donde lo dejaste',
   seeSyllabus: 'Ver el temario ↓',
+  alsoPython: 'También puedes aprender **Python** aquí',
   howEyebrow: 'Cómo funciona',
   howTitle: 'Lee, practica y demuestra lo que sabes',
   how1Title: 'Lee la lección',

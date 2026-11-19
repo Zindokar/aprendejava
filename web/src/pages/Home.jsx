@@ -122,6 +122,11 @@ export default function Home() {
             &gt;_ Playground
           </Link>
         </div>
+        <a className="promo" href="https://aleprofe.es/aprendepython/">
+          <span className="promo-tag">Python</span>
+          <span>{rich('alsoPython')}</span>
+          <span aria-hidden="true">→</span>
+        </a>
         <a className="scroll-hint" href="#temario">
           {t('seeSyllabus')}
         </a>
