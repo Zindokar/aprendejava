@@ -75,7 +75,6 @@ export default {
   startFirst: 'Start the first lesson',
   continueWhere: 'Continue where you left off',
   seeSyllabus: 'See the syllabus ↓',
-  alsoPython: 'You can also learn **Python** here',
   howEyebrow: 'How it works',
   howTitle: 'Read, practise and show what you know',
   how1Title: 'Read the lesson',
@@ -142,4 +141,13 @@ public class Main {
     }
 }
 `,
+
+  // Otros cursos de aleprofe.es (portada)
+  coursesTitle: 'More free courses at aleprofe.es',
+  course_python_title: 'Aprende Python',
+  course_python_text: 'A full Python course (in Spanish): syntax, objects, files, databases and data analysis with pandas.',
+  course_git_title: 'Aprende Git',
+  course_git_text: 'Git and GitHub from scratch (in Spanish): commits, branches, push, forks and pull requests, with a terminal to practise in every lesson.',
+  courseGo: 'Go to the course',
+  courseNew: 'New',
 };

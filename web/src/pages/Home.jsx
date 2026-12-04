@@ -4,6 +4,7 @@ import { useApp } from '../store.jsx';
 import { highlightJava } from '../components/Markdown.jsx';
 import { Moka } from '../components/Icons.jsx';
 import { rich, t, unitLabel } from '../i18n/index.jsx';
+import OtherCourses from '../components/OtherCourses.jsx';
 
 const HERO_CODE = `public class Main {
     public static void main(String[] args) {
@@ -80,26 +81,6 @@ export default function Home() {
   return (
     <div className="home">
       <section className="hero">
-        <div className="hero-window">
-          <div className="window-bar">
-            <i /> <i /> <i />
-            <span>Main.java</span>
-          </div>
-          <pre>
-            <code>{highlightJava(HERO_CODE)}</code>
-          </pre>
-          <div className="window-term">
-            <div>
-              <span className="prompt">$</span> javac Main.java
-            </div>
-            <div>
-              <span className="prompt">$</span> java Main
-            </div>
-            <div className="term-out">{t('heroString')}Java</div>
-          </div>
-          <Moka size={56} className="hero-moka" />
-        </div>
-
         <h1>
           {t('heroLine1')} <em>Java</em>
           <br />
@@ -112,6 +93,31 @@ export default function Home() {
           <li>{t('chipExercises', { n: exerciseCount })}</li>
           <li>Java 21</li>
         </ul>
+
+        {/* Ejemplo de código a la izquierda y los otros cursos a la derecha */}
+        <div className="hero-row">
+          <div className="hero-window">
+            <div className="window-bar">
+              <i /> <i /> <i />
+              <span>Main.java</span>
+            </div>
+            <pre>
+              <code>{highlightJava(HERO_CODE)}</code>
+            </pre>
+            <div className="window-term">
+              <div>
+                <span className="prompt">$</span> javac Main.java
+              </div>
+              <div>
+                <span className="prompt">$</span> java Main
+              </div>
+              <div className="term-out">{t('heroString')}Java</div>
+            </div>
+            <Moka size={56} className="hero-moka" />
+          </div>
+          <OtherCourses current="java" />
+        </div>
+
         <div className="hero-actions">
           {next ? (
             <Link className="btn btn-primary btn-lg" to={`/leccion/${next.slug}`}>
@@ -122,11 +128,6 @@ export default function Home() {
             &gt;_ Playground
           </Link>
         </div>
-        <a className="promo" href="https://aleprofe.es/aprendepython/">
-          <span className="promo-tag">Python</span>
-          <span>{rich('alsoPython')}</span>
-          <span aria-hidden="true">→</span>
-        </a>
         <a className="scroll-hint" href="#temario">
           {t('seeSyllabus')}
         </a>

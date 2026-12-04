@@ -658,33 +658,6 @@ a.lesson-link:hover {
   justify-content: center;
   gap: 12px;
 }
-.promo {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  max-width: 100%;
-  padding: 8px 16px 8px 8px;
-  border: 1px solid var(--blue);
-  border-radius: 999px;
-  background: var(--blue-soft);
-  color: var(--text);
-  font-size: 14.5px;
-  text-decoration: none;
-  transition: transform 0.15s ease, background 0.15s ease;
-}
-.promo:hover {
-  transform: translateY(-1px);
-  background: rgba(115, 161, 251, 0.2);
-}
-.promo-tag {
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: var(--blue);
-  color: var(--bg);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-}
 .scroll-hint {
   font-family: var(--font-mono);
   font-size: 12.5px;
@@ -1688,4 +1661,154 @@ kbd {
   color: var(--code-fg);
   background: var(--code-bg);
   border-top: 1px solid var(--border);
+}
+
+/* ---------- Otros cursos de aleprofe.es (portada, bajo los botones) ---------- */
+.courses {
+  width: min(100%, 780px);
+  margin-top: 6px;
+  padding: 18px;
+  border: 1px solid var(--border-2);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(240, 81, 51, 0.07), rgba(55, 118, 171, 0.07) 50%, rgba(248, 152, 32, 0.07));
+  text-align: left;
+}
+.courses-title {
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text);
+  text-align: center;
+}
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+}
+.course-card {
+  --c: #888;
+  --c-soft: rgba(136, 136, 136, 0.12);
+  --c-ink: #fff;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, var(--c) 45%, var(--border));
+  border-top: 4px solid var(--c);
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--c-soft), var(--panel) 70%);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: 0 14px 30px -22px var(--c);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.course-card:hover,
+.course-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--c);
+  box-shadow: 0 18px 36px -20px var(--c);
+}
+.course-card.is-java {
+  --c: #f89820;
+  --c-soft: rgba(248, 152, 32, 0.14);
+  --c-ink: #1f1300;
+}
+.course-card.is-python {
+  --c: #ffd43b;
+  --c-soft: rgba(55, 118, 171, 0.22);
+  --c-ink: #13263b;
+}
+.course-card.is-git {
+  --c: #f05133;
+  --c-soft: rgba(240, 81, 51, 0.15);
+  --c-ink: #fff;
+}
+.course-badge {
+  display: block;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  box-shadow: 0 0 0 2px var(--c), 0 8px 18px -10px var(--c);
+}
+.course-body {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.course-body strong {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 1.15;
+}
+.course-new {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--c);
+  color: var(--c-ink);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.course-text {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.course-go {
+  margin-top: 4px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--c);
+}
+.course-card.is-python .course-go {
+  color: #ffd43b;
+}
+@media (prefers-reduced-motion: reduce) {
+  .course-card {
+    transition: none;
+  }
+}
+
+/* ---------- Portada: terminal de ejemplo (izquierda) y otros cursos (derecha) ---------- */
+.hero {
+  container: hero / inline-size;
+}
+.hero-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  margin-top: 34px;
+}
+.hero-row .hero-window {
+  width: 100%;
+  margin-top: 0;
+}
+.hero-row .courses {
+  width: 100%;
+  margin-top: 0;
+}
+.hero-row .courses-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+@container hero (max-width: 760px) {
+  .hero-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .hero-row .courses-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
 }

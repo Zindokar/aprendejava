@@ -83,7 +83,6 @@ export default {
   startFirst: 'Comenzar primera lección',
   continueWhere: 'Continuar donde lo dejaste',
   seeSyllabus: 'Ver el temario ↓',
-  alsoPython: 'También puedes aprender **Python** aquí',
   howEyebrow: 'Cómo funciona',
   howTitle: 'Lee, practica y demuestra lo que sabes',
   how1Title: 'Lee la lección',
@@ -153,4 +152,15 @@ public class Main {
     }
 }
 `,
+
+  // Otros cursos de aleprofe.es (portada)
+  coursesTitle: 'Más cursos gratuitos en aleprofe.es',
+  course_java_title: 'Aprende Java',
+  course_java_text: 'Programación y Entornos de Desarrollo de 1.º de DAM: lecciones, ejercicios que se compilan de verdad y exámenes.',
+  course_python_title: 'Aprende Python',
+  course_python_text: 'El curso de especialización en Python: sintaxis, objetos, ficheros, bases de datos y análisis de datos con pandas.',
+  course_git_title: 'Aprende Git',
+  course_git_text: 'Git y GitHub desde cero: commits, ramas, push, forks y pull requests, con una terminal para practicar en cada lección.',
+  courseGo: 'Ir al curso',
+  courseNew: 'Nuevo',
 };
