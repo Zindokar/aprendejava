@@ -35,7 +35,6 @@ Thumbs.db
 *.md
 !/README.md
 !/docs/PLAYGROUND-SEGURIDAD.md
-!/docs/DESPLIEGUE-ALEPROFE.md
 !/docs/CONTENIDO.md
 !/content/*/lessons/*.md
 web/dist-next/

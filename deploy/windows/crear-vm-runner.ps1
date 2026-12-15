@@ -6,7 +6,7 @@
 #                     (arranca antes el proxy; al acabar, -CerrarRed otra vez)
 #   ... -Deshacer     borra la VM, sus discos, el conmutador y las reglas del cortafuegos
 #
-# PowerShell COMO ADMINISTRADOR. Ver docs/PLAYGROUND-SEGURIDAD.md y docs/DESPLIEGUE-ALEPROFE.md.
+# PowerShell COMO ADMINISTRADOR. Ver docs/PLAYGROUND-SEGURIDAD.md.
 #
 # Sin parametros:
 #  1. Conmutador virtual INTERNO "aj-runner": host 10.10.10.1, VM 10.10.10.2. La VM no tiene

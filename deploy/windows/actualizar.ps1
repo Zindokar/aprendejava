@@ -10,7 +10,7 @@
 #     Si no carga, vuelve al commit anterior y NO reinicia: la web sigue como estaba.
 #  4. Si han cambiado las dependencias: npm install. Si ha cambiado web\: npm run build.
 #  5. Reinicia la tarea "AprendeJava - servidor" y comprueba la web.
-# El codigo del runner (runner\) va en la VM y se actualiza aparte (docs\DESPLIEGUE-ALEPROFE.md).
+# El codigo del runner (runner\) va en la VM y se actualiza aparte (notas de despliegue locales).
 #
 # (Solo ASCII a proposito: PowerShell 5.1 lee los .ps1 sin BOM como ANSI.)
 
@@ -109,4 +109,4 @@ foreach ($i in 1..15) {
 }
 if ($ok) { Write-Host "BIEN: actualizado a $($new.Substring(0,7)) y la web responde." -ForegroundColor Green }
 else { Write-Warning 'La web NO responde. Mira data\server.log.'; Get-Content (Join-Path $root 'data\server.log') -Tail 20 }
-if ($runner) { Write-Warning 'Ha cambiado runner\: el de la VM se actualiza aparte (docs\DESPLIEGUE-ALEPROFE.md, "Actualizar el codigo del runner").' }
+if ($runner) { Write-Warning 'Ha cambiado runner\: el de la VM se actualiza aparte (notas de despliegue locales, "Actualizar el codigo del runner").' }

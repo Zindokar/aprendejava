@@ -2,7 +2,7 @@
 
 Ejecutar código que escribe cualquier visitante es, literalmente, ofrecer **ejecución remota de código como servicio**. Este documento explica cómo está diseñado el playground para que eso no comprometa el servidor, y cómo desplegarlo en Windows Server.
 
-> **Estado (2026-11-14):** el driver de producción (`docker`) está desplegado con gVisor en una VM de Hyper-V y ha superado la lista de pruebas del final (`node scripts/probar-sandbox.mjs`). El montaje concreto de este servidor —que usa Apache en lugar de IIS, Debian en lugar de Ubuntu y un proxy con lista blanca en lugar de conectar la VM a Internet— está en [DESPLIEGUE-ALEPROFE.md](DESPLIEGUE-ALEPROFE.md). En local se sigue usando el driver `process`, que no aísla nada y se niega a arrancar en producción.
+> **Estado (2026-11-14):** el driver de producción (`docker`) está desplegado con gVisor en una VM de Hyper-V y ha superado la lista de pruebas del final (`node scripts/probar-sandbox.mjs`). El montaje concreto de este servidor —que usa Apache en lugar de IIS, Debian en lugar de Ubuntu y un proxy con lista blanca en lugar de conectar la VM a Internet— se documenta aparte, fuera del repositorio. En local se sigue usando el driver `process`, que no aísla nada y se niega a arrancar en producción.
 
 ## 1. Modelo de amenazas
 
@@ -64,7 +64,7 @@ Si el Windows Server es a su vez una VM sin virtualización anidada, el runner s
 | Kernel aislado | runtime gVisor (`SANDBOX_RUNTIME=runsc`); obligatorio con `NODE_ENV=production` y comprobado al arrancar | `runner/src/config.mjs`, `runner/src/index.mjs` |
 | Hipervisor | la VM del runner solo ve un vSwitch interno | Hyper-V |
 | Sin inyección de comandos | nunca se usa shell; el fichero se llama siempre `Main.java` (modo *source launcher*), así que nada del alumno llega a una ruta o a un argumento | `run.mjs` |
-| Cola acotada | N ejecuciones simultáneas y M en espera; el resto recibe 503. Si el servidor web cuelga, la ejecución sale de la cola o se mata el contenedor (detrás de Apache, el cierre de la página no llega a Node: ver DESPLIEGUE-ALEPROFE.md) | `runner/src/index.mjs` |
+| Cola acotada | N ejecuciones simultáneas y M en espera; el resto recibe 503. Si el servidor web cuelga, la ejecución sale de la cola o se mata el contenedor (detrás de Apache, el cierre de la página no llega a Node) | `runner/src/index.mjs` |
 | Reparto justo | El servidor web reparte los huecos por turnos entre alumnos/IPs, con un máximo por cliente | `server/src/cola.mjs` |
 | Límite de peticiones | 30 ejecuciones/min por IP; 6 exámenes cada 5 min | `server/src/routes.mjs` |
 | Configuración regional | la JVM arranca con la del idioma del curso (es-ES, en-US o pt-BR), elegida de una lista cerrada: lo que envía el cliente nunca llega a la línea de comandos | `run.mjs` |
@@ -116,7 +116,7 @@ Si el Windows Server es a su vez una VM sin virtualización anidada, el runner s
 
 ### 4.3 OAuth App de GitHub
 
-En <https://github.com/settings/developers> crea una *OAuth App* (o una *GitHub App*, que usa el mismo flujo web) con *Authorization callback URL* `<PUBLIC_URL>/api/auth/github/callback` y copia el *Client ID* y un *Client secret* al `.env`. Los pasos concretos de aleprofe.es están en [DESPLIEGUE-ALEPROFE.md](DESPLIEGUE-ALEPROFE.md).
+En <https://github.com/settings/developers> crea una *OAuth App* (o una *GitHub App*, que usa el mismo flujo web) con *Authorization callback URL* `<PUBLIC_URL>/api/auth/github/callback` y copia el *Client ID* y un *Client secret* al `.env`.
 
 ## 5. Pruebas antes de abrir al público
 

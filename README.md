@@ -84,7 +84,7 @@ Guía completa en [docs/CONTENIDO.md](docs/CONTENIDO.md): estructura de `course.
 El sitio está en español (idioma base), inglés y portugués de Brasil. El visitante ve el de su navegador y puede cambiarlo con el selector ES / EN / PT; un enlace con `?lang=en` lo fija. La interfaz sale de `web/src/i18n/`, el temario de `content/<idioma>/` y los programas se ejecutan con la configuración regional de cada idioma (coma decimal en español y portugués, punto en inglés). El progreso es común a todos los idiomas.
 ## Producción
 
-Publicado en <https://aleprofe.es/aprendejava> (Windows Server, detrás del Apache de XAMPP). Detalles y pendientes en [docs/DESPLIEGUE-ALEPROFE.md](docs/DESPLIEGUE-ALEPROFE.md). El runner corre en una VM de Hyper-V del mismo servidor (Debian + Docker + gVisor), aislada en un conmutador interno; el diseño está en [docs/PLAYGROUND-SEGURIDAD.md](docs/PLAYGROUND-SEGURIDAD.md) y las pruebas se repiten con `node scripts/probar-sandbox.mjs`.
+Publicado en <https://aleprofe.es/aprendejava> (Windows Server, detrás del Apache de XAMPP). Las notas de despliegue de este servidor son locales y no están en el repositorio. El runner corre en una VM de Hyper-V del mismo servidor (Debian + Docker + gVisor), aislada en un conmutador interno; el diseño está en [docs/PLAYGROUND-SEGURIDAD.md](docs/PLAYGROUND-SEGURIDAD.md) y las pruebas se repiten con `node scripts/probar-sandbox.mjs`.
 
 La ruta base (`/aprendejava`) sale de `PUBLIC_URL` en `.env`, tanto en el servidor como en el build del frontend: tras cambiarla hay que ejecutar `npm run build` y reiniciar el servidor.
 

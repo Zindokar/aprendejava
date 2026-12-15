@@ -8,7 +8,7 @@ for f in $(git diff --cached --name-only --diff-filter=ACMR); do
     .env.example) ;;
     .env|.env.*|*/.env|*/.env.*|data/*|*.db|*.db-wal|*.db-shm|*.sqlite|*.sqlite3|*.pem|*.key|*.pfx|*.p12|*id_rsa*|*id_ed25519*|*.log|node_modules/*|*/node_modules/*)
       echo "pre-commit: '$f' no debe subirse (secretos, datos o generado)." >&2; fail=1 ;;
-    README.md|docs/PLAYGROUND-SEGURIDAD.md|docs/DESPLIEGUE-ALEPROFE.md|docs/CONTENIDO.md|content/*/lessons/*.md) ;;
+    README.md|docs/PLAYGROUND-SEGURIDAD.md|docs/CONTENIDO.md|content/*/lessons/*.md) ;;
     *.md)
       echo "pre-commit: '$f' no está en la lista blanca de .md (ver .gitignore)." >&2; fail=1 ;;
   esac
